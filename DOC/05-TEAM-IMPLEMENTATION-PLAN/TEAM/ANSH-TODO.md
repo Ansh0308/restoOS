@@ -1,0 +1,40 @@
+# Ansh — Individual Developer TODO (`28` pts / `31.1%`)
+
+**Developer:** Ansh | **Assigned Modules:** `shared`, `audit` (core), `dining`, `ordering`, `notification`, `reporting` (Charts), `erp.inventory`, `erp.recipes`  
+**Peer Reviewer Role:** Reviews **Bhavin** | **Integration Coordinator:** `EXEC-02`, `EXEC-05`  
+**Local Setup:** Java 21, Docker Desktop running, isolated local PostgreSQL 16 (`COMPOSE_PROJECT_NAME=restoos_ansh`), `restoos-*` local skills.  
+**Shared-File Rule:** Never edit `pom.xml`, `application.yml`, or `templates/fragments/` without Coordinator/owner PR review; update only `PROGRESS/ANSH-PROGRESS.md`.
+
+---
+
+## `EXEC-01` — Shared Foundation (`T-01.2`, 3 pts, Reviewer: Trith, `NOT STARTED`)
+- [ ] **Branch:** `feat/ansh/t-01-2-shared-contracts` (after `T-01.1` merges)
+- [ ] Implement `com.restoos.shared` (`BaseEntity`, `Money`, `DomainException`, `IdempotencyRecord`) & `com.restoos.audit` (`AuditEvent`, `AuditService`, `FR-026`)
+- [ ] Define Java contracts (`MenuReadContract`, `SessionReadContract`, `OrderContract`, `BillingOrderContract`, domain event records)
+- [ ] Unit tests + Testcontainers `AuditService` test (`TST-AUD-001`); DoD: `./mvnw test` passes, PR reviewed by Trith.
+
+## `EXEC-02` — Customer Dining Session & Menu Browse (`T-02.3`, 5 pts, Reviewer: Trith, `NOT STARTED`)
+- [ ] **Branch:** `feat/ansh/t-02-3-dining-session` (`V4__dining_and_customer_sessions.sql`)
+- [ ] Implement `dining/` (`TableSession`, 15-min single-use `HMAC-SHA256` Join Code, max 5 attempts, `CustomerSession` anti-hijack lock, staff open/recover/close)
+- [ ] Implement `CUS-01`, `CUS-02`, `CUS-03` (via `MenuReadContract` / `FakeMenuReadService` if parallel), `CUS-11`, `WTR-07`
+- [ ] Tests: `TST-SEC-002`, `003`, `TST-SES-001`, `TST-MNU-001` (partial UQ index concurrency + rate limit); DoD: PR reviewed by Trith.
+
+## `EXEC-03` — Cart, Order Placement & Snapshots (`T-03.1`, 5 pts, Reviewer: Trith, `NOT STARTED`)
+- [ ] **Branch:** `feat/ansh/t-03-1-ordering` (`V5__orders_and_snapshots.sql`)
+- [ ] Implement `ordering/` (Cart, server-side price/stock validation, `Idempotency-Key`, `Order`/`OrderItem` `BigDecimal` snapshots, `OrderStatusEvent`, customer pre-accept cancel `PLACED`)
+- [ ] Implement `CUS-04`, `CUS-05` + `TST-CRT-001`, `TST-ORD-001`–`003`, `TST-CAN-001` (pre-accept).
+
+## `EXEC-04` — STOMP Notifications & Customer Live Tracking (`T-04.1`, 5 pts, Reviewer: Trith, `NOT STARTED`)
+- [ ] **Branch:** `feat/ansh/t-04-1-stomp-customer-live`
+- [ ] Implement `notification/` (WebSocket/STOMP `ChannelInterceptor` isolating `/topic/session/{id}`, `@TransactionalEventListener(AFTER_COMMIT)`)
+- [ ] Implement `CUS-06` (5-state tracking, item readiness, accurate *"Your order is on its way"* vs. *"Some items..."* copy, reconnect HTTP resync) & `CUS-07` (Call Waiter)
+- [ ] Tests: `TST-RT-001`, `002`, `TST-CUS-001`, `TST-SR-001`.
+
+## `EXEC-05` — Owner Chart.js Analytics (`T-05.2`, 5 pts, Reviewer: Trith, `NOT STARTED`)
+- [ ] **Branch:** `feat/ansh/t-05-2-owner-analytics`
+- [ ] Implement `reporting/` (`OWN-01`, `OWN-15`–`17`, `RPT-01`–`14` PostgreSQL queries, `Asia/Kolkata` timezone, Chart.js 4.x) + customer Razorpay E2E tests (`TST-OWN-001`, `TST-REP-001`).
+
+## `EXEC-06` — Phase 3 Inventory & Recipes (`T-06.1`, 5 pts, Reviewer: Trith, `NOT STARTED`)
+- [ ] **Branch:** `feat/ansh/t-06-1-erp-inventory` (`V10__erp_inventory_and_recipes.sql`)
+- [ ] Implement `erp.inventory/` & `erp.recipes/` (`FR-032`, `FR-033`, `SUP-INV-001`) + `TST-INV-001`, `002`.
+
