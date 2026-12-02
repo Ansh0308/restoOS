@@ -1,0 +1,16 @@
+flowchart BT
+    SH[shared & configuration]
+    AUD[audit] --> SH
+    ID[identity] --> AUD
+    RES[restaurant] --> AUD
+    TBL[tablemanagement] --> RES & AUD
+    MNU[menu] --> RES & AUD
+    DIN[dining] --> TBL & ID & AUD
+    ORD[ordering] --> DIN & MNU & RES & AUD
+    KIT[kitchen] --> ORD & AUD
+    SVC[service] --> ORD & DIN & AUD
+    BIL[billing] --> ORD & RES & AUD
+    PAY[payment] --> BIL & AUD
+    NTF[notification] --> SH
+    RPT[reporting] --> ORD & BIL & PAY & SVC & DIN
+

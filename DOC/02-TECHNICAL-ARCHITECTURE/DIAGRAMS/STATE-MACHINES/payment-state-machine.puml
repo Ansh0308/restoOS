@@ -1,0 +1,12 @@
+@startuml
+[*] --> INITIATED : createPayment [billVersion locked]
+INITIATED --> PENDING : gateway order/QR created
+PENDING --> SUCCESSFUL : webhook HMAC + amount + INR verified
+PENDING --> FAILED : gateway failure / mismatch
+PENDING --> EXPIRED : timeout / billVersion changed
+SUCCESSFUL --> REFUNDED : refund processed
+FAILED --> [*]
+EXPIRED --> [*]
+REFUNDED --> [*]
+@enduml
+

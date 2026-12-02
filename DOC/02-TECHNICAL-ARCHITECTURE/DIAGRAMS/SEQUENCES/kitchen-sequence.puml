@@ -1,0 +1,17 @@
+@startuml
+actor "Kitchen Staff" as KIT
+participant "KDS" as UI
+participant "KitchenService" as KSVC
+database "PostgreSQL" as DB
+participant "STOMP" as WS
+
+KIT -> UI : Accept Order
+UI -> KSVC : POST /api/kds/orders/{id}/accept
+KSVC -> DB : PLACED -> ACCEPTED (@Version)
+KSVC -> WS : AFTER_COMMIT notify /topic/session/{id}, /topic/owner
+KIT -> UI : Start Preparing -> Mark Item Ready
+UI -> KSVC : POST /api/kds/order-items/{itemId}/ready
+KSVC -> DB : Check no OPEN PreparationIssue; item READY; recompute Order
+KSVC -> WS : AFTER_COMMIT notify /topic/waiter, /topic/session/{id}
+@enduml
+

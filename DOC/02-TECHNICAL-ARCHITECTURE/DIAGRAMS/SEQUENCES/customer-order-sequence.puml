@@ -1,0 +1,24 @@
+@startuml
+actor Customer
+participant "Browser" as UI
+participant "SessionService" as SES
+participant "OrderService" as ORD
+database "PostgreSQL" as DB
+participant "STOMP" as WS
+
+Customer -> UI : Scan QR + Enter Join Code
+UI -> SES : POST /api/customer/session/join
+SES -> DB : Validate QR hash, JoinCode, bind CustomerSession
+alt Bound to another device
+  DB --> SES : Unique index violation
+  SES --> UI : 409 Ask staff for recovery
+else Valid & Unbound
+  SES --> UI : Set HttpOnly RESTOOS_CSESSION cookie
+end
+Customer -> UI : Submit Cart (Idempotency-Key)
+UI -> ORD : POST /api/customer/orders
+ORD -> DB : Validate prices/stock, save Order (PLACED) + snapshots
+ORD -> WS : AFTER_COMMIT push to /topic/kitchen, /topic/waiter, /topic/owner
+ORD --> UI : 201 Order Confirmation
+@enduml
+

@@ -1,0 +1,55 @@
+@startuml
+left to right direction
+actor "Customer\n(1 per table)" as CUS
+actor "Kitchen Staff" as KIT
+actor "Waiter\n(Generalised)" as WTR
+actor "Manager / Owner" as MGR
+actor "Cashier" as CSH
+actor "Razorpay" as RZP
+
+rectangle "RestoOS Platform (Single Restaurant)" {
+  usecase "Open Table Session" as UC_OPEN
+  usecase "Join Session via QR + Join Code" as UC_JOIN
+  usecase "Recover Customer Session" as UC_REC
+  usecase "Browse Menu & Manage Cart" as UC_MENU
+  usecase "Place Dine-In Order" as UC_ORD
+  usecase "Cancel Pre-Accept Order" as UC_CANC
+  usecase "Track 5-State Order Status" as UC_TRK
+  usecase "Call Waiter" as UC_CALL
+  usecase "Accept / Prepare / Mark Item Ready" as UC_KDS
+  usecase "Flag Preparation Issue" as UC_ISS
+  usecase "Deliver & Mark SERVED" as UC_SRV
+  usecase "Acknowledge & Resolve Call" as UC_RES
+  usecase "View Combined Bill" as UC_BILL
+  usecase "Pay via Razorpay" as UC_PAY
+  usecase "Verify Webhook & Reconcile" as UC_VER
+  usecase "Record Cash / Issue Refund" as UC_CASH
+  usecase "Close Table Session" as UC_CLS
+  usecase "Manage Menu, Tables, Staff & Reports" as UC_ADM
+}
+
+MGR --> UC_OPEN
+WTR --> UC_OPEN
+CUS --> UC_JOIN
+UC_JOIN ..> UC_OPEN : <<include>>
+MGR --> UC_REC
+CUS --> UC_MENU
+CUS --> UC_ORD
+CUS --> UC_CANC
+CUS --> UC_TRK
+CUS --> UC_CALL
+CUS --> UC_BILL
+CUS --> UC_PAY
+UC_PAY --> RZP
+RZP --> UC_VER
+KIT --> UC_KDS
+KIT --> UC_ISS
+WTR --> UC_SRV
+WTR --> UC_RES
+CSH --> UC_CASH
+MGR --> UC_CASH
+MGR --> UC_CLS
+CSH --> UC_CLS
+MGR --> UC_ADM
+@enduml
+

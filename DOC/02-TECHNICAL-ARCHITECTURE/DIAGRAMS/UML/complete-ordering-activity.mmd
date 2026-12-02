@@ -1,0 +1,17 @@
+flowchart TD
+    A[Staff opens TableSession & gives Join Code] --> B[1 Customer scans QR & enters Join Code]
+    B --> C{Valid QR, Open Session & Unbound?}
+    C -- No --> ERR[Show Error / Ask Staff for Recovery]
+    C -- Yes --> D[Bind CustomerSession & Browse INR Menu]
+    D --> E[Submit Order -> PLACED]
+    E --> F{Customer cancels PLACED or Kitchen reviews?}
+    F -- Customer Cancels --> CAN[CANCELLED]
+    F -- Kitchen Rejects --> REJ[REJECTED]
+    F -- Kitchen Accepts --> G[ACCEPTED -> PREPARING -> Item/Order READY]
+    G --> H[Any Waiter marks SERVED]
+    H --> I[Compute Combined Bill in INR]
+    I --> J[Customer pays via Razorpay OR Cashier Cash]
+    J --> K{Server Verified PAID?}
+    K -- No --> J
+    K -- Yes --> L[Browser Receipt -> Staff closes TableSession]
+

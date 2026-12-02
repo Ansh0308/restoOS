@@ -1,0 +1,20 @@
+@startuml
+actor "Customer / Staff" as ACT
+participant "OrderService" as ORD
+participant "BillingService" as BIL
+participant "PaymentService" as PAY
+database "PostgreSQL" as DB
+
+alt Pre-Acceptance (Order is PLACED)
+  ACT -> ORD : Customer POST /api/customer/orders/{id}/cancel
+  ORD -> DB : PLACED -> CANCELLED; recalculate Bill
+else Post-Acceptance (ACCEPTED/PREPARING/READY)
+  ACT -> ORD : Manager/Owner POST /api/staff/orders/{id}/cancel (reason)
+  ORD -> DB : Transition -> CANCELLED + AuditEvent
+  ORD -> BIL : Recalculate Bill
+  alt Bill was already PAID
+    BIL -> PAY : Initiate Refund (separate Refund record)
+  end
+end
+@enduml
+

@@ -1,0 +1,91 @@
+@startuml
+class Restaurant {
+  +name: String
+  +currency: String
+  +timezone: String
+}
+class StaffUser {
+  +username: String
+  +role: StaffRole
+  +active: boolean
+}
+class DiningTable {
+  +tableCode: String
+  +capacity: int
+}
+class TableQrIdentity {
+  +tokenHash: String
+  +active: boolean
+}
+class TableSession {
+  +status: TableSessionStatus
+  +joinCodeHash: String
+}
+class CustomerSession {
+  +sessionTokenHash: String
+  +status: CustomerSessionStatus
+}
+class MenuItem {
+  +name: String
+  +basePrice: BigDecimal
+  +available: boolean
+}
+class Order {
+  +orderNumber: String
+  +status: OrderStatus
+  +subtotal: BigDecimal
+}
+class OrderItem {
+  +itemNameSnapshot: String
+  +unitPriceSnapshot: BigDecimal
+  +quantity: int
+  +status: OrderItemStatus
+}
+class PreparationIssue {
+  +issueType: IssueType
+  +status: IssueStatus
+}
+class DeliveryClaim {
+  +waiterId: Long
+  +status: ClaimStatus
+}
+class DeliveryClaimItem {
+  +status: ClaimItemStatus
+}
+class ServiceRequest {
+  +requestType: ServiceRequestType
+  +status: ServiceRequestStatus
+}
+class Bill {
+  +totalAmount: BigDecimal
+  +status: BillStatus
+  +billVersion: long
+}
+class PaymentAttempt {
+  +amount: BigDecimal
+  +method: PaymentMethod
+  +status: PaymentStatus
+}
+class Refund {
+  +amount: BigDecimal
+  +status: RefundStatus
+}
+
+Restaurant "1" -- "1..*" DiningTable
+DiningTable "1" -- "0..*" TableQrIdentity
+DiningTable "1" -- "0..*" TableSession
+TableSession "1" *-- "0..*" CustomerSession
+TableSession "1" -- "0..*" Order
+TableSession "1" *-- "0..*" ServiceRequest
+TableSession "1" -- "0..1" Bill
+Order "1" *-- "1..*" OrderItem
+Order "1" *-- "0..*" PreparationIssue
+Order "1" -- "0..*" DeliveryClaim
+DeliveryClaim "1" *-- "1..*" DeliveryClaimItem
+DeliveryClaimItem "0..*" --> "1" OrderItem
+OrderItem "0..*" --> "1" MenuItem : snapshots
+Bill "1" *-- "0..*" PaymentAttempt
+PaymentAttempt "1" -- "0..*" Refund
+StaffUser "1" -- "0..*" ServiceRequest : resolves
+@enduml
+

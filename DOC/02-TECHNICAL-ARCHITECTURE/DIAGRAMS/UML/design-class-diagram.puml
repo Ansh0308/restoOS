@@ -1,0 +1,48 @@
+@startuml
+interface PaymentGateway {
+  +createPayment(req: GatewayPaymentRequest): GatewayPaymentResponse
+  +fetchStatus(gatewayOrderId: String): GatewayPaymentStatus
+  +verifyWebhookSignature(rawBody: byte[], sig: String): boolean
+  +initiateRefund(gatewayPaymentId: String, amount: BigDecimal, reason: String): GatewayRefundResponse
+}
+class RazorpayPaymentGateway implements PaymentGateway
+class MockPaymentGateway implements PaymentGateway
+
+class Order {
+  -id: Long
+  -orderNumber: String
+  -status: OrderStatus
+  -subtotal: BigDecimal
+  -version: Long
+  +accept(staffId: Long): void
+  +startPreparing(): void
+  +recomputeStatusFromItems(): void
+  +cancelByCustomer(): void
+  +cancelByStaff(staffId: Long, reason: String): void
+  +reject(staffId: Long, reason: String): void
+}
+
+class OrderItem {
+  -id: Long
+  -itemNameSnapshot: String
+  -unitPriceSnapshot: BigDecimal
+  -quantity: int
+  -status: OrderItemStatus
+  -version: Long
+  +markReady(): void
+  +markServed(waiterId: Long): void
+}
+
+class Bill {
+  -id: Long
+  -totalAmount: BigDecimal
+  -billVersion: Long
+  -status: BillStatus
+  +recalculate(orders: List<Order>, policy: TaxChargePolicy): void
+  +markPaid(verifiedAmount: BigDecimal): void
+}
+
+Order "1" *-- "1..*" OrderItem
+PaymentGateway <.. Bill : settles via PaymentService
+@enduml
+

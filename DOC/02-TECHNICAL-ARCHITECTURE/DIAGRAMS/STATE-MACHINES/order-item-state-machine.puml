@@ -1,0 +1,16 @@
+@startuml
+[*] --> PLACED
+PLACED --> ACCEPTED : order accepted
+PLACED --> REJECTED : order rejected
+PLACED --> CANCELLED : order cancelled
+ACCEPTED --> PREPARING : prep started
+PREPARING --> READY : item ready [no OPEN issue on item]
+READY --> SERVED : waiter served [@Version]
+ACCEPTED --> CANCELLED : staff cancel
+PREPARING --> CANCELLED : staff cancel
+READY --> CANCELLED : staff cancel
+SERVED --> [*]
+REJECTED --> [*]
+CANCELLED --> [*]
+@enduml
+

@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph Level 0 Context
+        C[Customer] -->|QR + Join Code, Order, Call, Razorpay| SYS((0.0 RestoOS))
+        SYS -->|Menu, 5-State Status, Bill, Receipt| C
+        K[Kitchen Staff] -->|Accept, Prep, Item Ready, Issue, Reject| SYS
+        SYS -->|Incoming Tickets| K
+        W[Waiter] -->|Serve, Call Ack/Resolve| SYS
+        SYS -->|Table-Wise Ready & Call Alerts| W
+        O[Owner/Manager/Cashier] -->|Setup, Session Open/Close, Cash, Reports| SYS
+        R[Razorpay] -->|Signed Webhooks| SYS
+        SYS -->|Create Order / Refund| R
+    end
+
+    subgraph Level 1 Decomposition
+        P1[1.0 Session & QR Auth] --> D1[(D1 Tables & Sessions)]
+        P2[2.0 Menu & Order Intake] --> D2[(D2 Menu)]
+        P2 --> D3[(D3 Orders & Items)]
+        P3[3.0 Kitchen Prep] --> D3
+        P4[4.0 Waiter Service & Calls] --> D3
+        P4 --> D4[(D4 Service Requests)]
+        P5[5.0 Billing & Razorpay] --> D5[(D5 Bills & Payments)]
+        P6[6.0 Reporting] --> D3 & D5
+        P7[7.0 Audit Logging] --> D6[(D6 Audit Ledger)]
+    end
+

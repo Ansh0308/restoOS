@@ -1,0 +1,28 @@
+flowchart TB
+    subgraph Client Browsers
+        B1[Customer Mobile Web - Thymeleaf/BS5/JS]
+        B2[Kitchen Display - Thymeleaf/BS5/JS]
+        B3[Waiter Floor Web - Thymeleaf/BS5/JS]
+        B4[Owner/Manager/Cashier - Thymeleaf/BS5/Chart.js]
+    end
+
+    subgraph RestoOS Java 21 Modular Monolith
+        SEC[Spring Security & Customer Session Filter]
+        WEB[Presentation Layer: Spring MVC + Thymeleaf + JSON Controllers + Webhook Controller]
+        WS[Real-Time Gateway: WebSocket / STOMP Broker]
+        SVC[Application & Domain Layer: Feature Modules]
+        PERS[Persistence Layer: Spring Data JPA / Hibernate + Flyway]
+        ADP[Integration Adapters: Razorpay / Mock + ZXing + MediaStorage]
+    end
+
+    DB[(PostgreSQL 16/17)]
+    RZP[Razorpay Cloud]
+
+    B1 & B2 & B3 & B4 -->|HTTPS| SEC --> WEB
+    B1 & B2 & B3 & B4 <-->|WSS / STOMP| SEC --> WS
+    WEB --> SVC
+    SVC --> WS
+    SVC --> PERS --> DB
+    SVC --> ADP --> RZP
+    RZP -->|Webhook| WEB
+

@@ -1,0 +1,21 @@
+@startuml
+actor "Waiter" as WTR
+participant "Waiter Dashboard" as UI
+participant "WaiterService" as WSVC
+database "PostgreSQL" as DB
+participant "STOMP" as WS
+
+WTR -> UI : Select Collect Order / Collect Items
+UI -> WSVC : POST /api/waiter/orders/{id}/collect (orderItemIds)
+WSVC -> DB : Insert DeliveryClaim + DeliveryClaimItem (uq_active_claim_per_order_item)
+alt Item already claimed by another waiter
+  DB --> WSVC : Unique constraint violation
+  WSVC --> UI : 409 Item already being collected
+else Claimed
+  WSVC -> WS : AFTER_COMMIT notify /topic/waiter, /topic/session/{id} (on its way)
+end
+WTR -> UI : Deliver & Mark Items Served
+UI -> WSVC : POST /api/waiter/order-items/{itemId}/served
+WSVC -> DB : Verify CLAIMED by waiter & READY, update SERVED (@Version + waiter_id)
+WSVC -> WS : AFTER_COMMIT notify /topic/session/{id}, /topic/waiter, /topic/owner
+@enduml

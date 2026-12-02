@@ -1,0 +1,25 @@
+@startuml
+participant "Razorpay" as RZP
+participant "WebhookController" as WC
+participant "RazorpayGateway" as GW
+participant "PaymentReconciliationService" as REC
+database "PostgreSQL" as DB
+participant "STOMP" as WS
+
+RZP -> WC : POST /api/webhooks/razorpay (rawBody, X-Razorpay-Signature)
+WC -> GW : verifyWebhookSignature(rawBody, signature)
+alt Invalid signature
+  WC --> RZP : 400 Invalid Signature
+else Valid signature
+  WC -> REC : processVerifiedEvent(rawBody)
+  REC -> DB : Insert webhook_events (UQ provider_event_id)
+  alt Duplicate event
+    REC --> WC : 200 OK (idempotent no-op)
+  else New event
+    REC -> DB : Verify amount, INR, billVersion; mark Payment SUCCESSFUL & Bill PAID
+    REC -> WS : AFTER_COMMIT push BILL_PAID to /topic/session/{id}, /topic/owner
+    REC --> WC : 200 OK
+  end
+end
+@enduml
+

@@ -1,0 +1,16 @@
+@startuml
+[*] --> PLACED : placeOrder [valid session & idempotency]
+PLACED --> ACCEPTED : acceptOrder [Kitchen]
+PLACED --> REJECTED : rejectOrder [Kitchen, reason required]
+PLACED --> CANCELLED : cancelByCustomer [before accept]
+ACCEPTED --> PREPARING : startPreparing [Kitchen]
+PREPARING --> READY : markReady [all active items READY, no OPEN issue]
+READY --> SERVED : markServed [Waiter, all active items SERVED]
+ACCEPTED --> CANCELLED : cancelByStaff [Manager/Owner, reason]
+PREPARING --> CANCELLED : cancelByStaff [Manager/Owner, reason]
+READY --> CANCELLED : cancelByStaff [Manager/Owner, reason]
+SERVED --> [*]
+REJECTED --> [*]
+CANCELLED --> [*]
+@enduml
+

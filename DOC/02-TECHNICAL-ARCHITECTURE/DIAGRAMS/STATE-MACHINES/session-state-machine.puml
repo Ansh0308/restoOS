@@ -1,0 +1,8 @@
+@startuml
+[*] --> OPEN : staff opens table session
+OPEN --> BILL_REQUESTED : customer requests bill
+OPEN --> CLOSED : close [all orders resolved & bill SETTLED_ZERO/PAID]
+BILL_REQUESTED --> CLOSED : close [all orders resolved & bill PAID]
+CLOSED --> [*]
+@enduml
+

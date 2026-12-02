@@ -1,0 +1,17 @@
+@startuml
+actor Customer
+actor Waiter
+participant "ServiceRequestService" as SRS
+database "PostgreSQL" as DB
+participant "STOMP" as WS
+
+Customer -> SRS : POST /api/customer/service-requests (rate-limited)
+SRS -> DB : Save PENDING ServiceRequest
+SRS -> WS : AFTER_COMMIT push /topic/waiter
+Waiter -> SRS : POST /api/waiter/service-requests/{id}/ack
+SRS -> DB : PENDING -> ACKNOWLEDGED (@Version, waiter_id)
+Waiter -> SRS : POST /api/waiter/service-requests/{id}/resolve
+SRS -> DB : ACKNOWLEDGED -> RESOLVED (@Version, waiter_id)
+SRS -> WS : AFTER_COMMIT push /topic/session/{id}, /topic/waiter
+@enduml
+

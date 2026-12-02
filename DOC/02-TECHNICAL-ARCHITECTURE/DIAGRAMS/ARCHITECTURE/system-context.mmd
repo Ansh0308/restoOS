@@ -1,0 +1,10 @@
+flowchart LR
+    CUS[Customer Mobile Browser] -->|HTTPS + STOMP/WSS| APP[RestoOS Spring Boot Application]
+    KIT[Kitchen Display Browser] -->|HTTPS + STOMP/WSS| APP
+    WTR[Waiter Mobile/Tablet Browser] -->|HTTPS + STOMP/WSS| APP
+    OWN[Owner / Manager / Cashier Browser] -->|HTTPS + STOMP/WSS| APP
+    APP -->|JDBC / JPA / Flyway| DB[(PostgreSQL Database)]
+    APP -->|HTTPS REST API| RZP[Razorpay Payment Gateway]
+    RZP -->|Signed HTTPS Webhooks| APP
+    APP -->|Local Storage Abstraction| FS[(Menu Media Storage)]
+

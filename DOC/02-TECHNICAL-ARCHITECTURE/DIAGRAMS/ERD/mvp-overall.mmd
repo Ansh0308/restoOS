@@ -1,0 +1,15 @@
+erDiagram
+    DINING_TABLES ||--o{ TABLE_QR_IDENTITIES : "has"
+    DINING_TABLES ||--o{ TABLE_SESSIONS : "hosts"
+    TABLE_SESSIONS ||--o{ CUSTOMER_SESSIONS : "binds"
+    TABLE_SESSIONS ||--o{ ORDERS : "contains"
+    TABLE_SESSIONS ||--o{ SERVICE_REQUESTS : "raises"
+    TABLE_SESSIONS ||--o| BILLS : "settles"
+    MENU_CATEGORIES ||--o{ MENU_ITEMS : "groups"
+    ORDERS ||--|{ ORDER_ITEMS : "composes"
+    ORDERS ||--|{ ORDER_STATUS_EVENTS : "logs"
+    ORDERS ||--o{ PREPARATION_ISSUES : "flags"
+    BILLS ||--|{ BILL_LINES : "details"
+    BILLS ||--o{ PAYMENT_ATTEMPTS : "receives"
+    PAYMENT_ATTEMPTS ||--o{ REFUNDS : "linked_to"
+

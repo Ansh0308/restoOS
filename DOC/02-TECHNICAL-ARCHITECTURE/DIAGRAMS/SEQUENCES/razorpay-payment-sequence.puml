@@ -1,0 +1,17 @@
+@startuml
+actor Customer
+participant "BillingService" as BIL
+participant "PaymentService" as PAY
+participant "PaymentGateway (Razorpay)" as GW
+database "PostgreSQL" as DB
+
+Customer -> BIL : GET /customer/bill
+BIL -> DB : Calculate combined bill (BigDecimal, INR)
+Customer -> PAY : POST /api/customer/bill/pay
+PAY -> DB : Lock Bill.billVersion, create PaymentAttempt (INITIATED)
+PAY -> GW : createPayment(amountInPaise, INR, billRef)
+GW --> PAY : gatewayOrderId / QR or Checkout payload
+PAY -> DB : Update PaymentAttempt (PENDING)
+PAY --> Customer : Return Checkout / QR details
+@enduml
+

@@ -1,0 +1,14 @@
+@startuml
+actor "Manager / Waiter" as STF
+actor "New Customer Device" as NEWD
+participant "TableSessionService" as TSS
+database "PostgreSQL" as DB
+participant "STOMP" as WS
+
+STF -> TSS : POST /staff/sessions/{id}/recover
+TSS -> DB : Mark old CustomerSession REVOKED; generate new JoinCode hash; AuditEvent
+TSS -> WS : AFTER_COMMIT emit SESSION_REVOKED to /topic/session/{id}
+NEWD -> TSS : POST /api/customer/session/join (new JoinCode)
+TSS -> DB : Bind new ACTIVE CustomerSession; set new HttpOnly cookie
+@enduml
+
