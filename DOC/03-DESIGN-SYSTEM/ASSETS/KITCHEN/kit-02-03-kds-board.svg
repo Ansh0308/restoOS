@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 640" width="1024" height="640" role="img" aria-label="KIT-02-03 KDS Board Prototype">
+  <rect width="1024" height="640" fill="#0F1E1A"/>
+  <rect width="1024" height="64" fill="#142D27"/>
+  <text x="24" y="40" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#F7F6F2">RestoOS KDS · Incoming (1) · Preparing (1) · Ready (1)</text>
+  <rect x="860" y="16" width="140" height="32" rx="16" fill="#E6F4EF"/>
+  <text x="930" y="37" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0E5A47">LIVE · SYNCED</text>
+  <rect x="24" y="88" width="312" height="340" rx="12" fill="#FFFFFF"/>
+  <text x="44" y="124" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#142D27">TABLE 05</text>
+  <text x="200" y="122" font-family="monospace" font-size="14" font-weight="700" fill="#075985">#ORD-1042 · 1m</text>
+  <text x="44" y="168" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#18221F">2x Paneer Tikka</text>
+  <text x="44" y="194" font-family="system-ui,sans-serif" font-size="13" fill="#43534E">Note: Less spicy</text>
+  <rect x="44" y="352" width="132" height="48" rx="8" fill="#16836D"/>
+  <text x="110" y="382" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Accept</text>
+  <rect x="188" y="352" width="128" height="48" rx="8" fill="#FEE2E2"/>
+  <text x="252" y="382" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#991B1B">Reject</text>
+  <rect x="356" y="88" width="312" height="340" rx="12" fill="#FFFFFF"/>
+  <text x="376" y="124" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#142D27">TABLE 02</text>
+  <text x="532" y="122" font-family="monospace" font-size="14" font-weight="700" fill="#854D0E">PREPARING · 6m</text>
+  <text x="376" y="172" font-family="system-ui,sans-serif" font-size="15" fill="#18221F">1x Dal Makhani [READY]</text>
+  <text x="376" y="212" font-family="system-ui,sans-serif" font-size="15" fill="#18221F">2x Butter Naan [PREPARING]</text>
+  <rect x="376" y="352" width="272" height="48" rx="8" fill="#142D27"/>
+  <text x="512" y="382" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Mark Butter Naan Ready</text>
+</svg>
+

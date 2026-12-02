@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 700" width="390" height="700" role="img" aria-label="CUS-01 QR Entry and Join Code Prototype">
+  <rect width="390" height="700" fill="#F7F6F2"/>
+  <rect width="390" height="64" fill="#142D27"/>
+  <text x="20" y="40" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#F7F6F2">RestoOS · Demo Bistro</text>
+  <rect x="24" y="96" width="342" height="440" rx="14" fill="#FFFFFF" stroke="#DCD7CB"/>
+  <rect x="135" y="124" width="120" height="32" rx="16" fill="#E6F4EF"/>
+  <text x="195" y="145" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#0E5A47">TABLE 05</text>
+  <text x="195" y="192" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#18221F">Join Your Table</text>
+  <text x="195" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#43534E">Enter the 6-character code from your waiter</text>
+  <rect x="52" y="248" width="286" height="52" rx="10" fill="#F7F6F2" stroke="#16836D" stroke-width="2"/>
+  <text x="195" y="281" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" fill="#18221F">K7M4P2</text>
+  <text x="195" y="320" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#5E6E68">Single-use code · Valid for 15 minutes</text>
+  <rect x="52" y="352" width="286" height="48" rx="10" fill="#142D27"/>
+  <text x="195" y="382" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Open Menu</text>
+  <text x="195" y="438" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#16836D">Need help? Ask a waiter</text>
+</svg>
+

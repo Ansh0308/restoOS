@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="OWN-01 Owner Dashboard Prototype">
+  <rect width="1280" height="720" fill="#F7F6F2"/>
+  <rect width="240" height="720" fill="#142D27"/>
+  <text x="28" y="44" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#F7F6F2">Resto<tspan fill="#9FD5C4">OS</tspan></text>
+  <text x="28" y="100" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#F7F6F2">Dashboard</text>
+  <text x="28" y="136" font-family="system-ui,sans-serif" font-size="14" fill="#9FD5C4">Live Operations</text>
+  <text x="28" y="172" font-family="system-ui,sans-serif" font-size="14" fill="#9FD5C4">Menu &amp; Tables</text>
+  <text x="28" y="208" font-family="system-ui,sans-serif" font-size="14" fill="#9FD5C4">Billing &amp; Razorpay</text>
+  <text x="28" y="244" font-family="system-ui,sans-serif" font-size="14" fill="#9FD5C4">Reports &amp; Audit</text>
+  <text x="272" y="48" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#18221F">Owner Dashboard [FICTIONAL DEMO DATA]</text>
+  <rect x="272" y="76" width="224" height="104" rx="12" fill="#FFFFFF" stroke="#DCD7CB"/>
+  <text x="292" y="108" font-family="system-ui,sans-serif" font-size="13" fill="#5E6E68">Verified Collected</text>
+  <text x="292" y="148" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#142D27">₹24,850.00</text>
+  <rect x="516" y="76" width="224" height="104" rx="12" fill="#FFFFFF" stroke="#DCD7CB"/>
+  <text x="536" y="108" font-family="system-ui,sans-serif" font-size="13" fill="#5E6E68">Active Tables</text>
+  <text x="536" y="148" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#142D27">8 / 14</text>
+  <rect x="760" y="76" width="224" height="104" rx="12" fill="#FFFFFF" stroke="#DCD7CB"/>
+  <text x="780" y="108" font-family="system-ui,sans-serif" font-size="13" fill="#5E6E68">Pending Kitchen</text>
+  <text x="780" y="148" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#854D0E">4 Orders</text>
+  <rect x="1004" y="76" width="244" height="104" rx="12" fill="#FFFFFF" stroke="#DCD7CB"/>
+  <text x="1024" y="108" font-family="system-ui,sans-serif" font-size="13" fill="#5E6E68">Waiter Calls</text>
+  <text x="1024" y="148" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#075985">2 Open</text>
+  <rect x="272" y="204" width="976" height="440" rx="12" fill="#FFFFFF" stroke="#DCD7CB"/>
+  <text x="296" y="242" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#18221F">Sales Trend (Chart.js Line Chart Placeholder)</text>
+</svg>
+

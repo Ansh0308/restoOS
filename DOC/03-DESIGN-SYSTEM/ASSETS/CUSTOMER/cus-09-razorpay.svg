@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 700" width="390" height="700" role="img" aria-label="CUS-09 Razorpay Payment Prototype">
+  <rect width="390" height="700" fill="#F7F6F2"/>
+  <rect width="390" height="64" fill="#142D27"/>
+  <text x="20" y="38" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#F7F6F2">Table 05 · Combined Bill</text>
+  <rect x="16" y="80" width="358" height="36" rx="8" fill="#FEF3C7"/>
+  <text x="195" y="103" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#854D0E">TEST MODE DEMONSTRATION</text>
+  <rect x="16" y="132" width="358" height="380" rx="14" fill="#FFFFFF" stroke="#DCD7CB"/>
+  <text x="195" y="168" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#43534E">Full Settlement Due</text>
+  <text x="195" y="206" text-anchor="middle" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#142D27">₹504.00</text>
+  <rect x="115" y="230" width="160" height="160" rx="10" fill="#F7F6F2" stroke="#DCD7CB"/>
+  <text x="195" y="315" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#5E6E68">Razorpay Dynamic QR</text>
+  <rect x="40" y="424" width="310" height="48" rx="10" fill="#16836D"/>
+  <text x="195" y="454" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Pay ₹504.00 via Razorpay</text>
+</svg>
+

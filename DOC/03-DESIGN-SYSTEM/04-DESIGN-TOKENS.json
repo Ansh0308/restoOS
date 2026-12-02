@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "meta": {
+    "product": "RestoOS",
+    "concept": "Concept A - Modern Hospitality (APPROVED Q-P3-01)",
+    "kdsDefaultTheme": "dark (#0F1E1A) (APPROVED Q-P3-03)",
+    "logoStatus": "Concept 1 Provisional (Pending final visual approval)",
+    "status": "APPROVED_FOUNDATION",
+    "lastUpdated": "2026-12-02"
+  },
+  "color": {
+    "brand": {
+      "primary": "#142D27",
+      "onPrimary": "#FFFFFF",
+      "secondary": "#C28B48",
+      "onSecondary": "#18221F",
+      "accent": "#16836D",
+      "onAccent": "#FFFFFF"
+    },
+    "surface": {
+      "pageBackground": "#F7F6F2",
+      "default": "#FFFFFF",
+      "elevated": "#FFFFFF",
+      "subtle": "#EFECE4",
+      "kdsDark": "#0F1E1A"
+    },
+    "text": {
+      "primary": "#18221F",
+      "secondary": "#43534E",
+      "muted": "#5E6E68",
+      "inverse": "#F7F6F2",
+      "disabled": "#8A9692"
+    },
+    "ui": {
+      "border": "#DCD7CB",
+      "inputBorder": "#6B7B75",
+      "divider": "#E8E4DA",
+      "focusRing": "#16836D",
+      "disabledBackground": "#E5E2D9"
+    },
+    "semantic": {
+      "success": { "bg": "#E6F4EF", "text": "#0E5A47", "border": "#9FD5C4" },
+      "warning": { "bg": "#FEF3C7", "text": "#854D0E", "border": "#FCD34D" },
+      "danger": { "bg": "#FEE2E2", "text": "#991B1B", "border": "#FCA5A5" },
+      "info": { "bg": "#E0F2FE", "text": "#075985", "border": "#7DD3FC" }
+    },
+    "orderStatus": {
+      "PLACED": { "bg": "#E0F2FE", "text": "#075985", "icon": "receipt" },
+      "ACCEPTED": { "bg": "#EEF2FF", "text": "#3730A3", "icon": "check-circle" },
+      "PREPARING": { "bg": "#FEF3C7", "text": "#854D0E", "icon": "fire" },
+      "READY": { "bg": "#E6F4EF", "text": "#0E5A47", "icon": "bell" },
+      "SERVED": { "bg": "#E5E7EB", "text": "#1F2937", "icon": "check2-all" },
+      "REJECTED": { "bg": "#FEE2E2", "text": "#991B1B", "icon": "x-circle" },
+      "CANCELLED": { "bg": "#F3F4F6", "text": "#4B5563", "icon": "slash-circle" }
+    },
+    "paymentStatus": {
+      "INITIATED": { "bg": "#F3F4F6", "text": "#374151" },
+      "PENDING": { "bg": "#FEF3C7", "text": "#854D0E" },
+      "SUCCESSFUL": { "bg": "#E6F4EF", "text": "#0E5A47" },
+      "FAILED": { "bg": "#FEE2E2", "text": "#991B1B" },
+      "EXPIRED": { "bg": "#F3F4F6", "text": "#4B5563" },
+      "REFUNDED": { "bg": "#E0F2FE", "text": "#075985" },
+      "CONFLICT_RECONCILIATION_REQUIRED": { "bg": "#FEE2E2", "text": "#991B1B" }
+    },
+    "serviceRequestStatus": {
+      "PENDING": { "bg": "#FEF3C7", "text": "#854D0E" },
+      "ACKNOWLEDGED": { "bg": "#E0F2FE", "text": "#075985" },
+      "RESOLVED": { "bg": "#E6F4EF", "text": "#0E5A47" }
+    },
+    "deliveryClaimStatus": {
+      "CLAIMED": { "bg": "#E0F2FE", "text": "#075985" },
+      "COMPLETED": { "bg": "#E6F4EF", "text": "#0E5A47" },
+      "RELEASED": { "bg": "#F3F4F6", "text": "#4B5563" }
+    },
+    "tableAvailability": {
+      "AVAILABLE": { "bg": "#E6F4EF", "text": "#0E5A47" },
+      "OCCUPIED": { "bg": "#FEF3C7", "text": "#854D0E" },
+      "BILL_REQUESTED": { "bg": "#E0F2FE", "text": "#075985" }
+    },
+    "preparationIssue": {
+      "OPEN": { "bg": "#FEE2E2", "text": "#991B1B" },
+      "RESOLVED": { "bg": "#E6F4EF", "text": "#0E5A47" }
+    },
+    "connectivity": {
+      "LIVE": { "bg": "#E6F4EF", "text": "#0E5A47" },
+      "RECONNECTING": { "bg": "#FEF3C7", "text": "#854D0E" },
+      "OFFLINE": { "bg": "#FEE2E2", "text": "#991B1B" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "heading": "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "body": "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace"
+    },
+    "scale": {
+      "displayKds": { "size": "2rem", "lineHeight": "1.2", "weight": "700" },
+      "h1": { "size": "1.75rem", "lineHeight": "1.25", "weight": "700" },
+      "h2": { "size": "1.375rem", "lineHeight": "1.3", "weight": "600" },
+      "h3": { "size": "1.125rem", "lineHeight": "1.35", "weight": "600" },
+      "body": { "size": "1rem", "lineHeight": "1.5", "weight": "400" },
+      "bodySm": { "size": "0.875rem", "lineHeight": "1.45", "weight": "400" },
+      "caption": { "size": "0.75rem", "lineHeight": "1.4", "weight": "500" },
+      "label": { "size": "0.875rem", "lineHeight": "1.4", "weight": "600" },
+      "kpiStat": { "size": "1.75rem", "lineHeight": "1.2", "weight": "700", "fontVariantNumeric": "tabular-nums" }
+    }
+  },
+  "spacing": {
+    "unit": "4px",
+    "xs": "0.25rem",
+    "sm": "0.5rem",
+    "md": "1rem",
+    "lg": "1.5rem",
+    "xl": "2rem",
+    "xxl": "3rem",
+    "touchPadding": "0.75rem",
+    "dashboardDensityGap": "1rem"
+  },
+  "border": {
+    "width": { "thin": "1px", "medium": "2px" },
+    "radius": { "sm": "6px", "md": "10px", "lg": "14px", "pill": "9999px" }
+  },
+  "elevation": {
+    "sm": "0 1px 2px rgba(20, 45, 39, 0.06)",
+    "md": "0 4px 12px rgba(20, 45, 39, 0.08)",
+    "lg": "0 10px 24px rgba(20, 45, 39, 0.12)"
+  },
+  "layout": {
+    "breakpoints": { "xs": "320px", "sm": "576px", "md": "768px", "lg": "1024px", "xl": "1280px", "xxl": "1440px" },
+    "containers": { "customerMax": "640px", "waiterMax": "960px", "ownerMax": "1360px", "kdsMax": "100%" },
+    "zIndex": { "sticky": 1020, "drawer": 1040, "modal": 1055, "toast": 1080 }
+  },
+  "interaction": {
+    "touchTargetMin": "44px",
+    "kdsTouchTargetMin": "48px",
+    "focusOutline": "2px solid #16836D",
+    "focusOffset": "2px",
+    "motion": { "fast": "120ms", "normal": "200ms", "easing": "cubic-bezier(0.2, 0, 0, 1)" },
+    "imageAspectRatio": { "menuCard": "4 / 3", "menuDetail": "16 / 10" }
+  }
+}
+

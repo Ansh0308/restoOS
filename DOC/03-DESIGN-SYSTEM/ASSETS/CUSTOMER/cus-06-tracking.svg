@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 700" width="390" height="700" role="img" aria-label="CUS-06 Live 5-State Order Tracking Prototype">
+  <rect width="390" height="700" fill="#F7F6F2"/>
+  <rect width="390" height="64" fill="#142D27"/>
+  <text x="20" y="38" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#F7F6F2">Table 05 · Order Tracking</text>
+  <rect x="16" y="84" width="358" height="340" rx="14" fill="#FFFFFF" stroke="#DCD7CB"/>
+  <text x="34" y="116" font-family="monospace" font-size="15" font-weight="700" fill="#142D27">#ORD-1042</text>
+  <rect x="256" y="96" width="98" height="28" rx="14" fill="#FEF3C7"/>
+  <text x="305" y="115" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#854D0E">PREPARING</text>
+  <text x="34" y="150" font-family="system-ui,sans-serif" font-size="13" fill="#43534E">PLACED → ACCEPTED → PREPARING → READY → SERVED</text>
+  <rect x="34" y="176" width="322" height="44" rx="8" fill="#E0F2FE"/>
+  <text x="48" y="203" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#075985">Some items are on their way to your table</text>
+  <text x="34" y="252" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#18221F">1x Masala Chai — READY (Collected)</text>
+  <text x="34" y="284" font-family="system-ui,sans-serif" font-size="14" fill="#18221F">2x Paneer Tikka — PREPARING</text>
+  <rect x="34" y="346" width="152" height="44" rx="10" fill="#16836D"/>
+  <text x="110" y="373" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Order More</text>
+  <rect x="204" y="346" width="152" height="44" rx="10" fill="#142D27"/>
+  <text x="280" y="373" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">View Bill</text>
+</svg>
+
