@@ -4,30 +4,75 @@
 <section class="py-2">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-      <h1 class="h4 fw-bold mb-0">Active Dining Sessions</h1>
-      <p class="text-muted small mb-0">Open tables, regenerate 15-minute joining codes, or authorise customer device transfer.</p>
+      <h1 class="h4 fw-bold mb-0">Tables &amp; Dining Sessions</h1>
+      <p class="text-muted small mb-0">Open tables, generate 15-minute joining codes, recover devices, or close settled sessions.</p>
     </div>
   </div>
 
-  <div th:if="${#lists.isEmpty(activeSessions)}" class="alert alert-light border">
-    No active dining sessions right now.
+  <div th:if="${joinCodeBanner}" class="alert alert-success fw-semibold" role="status" th:text="${joinCodeBanner}">
+    Joining code generated
+  </div>
+  <div th:if="${errorBanner}" class="alert alert-danger" role="alert" th:text="${errorBanner}">
+    Error
+  </div>
+
+  <div th:if="${#lists.isEmpty(tables)}" class="alert alert-light border">
+    No active dining tables configured yet. Ask Owner/Manager to create tables under Admin &rarr; Tables.
   </div>
 
   <div class="row g-3">
-    <div class="col-12 col-md-6 col-lg-4" th:each="ts : ${activeSessions}">
+    <div class="col-12 col-md-6 col-lg-4" th:each="tbl : ${tables}"
+         th:with="ts=${sessionByTableId[tbl.id]}">
       <div class="card border-0 shadow-sm h-100">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <h2 class="h5 fw-bold mb-0" th:text="${ts.tableCode}">T-04</h2>
-            <span class="badge text-bg-success" th:text="${ts.status}">OPEN</span>
+        <div class="card-body d-flex flex-column justify-content-between gap-2">
+          <div>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <h2 class="h5 fw-bold mb-0" th:text="${tbl.tableCode}">T-04</h2>
+              <span class="badge"
+                    th:classappend="${ts != null ? 'text-bg-success' : 'text-bg-secondary'}"
+                    th:text="${ts != null ? ts.status : 'AVAILABLE'}">AVAILABLE</span>
+            </div>
+            <p class="small text-muted mb-2">
+              <span th:text="${tbl.diningArea != null ? tbl.diningArea.name : 'Main Dining'}">Main Dining</span>
+              · Seats <span th:text="${tbl.capacity}">4</span>
+              <span th:if="${ts != null}"> · Attempts <span th:text="${ts.joinAttemptCount}">0</span>/5</span>
+            </p>
           </div>
-          <p class="small text-muted mb-0">
-            Session #<span th:text="${ts.id}">1</span> · Attempts: <span th:text="${ts.joinAttemptCount}">0</span>/5
-          </p>
+
+          <div th:if="${ts == null}">
+            <form th:action="@{/waiter/tables/open}" method="post">
+              <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+              <input type="hidden" name="diningTableId" th:value="${tbl.id}">
+              <input type="hidden" name="tableCode" th:value="${tbl.tableCode}">
+              <button type="submit" class="btn btn-primary btn-sm w-100" style="min-height: 44px;">
+                Open Table Session
+              </button>
+            </form>
+          </div>
+
+          <div th:if="${ts != null}" class="d-flex flex-wrap gap-2">
+            <form th:action="@{/waiter/tables/{id}/regenerate(id=${ts.id})}" method="post" class="flex-grow-1">
+              <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+              <button type="submit" class="btn btn-outline-primary btn-sm w-100" style="min-height: 44px;">
+                New Code
+              </button>
+            </form>
+            <form th:action="@{/waiter/tables/{id}/recover(id=${ts.id})}" method="post" class="flex-grow-1">
+              <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+              <button type="submit" class="btn btn-outline-warning btn-sm w-100" style="min-height: 44px;">
+                Recover
+              </button>
+            </form>
+            <form th:action="@{/waiter/tables/{id}/close(id=${ts.id})}" method="post" class="w-100">
+              <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+              <button type="submit" class="btn btn-outline-danger btn-sm w-100" style="min-height: 44px;">
+                Close Session
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 </html>
-

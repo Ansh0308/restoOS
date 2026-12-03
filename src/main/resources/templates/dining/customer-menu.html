@@ -31,10 +31,14 @@
             &#8377;<span th:text="${#numbers.formatDecimal(item.unitPrice(), 1, 2)}">340.00</span>
           </p>
         </div>
-        <button type="button" class="btn btn-outline-primary btn-sm" disabled
-                style="min-height: 44px;" title="Cart opens in EXEC-03">
-          View Details
-        </button>
+        <form th:action="@{/customer/cart/add}" method="post" class="d-flex align-items-center gap-2">
+          <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+          <input type="hidden" name="menuItemId" th:value="${item.id()}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="btn btn-primary btn-sm" style="min-height: 44px;">
+            Add to Cart
+          </button>
+        </form>
       </div>
     </article>
   </div>
