@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-customer :: layout('Your Orders — RestoOS', 'The Urban Fork', ${tableLabel}, 'orders', ~{::section})}">
+<section class="py-2">
+  <h1 class="h4 fw-bold mb-3">Your Orders</h1>
+
+  <div th:if="${#lists.isEmpty(orders)}" class="alert alert-light border">
+    No orders placed yet. <a th:href="@{/customer/menu}" class="alert-link">Browse the menu</a> to start ordering.
+  </div>
+
+  <div class="d-flex flex-column gap-3" th:if="${!#lists.isEmpty(orders)}">
+    <article class="card border-0 shadow-sm" th:each="order : ${orders}">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <a th:href="@{/customer/orders/{id}(id=${order.orderId()})}" class="h6 fw-bold text-decoration-none mb-0">
+            Order #<span th:text="${order.orderId()}">1</span>
+          </a>
+          <span class="badge text-bg-primary" th:text="${order.status()}">PLACED</span>
+        </div>
+        <div class="small text-muted mb-2" style="font-variant-numeric: tabular-nums;">
+          Subtotal: &#8377;<span th:text="${#numbers.formatDecimal(order.subtotalAmount(), 1, 2)}">340.00</span>
+          · <span th:text="${#lists.size(order.items())}">1</span> item(s)
+        </div>
+        <a th:href="@{/customer/orders/{id}(id=${order.orderId()})}"
+           class="btn btn-outline-primary btn-sm" style="min-height: 44px; display: inline-flex; align-items: center;">
+          View Details
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+</html>
+

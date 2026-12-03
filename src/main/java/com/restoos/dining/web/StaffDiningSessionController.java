@@ -2,6 +2,9 @@ package com.restoos.dining.web;
 
 import com.restoos.dining.domain.TableSession;
 import com.restoos.dining.service.TableSessionService;
+import com.restoos.shared.domain.DomainException;
+import com.restoos.tablemanagement.domain.DiningTable;
+import com.restoos.tablemanagement.service.TableManagementService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -12,10 +15,15 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * Staff TableSession management dashboard (WTR-07) and REST endpoints for open/regenerate/recover/close.
@@ -24,17 +32,94 @@ import java.util.List;
 public class StaffDiningSessionController {
 
     private final TableSessionService sessionService;
+    private final TableManagementService tableManagementService;
 
-    public StaffDiningSessionController(TableSessionService sessionService) {
+    public StaffDiningSessionController(
+            TableSessionService sessionService,
+            TableManagementService tableManagementService
+    ) {
         this.sessionService = sessionService;
+        this.tableManagementService = tableManagementService;
     }
 
     @GetMapping("/waiter/tables")
     public String waiterTables(Model model) {
         List<TableSession> activeSessions = sessionService.listActiveSessions();
+        Map<Long, TableSession> sessionByTableId = activeSessions.stream()
+                .collect(Collectors.toMap(TableSession::getDiningTableId, Function.identity(), (a, b) -> a));
+        List<DiningTable> tables = tableManagementService.listTables().stream()
+                .filter(DiningTable::isActive)
+                .toList();
+
+        model.addAttribute("tables", tables);
+        model.addAttribute("sessionByTableId", sessionByTableId);
         model.addAttribute("activeSessions", activeSessions);
         model.addAttribute("staffName", "Floor Staff");
         return "dining/waiter-tables";
+    }
+
+    @PostMapping("/waiter/tables/open")
+    public String openSessionFromUi(
+            @RequestParam Long diningTableId,
+            @RequestParam String tableCode,
+            RedirectAttributes redirectAttributes
+    ) {
+        try {
+            TableSessionService.OpenedSessionResult result =
+                    sessionService.openSession(diningTableId, tableCode, 1L);
+            redirectAttributes.addFlashAttribute("joinCodeBanner",
+                    "Table " + tableCode + " opened! 15-min Joining Code: " + result.rawJoinCode());
+        } catch (DomainException ex) {
+            redirectAttributes.addFlashAttribute("errorBanner", ex.getMessage());
+        }
+        return "redirect:/waiter/tables";
+    }
+
+    @PostMapping("/waiter/tables/{tableSessionId}/regenerate")
+    public String regenerateCodeFromUi(
+            @PathVariable Long tableSessionId,
+            RedirectAttributes redirectAttributes
+    ) {
+        try {
+            TableSessionService.OpenedSessionResult result = sessionService.regenerateJoinCode(tableSessionId, 1L);
+            redirectAttributes.addFlashAttribute("joinCodeBanner",
+                    "New 15-min Joining Code for " + result.session().getTableCode() + ": " + result.rawJoinCode());
+        } catch (DomainException ex) {
+            redirectAttributes.addFlashAttribute("errorBanner", ex.getMessage());
+        }
+        return "redirect:/waiter/tables";
+    }
+
+    @PostMapping("/waiter/tables/{tableSessionId}/recover")
+    public String recoverFromUi(
+            @PathVariable Long tableSessionId,
+            RedirectAttributes redirectAttributes
+    ) {
+        try {
+            TableSessionService.OpenedSessionResult result =
+                    sessionService.recoverCustomerSession(tableSessionId, 1L, "Waiter device transfer");
+            redirectAttributes.addFlashAttribute("joinCodeBanner",
+                    "Previous customer revoked for " + result.session().getTableCode()
+                            + ". New Joining Code: " + result.rawJoinCode());
+        } catch (DomainException ex) {
+            redirectAttributes.addFlashAttribute("errorBanner", ex.getMessage());
+        }
+        return "redirect:/waiter/tables";
+    }
+
+    @PostMapping("/waiter/tables/{tableSessionId}/close")
+    public String closeFromUi(
+            @PathVariable Long tableSessionId,
+            RedirectAttributes redirectAttributes
+    ) {
+        try {
+            TableSession closed = sessionService.closeSession(tableSessionId, 1L, true);
+            redirectAttributes.addFlashAttribute("joinCodeBanner",
+                    "Table " + closed.getTableCode() + " session closed.");
+        } catch (DomainException ex) {
+            redirectAttributes.addFlashAttribute("errorBanner", ex.getMessage());
+        }
+        return "redirect:/waiter/tables";
     }
 
     @PostMapping("/api/staff/sessions/open")

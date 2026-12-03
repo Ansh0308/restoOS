@@ -33,7 +33,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/css/**", "/js/**", "/icons/**", "/images/**", "/webjars/**",
                                 "/actuator/health/**", "/login", "/error",
-                                "/t/**", "/customer/**", "/api/customer/**", "/api/webhooks/razorpay/**"
+                                "/t/**", "/customer/**", "/api/customer/**", "/api/webhooks/razorpay/**", "/ws/**"
                         ).permitAll()
                         // Owner-only restaurant configuration (OWN-19)
                         .requestMatchers("/admin/settings/**", "/api/admin/settings/**")
