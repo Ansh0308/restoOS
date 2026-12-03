@@ -7,11 +7,11 @@
 
 ---
 
-## `EXEC-01` — Shared UI Foundation (`T-01.3`, 3 pts, Reviewer: Ansh, `NOT STARTED`)
-- [ ] **Branch:** `feat/bhavin/t-01-3-ui-foundation` (after `T-01.1` merges)
-- [ ] Translate `04-DESIGN-TOKENS.json` (`#142D27`, `#16836D`, `#F7F6F2`, `#C28B48`, `#18221F`, `#6B7B75`, Dark KDS `#0F1E1A`) into CSS custom properties
-- [ ] Create `templates/layouts/base-*.html`, `templates/fragments/` (status badges, modals, connectivity banner), Bootstrap Icons SVG, `stomp-client.js` skeleton
-- [ ] Verify Thymeleaf rendering in `@WebMvcTest`.
+## `EXEC-01` — Shared UI Foundation (`T-01.3`, 3 pts, Reviewer: Ansh, `MERGED — PENDING GATE-01`)
+- [x] **Branch:** `feat/bhavin/t-01-3-ui-foundation` (after `T-01.1` merges)
+- [x] Translate `04-DESIGN-TOKENS.json` (`#142D27`, `#16836D`, `#F7F6F2`, `#C28B48`, `#18221F`, `#6B7B75`, Dark KDS `#0F1E1A`) into CSS custom properties
+- [x] Create `templates/layouts/base-*.html`, `templates/fragments/` (status badges, modals, connectivity banner), Bootstrap Icons SVG, `stomp-client.js` skeleton
+- [x] Verify Thymeleaf rendering in `@WebMvcTest`.
 
 ## `EXEC-02` — Tables, ZXing QR & Menu Management (`T-02.2`, 5 pts, Reviewer: Ansh, `NOT STARTED`)
 - [ ] **Branch:** `feat/bhavin/t-02-2-tables-menu` (`V3__tables_qr_and_menu.sql`)

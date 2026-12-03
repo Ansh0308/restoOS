@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!-- 5-State Order Lifecycle + Exceptional Outcomes (REJECTED, CANCELLED) -->
+  <span th:fragment="orderStatus(status)"
+        class="restoos-badge"
+        th:classappend="${status == 'PLACED' ? 'restoos-badge-placed' :
+                         (status == 'ACCEPTED' ? 'restoos-badge-accepted' :
+                         (status == 'PREPARING' ? 'restoos-badge-preparing' :
+                         (status == 'READY' ? 'restoos-badge-ready' :
+                         (status == 'SERVED' ? 'restoos-badge-served' :
+                         (status == 'REJECTED' ? 'restoos-badge-rejected' : 'restoos-badge-cancelled')))))}"
+        th:switch="${status}">
+    <th:block th:case="'PLACED'">
+      <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#receipt}"></use></svg>
+      <span>Placed</span>
+    </th:block>
+    <th:block th:case="'ACCEPTED'">
+      <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check-circle}"></use></svg>
+      <span>Accepted</span>
+    </th:block>
+    <th:block th:case="'PREPARING'">
+      <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#fire}"></use></svg>
+      <span>Preparing</span>
+    </th:block>
+    <th:block th:case="'READY'">
+      <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
+      <span>Ready</span>
+    </th:block>
+    <th:block th:case="'SERVED'">
+      <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check2-all}"></use></svg>
+      <span>Served</span>
+    </th:block>
+    <th:block th:case="'REJECTED'">
+      <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#x-circle}"></use></svg>
+      <span>Rejected</span>
+    </th:block>
+    <th:block th:case="*">
+      <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#slash-circle}"></use></svg>
+      <span th:text="${status == 'CANCELLED' ? 'Cancelled' : status}">Cancelled</span>
+    </th:block>
+  </span>
+
+  <!-- Payment Status Badge -->
+  <span th:fragment="paymentStatus(status)"
+        class="restoos-badge"
+        th:classappend="${status == 'SUCCESSFUL' ? 'restoos-badge-success' :
+                         (status == 'PENDING' ? 'restoos-badge-warning' :
+                         (status == 'REFUNDED' ? 'restoos-badge-info' :
+                         (status == 'FAILED' || status == 'CONFLICT_RECONCILIATION_REQUIRED' ? 'restoos-badge-danger' : 'restoos-badge-neutral')))}">
+    <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#shield-check}"></use></svg>
+    <span th:text="${status == 'CONFLICT_RECONCILIATION_REQUIRED' ? 'Reconciliation Required' : status}">INITIATED</span>
+  </span>
+
+  <!-- Service Request Status Badge -->
+  <span th:fragment="serviceRequestStatus(status)"
+        class="restoos-badge"
+        th:classappend="${status == 'RESOLVED' ? 'restoos-badge-success' :
+                         (status == 'ACKNOWLEDGED' ? 'restoos-badge-info' : 'restoos-badge-warning')}">
+    <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
+    <span th:text="${status}">PENDING</span>
+  </span>
+
+  <!-- Delivery Claim Status Badge -->
+  <span th:fragment="deliveryClaimStatus(status)"
+        class="restoos-badge"
+        th:classappend="${status == 'COMPLETED' ? 'restoos-badge-success' :
+                         (status == 'CLAIMED' ? 'restoos-badge-info' : 'restoos-badge-neutral')}">
+    <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check2-all}"></use></svg>
+    <span th:text="${status}">CLAIMED</span>
+  </span>
+
+  <!-- Preparation Issue Status Badge -->
+  <span th:fragment="preparationIssueStatus(status)"
+        class="restoos-badge"
+        th:classappend="${status == 'RESOLVED' ? 'restoos-badge-success' : 'restoos-badge-danger'}">
+    <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#exclamation-triangle}"></use></svg>
+    <span th:text="${status}">OPEN</span>
+  </span>
+</body>
+</html>

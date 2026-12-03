@@ -1,0 +1,139 @@
+/* RestoOS Bootstrap 5.3.x Overrides — Concept A */
+:root {
+  --bs-primary: #142D27;
+  --bs-primary-rgb: 20, 45, 39;
+  --bs-secondary: #C28B48;
+  --bs-secondary-rgb: 194, 139, 72;
+  --bs-success: #0E5A47;
+  --bs-success-rgb: 14, 90, 71;
+  --bs-warning: #854D0E;
+  --bs-warning-rgb: 133, 77, 14;
+  --bs-danger: #991B1B;
+  --bs-danger-rgb: 153, 27, 27;
+  --bs-info: #075985;
+  --bs-info-rgb: 7, 89, 133;
+  --bs-body-bg: var(--restoos-surface-bg);
+  --bs-body-color: var(--restoos-text-primary);
+  --bs-body-font-family: var(--restoos-font-body);
+  --bs-heading-color: var(--restoos-text-primary);
+  --bs-border-color: var(--restoos-border);
+  --bs-link-color: #16836D;
+  --bs-link-hover-color: #142D27;
+  --bs-focus-ring-color: rgba(22, 131, 109, 0.35);
+  --bs-border-radius: var(--restoos-radius-md);
+  --bs-border-radius-sm: var(--restoos-radius-sm);
+  --bs-border-radius-lg: var(--restoos-radius-lg);
+}
+
+h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
+  font-family: var(--restoos-font-heading);
+}
+
+/* Primary, Accent, Secondary & Danger Buttons (WCAG 2.2 AA contrast & 44px touch targets) */
+.btn {
+  min-height: var(--restoos-touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--restoos-space-sm);
+  font-weight: 600;
+  border-radius: var(--restoos-radius-md);
+  transition: background-color var(--restoos-motion-fast) var(--restoos-motion-easing),
+              border-color var(--restoos-motion-fast) var(--restoos-motion-easing),
+              color var(--restoos-motion-fast) var(--restoos-motion-easing);
+}
+
+.btn-sm {
+  min-height: 36px;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--restoos-brand-on-primary);
+  --bs-btn-bg: var(--restoos-brand-primary);
+  --bs-btn-border-color: var(--restoos-brand-primary);
+  --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-hover-bg: #1C3E36;
+  --bs-btn-hover-border-color: #1C3E36;
+  --bs-btn-active-bg: #0F231E;
+  --bs-btn-active-border-color: #0F231E;
+}
+
+.btn-accent {
+  --bs-btn-color: var(--restoos-brand-on-accent);
+  --bs-btn-bg: var(--restoos-brand-accent);
+  --bs-btn-border-color: var(--restoos-brand-accent);
+  --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-hover-bg: #116B59;
+  --bs-btn-hover-border-color: #116B59;
+  --bs-btn-active-bg: #0E5A47;
+  --bs-btn-active-border-color: #0E5A47;
+  color: var(--restoos-brand-on-accent);
+  background-color: var(--restoos-brand-accent);
+  border-color: var(--restoos-brand-accent);
+}
+
+.btn-secondary {
+  --bs-btn-color: var(--restoos-brand-on-secondary);
+  --bs-btn-bg: var(--restoos-brand-secondary);
+  --bs-btn-border-color: var(--restoos-brand-secondary);
+  --bs-btn-hover-color: var(--restoos-brand-on-secondary);
+  --bs-btn-hover-bg: #B47E3D;
+  --bs-btn-hover-border-color: #B47E3D;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--restoos-brand-primary);
+  --bs-btn-border-color: var(--restoos-input-border);
+  --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-hover-bg: var(--restoos-brand-primary);
+  --bs-btn-hover-border-color: var(--restoos-brand-primary);
+}
+
+.btn-danger {
+  --bs-btn-color: #FFFFFF;
+  --bs-btn-bg: #991B1B;
+  --bs-btn-border-color: #991B1B;
+  --bs-btn-hover-bg: #7F1D1D;
+  --bs-btn-hover-border-color: #7F1D1D;
+}
+
+/* Form Controls: >= 3:1 border contrast via #6B7B75 */
+.form-control,
+.form-select {
+  min-height: var(--restoos-touch-min);
+  border-color: var(--restoos-input-border);
+  color: var(--restoos-text-primary);
+  background-color: var(--restoos-surface-default);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--restoos-focus-ring);
+  box-shadow: 0 0 0 2px rgba(22, 131, 109, 0.28);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: var(--restoos-disabled-bg);
+  color: var(--restoos-text-secondary);
+}
+
+/* Visible Keyboard Focus & Clear Sticky Bars (WCAG 2.4.7 & 2.4.11) */
+:focus-visible {
+  outline: 2px solid var(--restoos-focus-ring);
+  outline-offset: 2px;
+  scroll-margin-top: 80px;
+  scroll-margin-bottom: 72px;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

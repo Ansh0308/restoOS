@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <div id="order-badges">
+    <span th:replace="~{fragments/status-badge :: orderStatus('PLACED')}"></span>
+    <span th:replace="~{fragments/status-badge :: orderStatus('ACCEPTED')}"></span>
+    <span th:replace="~{fragments/status-badge :: orderStatus('PREPARING')}"></span>
+    <span th:replace="~{fragments/status-badge :: orderStatus('READY')}"></span>
+    <span th:replace="~{fragments/status-badge :: orderStatus('SERVED')}"></span>
+    <span th:replace="~{fragments/status-badge :: orderStatus('REJECTED')}"></span>
+    <span th:replace="~{fragments/status-badge :: orderStatus('CANCELLED')}"></span>
+  </div>
+  <div id="other-badges">
+    <span th:replace="~{fragments/status-badge :: paymentStatus('CONFLICT_RECONCILIATION_REQUIRED')}"></span>
+    <span th:replace="~{fragments/status-badge :: serviceRequestStatus('ACKNOWLEDGED')}"></span>
+    <span th:replace="~{fragments/status-badge :: preparationIssueStatus('OPEN')}"></span>
+  </div>
+  <div id="banners">
+    <div th:replace="~{fragments/connectivity-banner :: banner('LIVE')}"></div>
+    <div th:replace="~{fragments/connectivity-banner :: banner('RECONNECTING')}"></div>
+    <div th:replace="~{fragments/connectivity-banner :: banner('OFFLINE')}"></div>
+  </div>
+  <div th:replace="~{fragments/modal :: confirmModal('revokeQrModal', 'Revoke QR Code', 'Are you sure?', 'Revoke QR', 'danger')}"></div>
+  <span th:replace="~{fragments/icons :: icon('qr-code')}"></span>
+</body>
+</html>

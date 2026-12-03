@@ -1,0 +1,48 @@
+/* RestoOS Dark Kitchen Display System (KDS) Theme
+ * Approved default theme Q-P3-03: #0F1E1A surface, #F7F6F2 primary text, #9FD5C4 muted text
+ * Zero decorative motion; >= 48x48px touch targets.
+ */
+body.restoos-kds-surface {
+  background-color: var(--restoos-surface-kds-dark);
+  color: var(--restoos-text-inverse);
+  font-family: var(--restoos-font-body);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.restoos-kds-header {
+  background-color: #142D27;
+  border-bottom: 1px solid var(--restoos-surface-kds-border);
+  color: var(--restoos-text-inverse);
+}
+
+.restoos-kds-muted {
+  color: var(--restoos-text-kds-muted);
+}
+
+.restoos-kds-ticket {
+  background-color: var(--restoos-surface-kds-card);
+  border: 1px solid var(--restoos-surface-kds-border);
+  border-radius: var(--restoos-radius-lg);
+  color: var(--restoos-text-inverse);
+}
+
+.restoos-kds-table-title {
+  font-family: var(--restoos-font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.restoos-kds-surface .btn,
+.restoos-kds-btn {
+  min-height: var(--restoos-kds-touch-min);
+  min-width: var(--restoos-kds-touch-min);
+  transition: none !important;
+}
+
+.restoos-kds-grid {
+  display: grid;
+  gap: var(--restoos-dashboard-gap);
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}

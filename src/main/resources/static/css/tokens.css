@@ -1,0 +1,114 @@
+/* RestoOS Design Tokens — Concept A: Modern Hospitality
+ * Authoritative source: DOC/03-DESIGN-SYSTEM/04-DESIGN-TOKENS.json
+ * Dark KDS default: #0F1E1A (Q-P3-03)
+ */
+:root {
+  /* Brand Colors */
+  --restoos-brand-primary: #142D27;
+  --restoos-brand-on-primary: #FFFFFF;
+  --restoos-brand-secondary: #C28B48;
+  --restoos-brand-on-secondary: #18221F;
+  --restoos-brand-accent: #16836D;
+  --restoos-brand-on-accent: #FFFFFF;
+
+  /* Surfaces */
+  --restoos-surface-bg: #F7F6F2;
+  --restoos-surface-default: #FFFFFF;
+  --restoos-surface-elevated: #FFFFFF;
+  --restoos-surface-subtle: #EFECE4;
+  --restoos-surface-kds-dark: #0F1E1A;
+  --restoos-surface-kds-card: #162B25;
+  --restoos-surface-kds-border: #25463D;
+
+  /* Text */
+  --restoos-text-primary: #18221F;
+  --restoos-text-secondary: #43534E;
+  --restoos-text-muted: #5E6E68;
+  --restoos-text-inverse: #F7F6F2;
+  --restoos-text-kds-muted: #9FD5C4;
+  --restoos-text-disabled: #8A9692;
+
+  /* UI & Borders */
+  --restoos-border: #DCD7CB;
+  --restoos-input-border: #6B7B75;
+  --restoos-divider: #E8E4DA;
+  --restoos-focus-ring: #16836D;
+  --restoos-disabled-bg: #E5E2D9;
+
+  /* Semantic */
+  --restoos-success-bg: #E6F4EF;
+  --restoos-success-text: #0E5A47;
+  --restoos-success-border: #9FD5C4;
+  --restoos-warning-bg: #FEF3C7;
+  --restoos-warning-text: #854D0E;
+  --restoos-warning-border: #FCD34D;
+  --restoos-danger-bg: #FEE2E2;
+  --restoos-danger-text: #991B1B;
+  --restoos-danger-border: #FCA5A5;
+  --restoos-info-bg: #E0F2FE;
+  --restoos-info-text: #075985;
+  --restoos-info-border: #7DD3FC;
+
+  /* Order Lifecycle Statuses (5-State + Exceptions) */
+  --restoos-status-placed-bg: #E0F2FE;
+  --restoos-status-placed-text: #075985;
+  --restoos-status-accepted-bg: #EEF2FF;
+  --restoos-status-accepted-text: #3730A3;
+  --restoos-status-preparing-bg: #FEF3C7;
+  --restoos-status-preparing-text: #854D0E;
+  --restoos-status-ready-bg: #E6F4EF;
+  --restoos-status-ready-text: #0E5A47;
+  --restoos-status-served-bg: #E5E7EB;
+  --restoos-status-served-text: #1F2937;
+  --restoos-status-rejected-bg: #FEE2E2;
+  --restoos-status-rejected-text: #991B1B;
+  --restoos-status-cancelled-bg: #F3F4F6;
+  --restoos-status-cancelled-text: #4B5563;
+
+  /* Typography */
+  --restoos-font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --restoos-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --restoos-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing (4px base unit) */
+  --restoos-space-xs: 0.25rem;
+  --restoos-space-sm: 0.5rem;
+  --restoos-space-md: 1rem;
+  --restoos-space-lg: 1.5rem;
+  --restoos-space-xl: 2rem;
+  --restoos-space-xxl: 3rem;
+  --restoos-touch-padding: 0.75rem;
+  --restoos-dashboard-gap: 1rem;
+
+  /* Borders & Radii */
+  --restoos-border-thin: 1px;
+  --restoos-border-medium: 2px;
+  --restoos-radius-sm: 6px;
+  --restoos-radius-md: 10px;
+  --restoos-radius-lg: 14px;
+  --restoos-radius-pill: 9999px;
+
+  /* Elevation */
+  --restoos-shadow-sm: 0 1px 2px rgba(20, 45, 39, 0.06);
+  --restoos-shadow-md: 0 4px 12px rgba(20, 45, 39, 0.08);
+  --restoos-shadow-lg: 0 10px 24px rgba(20, 45, 39, 0.12);
+
+  /* Layout Containers */
+  --restoos-container-customer: 640px;
+  --restoos-container-waiter: 960px;
+  --restoos-container-owner: 1360px;
+  --restoos-sidebar-width: 240px;
+
+  /* Z-Index */
+  --restoos-z-sticky: 1020;
+  --restoos-z-drawer: 1040;
+  --restoos-z-modal: 1055;
+  --restoos-z-toast: 1080;
+
+  /* Interaction & Motion */
+  --restoos-touch-min: 44px;
+  --restoos-kds-touch-min: 48px;
+  --restoos-motion-fast: 120ms;
+  --restoos-motion-normal: 200ms;
+  --restoos-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}

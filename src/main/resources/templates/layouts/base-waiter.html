@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(pageTitle, staffName, activeNav, content)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${pageTitle ?: 'RestoOS Waiter Dashboard'}">RestoOS Waiter Dashboard</title>
+  <link rel="icon" type="image/svg+xml" th:href="@{/icons/logo-concept-1-favicon.svg}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/tokens.css}">
+  <link rel="stylesheet" th:href="@{/css/bootstrap-overrides.css}">
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+</head>
+<body class="restoos-light-surface d-flex flex-column min-vh-100">
+  <a class="restoos-skip-link" href="#main-content">Skip to waiter floor</a>
+  <div th:replace="~{fragments/header :: staffHeader('Waiter Floor', ${staffName}, 'WAITER')}"></div>
+  <div th:replace="~{fragments/connectivity-banner :: banner('LIVE')}"></div>
+
+  <nav aria-label="Waiter Navigation" class="bg-white border-bottom px-3 py-2 restoos-no-print">
+    <div class="restoos-container-waiter d-flex flex-wrap gap-2">
+      <a class="btn btn-sm"
+         th:classappend="${activeNav == 'overview' ? 'btn-primary' : 'btn-outline-primary'}"
+         th:href="@{/waiter/overview}"
+         th:attr="aria-current=${activeNav == 'overview' ? 'page' : null}">Overview</a>
+      <a class="btn btn-sm"
+         th:classappend="${activeNav == 'ready' ? 'btn-primary' : 'btn-outline-primary'}"
+         th:href="@{/waiter/ready}"
+         th:attr="aria-current=${activeNav == 'ready' ? 'page' : null}">Ready to Collect</a>
+      <a class="btn btn-sm"
+         th:classappend="${activeNav == 'claims' ? 'btn-primary' : 'btn-outline-primary'}"
+         th:href="@{/waiter/claims}"
+         th:attr="aria-current=${activeNav == 'claims' ? 'page' : null}">My Active Claims</a>
+      <a class="btn btn-sm"
+         th:classappend="${activeNav == 'tables' ? 'btn-primary' : 'btn-outline-primary'}"
+         th:href="@{/waiter/tables}"
+         th:attr="aria-current=${activeNav == 'tables' ? 'page' : null}">Tables</a>
+      <a class="btn btn-sm"
+         th:classappend="${activeNav == 'calls' ? 'btn-primary' : 'btn-outline-primary'}"
+         th:href="@{/waiter/calls}"
+         th:attr="aria-current=${activeNav == 'calls' ? 'page' : null}">Waiter Calls</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="flex-grow-1 py-3 px-3">
+    <div class="restoos-container-waiter">
+      <th:block th:replace="${content}"></th:block>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script th:src="@{/js/stomp-client.js}" defer></script>
+  <script th:src="@{/js/ui-core.js}" defer></script>
+</body>
+</html>

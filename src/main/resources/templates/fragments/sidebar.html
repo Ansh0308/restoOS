@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <aside th:fragment="adminSidebar(activeSection)" class="restoos-sidebar p-3 d-none d-lg-flex flex-column gap-3 restoos-no-print">
+    <div class="d-flex align-items-center gap-2 px-2">
+      <img th:src="@{/icons/logo-concept-1-dark-bg.svg}" alt="RestoOS" width="36" height="36">
+      <div>
+        <div class="fw-bold text-white lh-1">RestoOS</div>
+        <small class="restoos-kds-muted">Operations &amp; ERP</small>
+      </div>
+    </div>
+    <nav aria-label="Admin Navigation" class="nav flex-column gap-1">
+      <a class="nav-link" th:href="@{/admin/dashboard}"
+         th:attr="aria-current=${activeSection == 'dashboard' ? 'page' : null}">
+        <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#grid}"></use></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-link" th:href="@{/admin/live}"
+         th:attr="aria-current=${activeSection == 'live' ? 'page' : null}">
+        <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
+        <span>Live Operations</span>
+      </a>
+      <a class="nav-link" th:href="@{/admin/orders}"
+         th:attr="aria-current=${activeSection == 'orders' ? 'page' : null}">
+        <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#receipt}"></use></svg>
+        <span>Orders</span>
+      </a>
+      <a class="nav-link" th:href="@{/admin/tables}"
+         th:attr="aria-current=${activeSection == 'tables' ? 'page' : null}">
+        <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#qr-code}"></use></svg>
+        <span>Tables &amp; QR</span>
+      </a>
+      <a class="nav-link" th:href="@{/admin/menu}"
+         th:attr="aria-current=${activeSection == 'menu' ? 'page' : null}">
+        <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#list}"></use></svg>
+        <span>Menu</span>
+      </a>
+      <a class="nav-link" th:href="@{/admin/staff}"
+         th:attr="aria-current=${activeSection == 'staff' ? 'page' : null}">
+        <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#person}"></use></svg>
+        <span>Staff</span>
+      </a>
+      <a class="nav-link" th:href="@{/admin/audit}"
+         th:attr="aria-current=${activeSection == 'audit' ? 'page' : null}">
+        <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#shield-check}"></use></svg>
+        <span>Audit History</span>
+      </a>
+    </nav>
+  </aside>
+</body>
+</html>

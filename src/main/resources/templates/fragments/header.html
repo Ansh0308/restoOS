@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!-- Customer Sticky Top Header -->
+  <header th:fragment="customerHeader(restaurantName, tableLabel)" class="restoos-sticky-header py-2 px-3">
+    <div class="restoos-container-customer d-flex align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <img th:src="@{/icons/logo-concept-1-monogram.svg}" alt="RestoOS" width="32" height="32">
+        <div>
+          <div class="fw-bold lh-sm" th:text="${restaurantName ?: 'RestoOS'}">RestoOS</div>
+          <span class="badge text-bg-light border restoos-mono" th:text="${tableLabel ?: 'Table'}">Table</span>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="small text-secondary" aria-label="Currency">INR (&#8377;)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Staff / Waiter / Admin Top Header -->
+  <header th:fragment="staffHeader(surfaceTitle, staffName, roleLabel)" class="restoos-sticky-header py-2 px-3">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-2">
+        <img th:src="@{/icons/logo-concept-1-monogram.svg}" alt="RestoOS" width="32" height="32">
+        <span class="fw-bold fs-5" th:text="${surfaceTitle ?: 'RestoOS'}">RestoOS</span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="small fw-semibold" th:text="${staffName ?: 'Staff'}">Staff</span>
+        <span class="restoos-badge restoos-badge-info" th:text="${roleLabel ?: 'STAFF'}">STAFF</span>
+      </div>
+    </div>
+  </header>
+</body>
+</html>

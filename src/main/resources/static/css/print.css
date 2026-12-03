@@ -1,0 +1,22 @@
+/* RestoOS Print Stylesheet for Browser-Printable Receipts (OWN-20) */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 12pt;
+  }
+
+  .restoos-no-print,
+  .restoos-sidebar,
+  .restoos-sticky-header,
+  .restoos-bottom-nav,
+  .restoos-connectivity-banner,
+  .restoos-skip-link {
+    display: none !important;
+  }
+
+  .restoos-card {
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+  }
+}
