@@ -19,10 +19,10 @@
 - [x] Implement `CUS-01`, `CUS-02`, `CUS-03`, `CUS-11`, `WTR-07` (via `MenuReadContract` / `FakeMenuReadService` fallback)
 - [x] Tests: `TST-SEC-002`, `003`, `TST-SES-001`, `TST-MNU-001` (`.\mvnw.cmd test` PASS `15/15` incl. partial UQ index concurrency + 5-attempt lockout); DoD: PR ready for Trith.
 
-## `EXEC-03` — Cart, Order Placement & Snapshots (`T-03.1`, 5 pts, Reviewer: Trith, `NOT STARTED`)
-- [ ] **Branch:** `feat/ansh/t-03-1-ordering` (`V5__orders_and_snapshots.sql`)
-- [ ] Implement `ordering/` (Cart, server-side price/stock validation, `Idempotency-Key`, `Order`/`OrderItem` `BigDecimal` snapshots, `OrderStatusEvent`, customer pre-accept cancel `PLACED`)
-- [ ] Implement `CUS-04`, `CUS-05` + `TST-CRT-001`, `TST-ORD-001`–`003`, `TST-CAN-001` (pre-accept).
+## `EXEC-03` — Cart, Order Placement & Snapshots (`T-03.1`, 5 pts, Reviewer: Trith, `READY FOR REVIEW`)
+- [x] **Branch:** `feat/ansh/t-03-1-ordering` (`V5__orders_and_snapshots.sql`)
+- [x] Implement `ordering/` (Cart, server-side price/stock validation, `Idempotency-Key`, `Order`/`OrderItem` `BigDecimal` snapshots, `OrderStatusEvent`, customer pre-accept cancel `PLACED`)
+- [x] Implement `CUS-04`, `CUS-05` + `TST-CRT-001`, `TST-ORD-001`–`003`, `TST-CAN-001` (pre-accept) (`.\mvnw.cmd test` PASS `29/29`).
 
 ## `EXEC-04` — STOMP Notifications & Customer Live Tracking (`T-04.1`, 5 pts, Reviewer: Trith, `NOT STARTED`)
 - [ ] **Branch:** `feat/ansh/t-04-1-stomp-customer-live`
