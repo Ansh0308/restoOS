@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-admin :: layout('Roles & Permissions', ${staffName}, ${roleLabel}, 'staff', ~{::section})}">
+<body>
+<section class="d-grid gap-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Roles &amp; Permissions</h1>
+      <p class="text-secondary mb-0">Least-privilege preset roles enforced server-side across RestoOS (OWN-10).</p>
+    </div>
+    <a th:href="@{/admin/staff}" class="btn btn-outline-secondary btn-sm">Back to Staff</a>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-6" th:each="role : ${roles}">
+      <div class="card restoos-card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h5 fw-bold mb-0" th:text="${role.displayName}"></h2>
+            <code class="small" th:text="'ROLE_' + ${role.name()}"></code>
+          </div>
+          <p class="text-secondary mb-0" th:text="${role.description}"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
+

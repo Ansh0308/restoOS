@@ -7,16 +7,16 @@
 
 ---
 
-## `EXEC-01` — Project Scaffold, Docker PG 16 & Flyway V1 (`T-01.1`, 3 pts, Reviewer: Bhavin, `READY FOR REVIEW`)
+## `EXEC-01` — Project Scaffold, Docker PG 16 & Flyway V1 (`T-01.1`, 3 pts, Reviewer: Bhavin, `COMPLETE`)
 - [x] **Branch:** `feat/trith/t-01-1-foundation-scaffold`
 - [x] Verify Java 21, Docker Engine, ports; generate Maven Wrapper (`mvnw`/`mvnw.cmd`), `pom.xml` (Boot 3.5.x, PG 16, Flyway `flyway-database-postgresql`, ZXing, SpringDoc, Testcontainers)
 - [x] Create `compose.yaml`, `.env.example`, `.gitignore`, `application*.yml` (`ddl-auto=validate`), `V1__init.sql`, `RestoOsApplicationTests` (Testcontainers)
-- [ ] Merge to `main` first (`GATE-01` prerequisite for `T-01.2` & `T-01.3`).
+- [x] Merge to `main` first (`GATE-01` prerequisite for `T-01.2` & `T-01.3`).
 
-## `EXEC-02` — Staff Identity, RBAC & Restaurant Profile (`T-02.1`, 5 pts, Reviewer: Bhavin, `NOT STARTED`)
-- [ ] **Branch:** `feat/trith/t-02-1-identity-restaurant` (`V2__identity_and_restaurant.sql`)
-- [ ] Implement `identity/` (Spring Security RBAC, BCrypt, `StaffUser`, login/logout, `OWN-09`, `OWN-10`) & `restaurant/` (`RestaurantProfile`, `INR`/`Asia/Kolkata`/configurable tax policy, `OWN-19`)
-- [ ] Tests: `TST-CFG-001`, `TST-SEC-001` (401/403 RBAC).
+## `EXEC-02` — Staff Identity, RBAC & Restaurant Profile (`T-02.1`, 5 pts, Reviewer: Bhavin, `READY FOR REVIEW`)
+- [x] **Branch:** `feat/trith/t-02-1-identity-restaurant` (`V2__identity_and_restaurant.sql`)
+- [x] Implement `identity/` (Spring Security RBAC, BCrypt, `StaffUser`, login/logout, `OWN-09`, `OWN-10`) & `restaurant/` (`RestaurantProfile`, `INR`/`Asia/Kolkata`/configurable tax policy, `OWN-19`)
+- [x] Tests: `TST-CFG-001`, `TST-SEC-001` (401/403 RBAC).
 
 ## `EXEC-03` — Combined Billing Core & Basic Order View (`T-03.3`, 5 pts, Reviewer: Bhavin, `NOT STARTED`)
 - [ ] **Branch:** `feat/trith/t-03-3-billing-core` (`V7__bills_and_bill_lines.sql`)
