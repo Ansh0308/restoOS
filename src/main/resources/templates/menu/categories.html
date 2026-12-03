@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-admin :: layout('Menu Categories', ${staffName}, ${roleLabel}, 'menu', ~{::section})}">
+<body>
+<section class="d-grid gap-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Menu Categories</h1>
+      <p class="text-secondary mb-0">Organise menu sections and display order (OWN-03).</p>
+    </div>
+    <a th:href="@{/admin/menu}" class="btn btn-outline-primary btn-sm">Manage Food Items</a>
+  </div>
+
+  <div th:if="${successMessage}" class="alert alert-success py-2 mb-0" role="status" th:text="${successMessage}"></div>
+
+  <div class="card restoos-card">
+    <div class="card-header bg-transparent fw-semibold">Create Category</div>
+    <div class="card-body">
+      <form th:action="@{/admin/menu/categories}" method="post" class="row g-3">
+        <div class="col-md-6">
+          <label for="catName" class="form-label">Category Name</label>
+          <input id="catName" name="name" type="text" class="form-control" required maxlength="80" placeholder="e.g. Starters">
+        </div>
+        <div class="col-md-3">
+          <label for="catOrder" class="form-label">Display Order</label>
+          <input id="catOrder" name="displayOrder" type="number" class="form-control restoos-tabular" value="0">
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary w-100">Add Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card restoos-card">
+    <div class="card-header bg-transparent fw-semibold">Categories</div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Display Order</th>
+            <th scope="col">Status</th>
+            <th scope="col">Update</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:if="${#lists.isEmpty(categories)}">
+            <td colspan="4" class="text-center text-secondary py-4">No menu categories yet.</td>
+          </tr>
+          <tr th:each="c : ${categories}">
+            <td class="fw-semibold" th:text="${c.name}">Starters</td>
+            <td class="restoos-tabular" th:text="${c.displayOrder}">0</td>
+            <td>
+              <span th:if="${c.active}" class="restoos-badge restoos-badge-success">Active</span>
+              <span th:unless="${c.active}" class="restoos-badge restoos-badge-neutral">Inactive</span>
+            </td>
+            <td>
+              <form th:action="@{/admin/menu/categories/{id}/update(id=${c.id})}" method="post" class="d-flex flex-wrap gap-2 align-items-center">
+                <input type="text" name="name" class="form-control form-control-sm" style="max-width: 180px;" th:value="${c.name}" required aria-label="Category Name">
+                <input type="number" name="displayOrder" class="form-control form-control-sm" style="max-width: 90px;" th:value="${c.displayOrder}" aria-label="Display Order">
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" name="active" value="true" th:checked="${c.active}" aria-label="Active">
+                </div>
+                <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</body>
+</html>

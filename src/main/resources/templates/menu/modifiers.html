@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-admin :: layout('Item Modifiers', ${staffName}, ${roleLabel}, 'menu', ~{::section})}">
+<body>
+<section class="d-grid gap-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Modifiers — <span th:text="${item.name}">Dish</span></h1>
+      <p class="text-secondary mb-0">Configure required/optional modifier groups and INR price deltas (OWN-06).</p>
+    </div>
+    <a th:href="@{/admin/menu}" class="btn btn-outline-primary btn-sm">Back to Menu</a>
+  </div>
+
+  <div th:if="${successMessage}" class="alert alert-success py-2 mb-0" role="status" th:text="${successMessage}"></div>
+
+  <div class="card restoos-card">
+    <div class="card-header bg-transparent fw-semibold">Add Modifier Group</div>
+    <div class="card-body">
+      <form th:action="@{/admin/menu/items/{id}/modifiers/groups(id=${item.id})}" method="post" class="row g-3">
+        <div class="col-md-5">
+          <label for="groupName" class="form-label">Group Name</label>
+          <input id="groupName" name="name" type="text" class="form-control" required maxlength="80" placeholder="e.g. Spice Level">
+        </div>
+        <div class="col-md-3">
+          <label for="maxSelect" class="form-label">Max Select</label>
+          <input id="maxSelect" name="maxSelect" type="number" min="1" class="form-control restoos-tabular" value="1" required>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <div class="form-check form-switch mb-2">
+            <input id="required" name="required" class="form-check-input" type="checkbox" value="true">
+            <label class="form-check-label" for="required">Required</label>
+          </div>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary w-100">Add Group</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div th:each="gv : ${modifierGroups}" class="card restoos-card">
+    <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+      <div>
+        <span class="fw-bold" th:text="${gv.group().name}">Spice Level</span>
+        <span class="restoos-badge restoos-badge-info ms-2"
+              th:text="${gv.group().required ? 'Required' : 'Optional'}">Optional</span>
+        <span class="small text-secondary ms-2 restoos-tabular"
+              th:text="${'Max select: ' + gv.group().maxSelect}">Max select: 1</span>
+      </div>
+    </div>
+    <div class="card-body d-grid gap-3">
+      <form th:action="@{/admin/menu/modifiers/groups/{gid}/options(gid=${gv.group().id})}" method="post" class="row g-2 align-items-end">
+        <input type="hidden" name="itemId" th:value="${item.id}">
+        <div class="col-md-6">
+          <label th:for="${'optName-' + gv.group().id}" class="form-label">Option Name</label>
+          <input th:id="${'optName-' + gv.group().id}" name="name" type="text" class="form-control" required maxlength="80" placeholder="e.g. Extra Cheese">
+        </div>
+        <div class="col-md-3">
+          <label th:for="${'optDelta-' + gv.group().id}" class="form-label">Price Delta (INR &#8377;)</label>
+          <input th:id="${'optDelta-' + gv.group().id}" name="priceDelta" type="number" step="0.01" class="form-control restoos-tabular" value="0.00" required>
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-outline-primary w-100">Add Option</button>
+        </div>
+      </form>
+
+      <div class="table-responsive" th:if="${!#lists.isEmpty(gv.options())}">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">Option</th>
+              <th scope="col">Price Delta</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="opt : ${gv.options()}">
+              <td th:text="${opt.name}">Mild</td>
+              <td class="restoos-tabular">&#8377;<span th:text="${#numbers.formatDecimal(opt.priceDelta, 1, 2)}">0.00</span></td>
+              <td>
+                <form th:action="@{/admin/menu/modifiers/options/{oid}/availability(oid=${opt.id})}" method="post" class="d-inline">
+                  <input type="hidden" name="itemId" th:value="${item.id}">
+                  <input type="hidden" name="available" th:value="${!opt.available}">
+                  <button type="submit" class="btn btn-sm"
+                          th:classappend="${opt.available ? 'btn-accent' : 'btn-outline-primary'}"
+                          th:text="${opt.available ? 'Available' : 'Unavailable'}">Available</button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
