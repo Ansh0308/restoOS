@@ -11,6 +11,7 @@ import com.restoos.shared.domain.DomainException;
 import com.restoos.shared.event.ServiceRequestEvent;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -117,5 +118,95 @@ public class ServiceRequestService {
     @Transactional(readOnly = true)
     public List<ServiceRequest> listForSession(Long tableSessionId) {
         return repository.findByTableSessionIdOrderByCreatedAtDesc(tableSessionId);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ServiceRequest> listOpenRequests() {
+        return repository.findByStatusInOrderByCreatedAtAsc(OPEN_STATUSES);
+    }
+
+    @Transactional
+    public ServiceRequest acknowledgeRequest(Long requestId, Long waiterId, Long expectedVersion) {
+        if (waiterId == null) {
+            throw DomainException.badRequest("WAITER_ID_REQUIRED", "Waiter identity is required.");
+        }
+        ServiceRequest request = repository.findById(requestId)
+                .orElseThrow(() -> DomainException.notFound("SERVICE_REQUEST_NOT_FOUND",
+                        "Service request not found: " + requestId));
+        if (expectedVersion != null && !expectedVersion.equals(request.getVersion())) {
+            throw DomainException.conflict("OPTIMISTIC_LOCK_CONFLICT",
+                    "Service request #" + requestId + " was updated by another waiter.");
+        }
+        String previousStatus = request.getStatus().name();
+        Instant now = Instant.now();
+        request.acknowledge(waiterId, now);
+        ServiceRequest saved = saveWithLockGuard(request);
+
+        auditService.record(
+                ActorType.STAFF,
+                waiterId,
+                "SERVICE_REQUEST_ACKNOWLEDGED",
+                "ServiceRequest",
+                saved.getId().toString(),
+                "{\"status\":\"" + previousStatus + "\"}",
+                "{\"status\":\"ACKNOWLEDGED\"}",
+                "Acknowledged by waiter"
+        );
+        eventPublisher.publishEvent(new ServiceRequestEvent(
+                saved.getId(),
+                saved.getTableSessionId(),
+                saved.getDiningTableId(),
+                saved.getRequestType().name(),
+                saved.getStatus().name(),
+                now
+        ));
+        return saved;
+    }
+
+    @Transactional
+    public ServiceRequest resolveRequest(Long requestId, Long waiterId, Long expectedVersion) {
+        if (waiterId == null) {
+            throw DomainException.badRequest("WAITER_ID_REQUIRED", "Waiter identity is required.");
+        }
+        ServiceRequest request = repository.findById(requestId)
+                .orElseThrow(() -> DomainException.notFound("SERVICE_REQUEST_NOT_FOUND",
+                        "Service request not found: " + requestId));
+        if (expectedVersion != null && !expectedVersion.equals(request.getVersion())) {
+            throw DomainException.conflict("OPTIMISTIC_LOCK_CONFLICT",
+                    "Service request #" + requestId + " was updated by another waiter.");
+        }
+        String previousStatus = request.getStatus().name();
+        Instant now = Instant.now();
+        request.resolve(waiterId, now);
+        ServiceRequest saved = saveWithLockGuard(request);
+
+        auditService.record(
+                ActorType.STAFF,
+                waiterId,
+                "SERVICE_REQUEST_RESOLVED",
+                "ServiceRequest",
+                saved.getId().toString(),
+                "{\"status\":\"" + previousStatus + "\"}",
+                "{\"status\":\"RESOLVED\"}",
+                "Resolved by waiter"
+        );
+        eventPublisher.publishEvent(new ServiceRequestEvent(
+                saved.getId(),
+                saved.getTableSessionId(),
+                saved.getDiningTableId(),
+                saved.getRequestType().name(),
+                saved.getStatus().name(),
+                now
+        ));
+        return saved;
+    }
+
+    private ServiceRequest saveWithLockGuard(ServiceRequest request) {
+        try {
+            return repository.saveAndFlush(request);
+        } catch (OptimisticLockingFailureException ex) {
+            throw DomainException.conflict("OPTIMISTIC_LOCK_CONFLICT",
+                    "Service request was updated concurrently by another waiter.");
+        }
     }
 }

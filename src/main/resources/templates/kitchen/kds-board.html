@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-kds :: layout('Kitchen Display System — RestoOS', ${staffName}, ~{::section})}">
+<section class="container-fluid px-1" data-kds-board>
+  <input type="hidden" name="_csrf" th:if="${_csrf != null}" th:value="${_csrf.token}" th:attr="data-csrf-header=${_csrf.headerName}"/>
+
+  <div id="kds-alert-region" class="alert alert-danger d-none mb-3" role="alert" aria-live="assertive"></div>
+
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <span class="badge text-bg-warning fs-6 px-3 py-2"
+            th:text="'Incoming: ' + ${#lists.size(board.incomingOrders)}">Incoming: 0</span>
+      <span class="badge text-bg-info fs-6 px-3 py-2"
+            th:text="'Preparing: ' + ${#lists.size(board.preparationOrders)}">Preparing: 0</span>
+      <span class="badge text-bg-success fs-6 px-3 py-2"
+            th:text="'Ready Pass: ' + ${#lists.size(board.readyOrders)}">Ready Pass: 0</span>
+    </div>
+    <button type="button" class="btn btn-outline-light restoos-kds-btn" id="kds-refresh-btn">
+      <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#arrow-clockwise}"></use></svg>
+      <span>Refresh Board</span>
+    </button>
+  </div>
+
+  <div class="row g-3">
+    <!-- Column 1: Incoming Queue (PLACED) - KIT-02 -->
+    <div class="col-12 col-xl-4">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h1 class="h5 fw-bold mb-0">Incoming Queue (PLACED)</h1>
+        <span class="small restoos-kds-muted">Oldest first · Explicit accept</span>
+      </div>
+
+      <div th:if="${#lists.isEmpty(board.incomingOrders)}" class="restoos-kds-ticket p-4 text-center restoos-kds-muted">
+        No incoming orders waiting for acceptance.
+      </div>
+
+      <div class="d-flex flex-column gap-3">
+        <article class="restoos-kds-ticket p-3" th:each="ticket : ${board.incomingOrders}">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <div>
+              <div class="restoos-kds-table-title" th:text="${ticket.tableCode}">T-05</div>
+              <div class="small restoos-kds-muted font-monospace">
+                <span th:text="${ticket.orderNumber}">ORD-1001</span> ·
+                <span class="kds-elapsed" th:attr="data-placed-at=${ticket.placedAt}">just now</span>
+              </div>
+            </div>
+            <span th:replace="~{fragments/status-badge :: orderStatus(${ticket.status})}"></span>
+          </div>
+
+          <p th:if="${ticket.specialInstructions != null and !#strings.isEmpty(ticket.specialInstructions)}"
+             class="small bg-dark bg-opacity-50 rounded p-2 mb-2 border border-secondary">
+            <strong>Note:</strong> <span th:text="${ticket.specialInstructions}">No onions</span>
+          </p>
+
+          <ul class="list-unstyled mb-3">
+            <li class="py-1 border-bottom border-secondary border-opacity-50 d-flex justify-content-between gap-2"
+                th:each="item : ${ticket.items}">
+              <div>
+                <span class="fw-semibold" th:text="${item.quantity + 'x ' + item.itemName}">1x Paneer Tikka</span>
+                <div th:if="${item.specialInstructions != null and !#strings.isEmpty(item.specialInstructions)}"
+                     class="small restoos-kds-muted" th:text="${item.specialInstructions}">Extra spicy</div>
+              </div>
+              <span class="badge text-bg-secondary align-self-center" th:text="${item.itemStatus}">PLACED</span>
+            </li>
+          </ul>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-success restoos-kds-btn flex-grow-1"
+                    th:attr="data-kds-action='accept',data-order-id=${ticket.orderId},data-version=${ticket.version}">
+              <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check-circle}"></use></svg>
+              <span>Accept Order</span>
+            </button>
+            <button type="button" class="btn btn-outline-danger restoos-kds-btn"
+                    data-bs-toggle="modal" data-bs-target="#kdsRejectModal"
+                    th:attr="data-order-id=${ticket.orderId},data-order-number=${ticket.orderNumber},data-version=${ticket.version}">
+              <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#x-circle}"></use></svg>
+              <span>Reject</span>
+            </button>
+            <button type="button" class="btn btn-outline-light restoos-kds-btn"
+                    data-bs-toggle="modal" data-bs-target="#kdsDetailModal"
+                    th:attr="data-order-id=${ticket.orderId}">
+              <span>Details</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Column 2: Preparation Board (ACCEPTED / PREPARING) - KIT-03, KIT-05, KIT-06 -->
+    <div class="col-12 col-xl-4">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="h5 fw-bold mb-0">Preparation Board</h2>
+        <span class="small restoos-kds-muted">Item-level readiness · Issues block Ready</span>
+      </div>
+
+      <div th:if="${#lists.isEmpty(board.preparationOrders)}" class="restoos-kds-ticket p-4 text-center restoos-kds-muted">
+        No tickets currently in preparation.
+      </div>
+
+      <div class="d-flex flex-column gap-3">
+        <article class="restoos-kds-ticket p-3" th:each="ticket : ${board.preparationOrders}">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <div>
+              <div class="restoos-kds-table-title" th:text="${ticket.tableCode}">T-05</div>
+              <div class="small restoos-kds-muted font-monospace">
+                <span th:text="${ticket.orderNumber}">ORD-1002</span> ·
+                <span class="kds-elapsed" th:attr="data-placed-at=${ticket.placedAt}">2m</span>
+              </div>
+            </div>
+            <span th:replace="~{fragments/status-badge :: orderStatus(${ticket.status})}"></span>
+          </div>
+
+          <!-- Open Preparation Issues (KIT-06) -->
+          <div th:if="${!#lists.isEmpty(ticket.openIssues)}" class="mb-2 d-flex flex-column gap-2">
+            <div class="p-2 rounded border border-danger bg-danger bg-opacity-25"
+                 th:each="issue : ${ticket.openIssues}">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span th:replace="~{fragments/status-badge :: preparationIssueStatus(${issue.status})}"></span>
+                <span class="small fw-semibold" th:text="${issue.issueType}">OUT_OF_STOCK</span>
+              </div>
+              <div class="small mt-1" th:text="${issue.reason}">Ingredient unavailable</div>
+              <div class="mt-2 d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-sm btn-outline-light restoos-kds-btn"
+                        th:attr="data-kds-action='resolve-issue',data-issue-id=${issue.id},data-version=${issue.version}">
+                  <span>Resolve Issue</span>
+                </button>
+                <button th:if="${isManagerOrOwner and issue.orderItemId != null}"
+                        type="button" class="btn btn-sm btn-outline-warning restoos-kds-btn"
+                        th:attr="data-kds-action='cancel-blocked-item',data-order-item-id=${issue.orderItemId},data-reason=${issue.reason}">
+                  <span>Cancel Item</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Per-item rows (KIT-05) -->
+          <ul class="list-unstyled mb-3">
+            <li class="py-2 border-bottom border-secondary border-opacity-50" th:each="item : ${ticket.items}">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <div>
+                  <span class="fw-semibold" th:text="${item.quantity + 'x ' + item.itemName}">1x Dal Makhani</span>
+                  <div th:if="${item.specialInstructions != null and !#strings.isEmpty(item.specialInstructions)}"
+                       class="small restoos-kds-muted" th:text="${item.specialInstructions}">Less butter</div>
+                  <div th:if="${item.collectedByWaiterName != null}" class="small text-info mt-1"
+                       th:text="'Being collected by ' + ${item.collectedByWaiterName}">Being collected by Waiter</div>
+                </div>
+                <span class="badge"
+                      th:classappend="${item.itemStatus == 'READY' ? 'text-bg-success' :
+                                      (item.itemStatus == 'SERVED' ? 'text-bg-primary' :
+                                      (item.itemStatus == 'PREPARING' ? 'text-bg-info' :
+                                      (item.itemStatus == 'CANCELLED' ? 'text-bg-secondary' : 'text-bg-warning')))}"
+                      th:text="${item.itemStatus}">PREPARING</span>
+              </div>
+
+              <div class="mt-2 d-flex flex-wrap gap-2"
+                   th:if="${item.itemStatus == 'ACCEPTED' or item.itemStatus == 'PREPARING'}">
+                <button th:if="${item.itemStatus == 'ACCEPTED'}" type="button"
+                        class="btn btn-sm btn-outline-info restoos-kds-btn"
+                        th:attr="data-kds-action='prepare-item',data-order-item-id=${item.orderItemId},data-version=${item.version}">
+                  <span>Start Item</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-success restoos-kds-btn"
+                        th:disabled="${item.blockedByOpenIssue}"
+                        th:attr="data-kds-action='ready-item',data-order-item-id=${item.orderItemId},data-version=${item.version}">
+                  <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check2-all}"></use></svg>
+                  <span th:text="${item.blockedByOpenIssue ? 'Blocked by Issue' : 'Mark Item Ready'}">Mark Item Ready</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button th:if="${ticket.status == 'ACCEPTED'}" type="button"
+                    class="btn btn-info restoos-kds-btn flex-grow-1"
+                    th:attr="data-kds-action='prepare-order',data-order-id=${ticket.orderId},data-version=${ticket.version}">
+              <span>Start Preparing</span>
+            </button>
+            <button type="button" class="btn btn-success restoos-kds-btn flex-grow-1"
+                    th:disabled="${!ticket.readyToConfirmOrder}"
+                    th:attr="data-kds-action='ready-order',data-order-id=${ticket.orderId},data-version=${ticket.version}">
+              <span>Mark Order Ready</span>
+            </button>
+            <button type="button" class="btn btn-outline-warning restoos-kds-btn"
+                    data-bs-toggle="modal" data-bs-target="#kdsFlagIssueModal"
+                    th:attr="data-order-id=${ticket.orderId},data-order-number=${ticket.orderNumber}">
+              <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#exclamation-triangle}"></use></svg>
+              <span>Flag Issue</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Column 3: Ready Pass (READY) - KIT-07 (Zero SERVED controls) -->
+    <div class="col-12 col-xl-4">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="h5 fw-bold mb-0">Ready Pass (Awaiting Pickup)</h2>
+        <span class="small restoos-kds-muted">Waiters claim &amp; serve items</span>
+      </div>
+
+      <div th:if="${#lists.isEmpty(board.readyOrders)}" class="restoos-kds-ticket p-4 text-center restoos-kds-muted">
+        No completed orders waiting at the pass.
+      </div>
+
+      <div class="d-flex flex-column gap-3">
+        <article class="restoos-kds-ticket p-3" th:each="ticket : ${board.readyOrders}">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <div>
+              <div class="restoos-kds-table-title" th:text="${ticket.tableCode}">T-05</div>
+              <div class="small restoos-kds-muted font-monospace" th:text="${ticket.orderNumber}">ORD-1003</div>
+            </div>
+            <span th:replace="~{fragments/status-badge :: orderStatus(${ticket.status})}"></span>
+          </div>
+
+          <ul class="list-unstyled mb-2">
+            <li class="py-1 border-bottom border-secondary border-opacity-50 d-flex justify-content-between align-items-center gap-2"
+                th:each="item : ${ticket.items}">
+              <div>
+                <span class="fw-semibold" th:text="${item.quantity + 'x ' + item.itemName}">1x Naan</span>
+                <div th:if="${item.collectedByWaiterName != null}" class="small text-info fw-semibold"
+                     th:text="'Being collected by ' + ${item.collectedByWaiterName}">Being collected by Arjun</div>
+              </div>
+              <span class="badge text-bg-success" th:text="${item.itemStatus}">READY</span>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-outline-light restoos-kds-btn w-100"
+                  data-bs-toggle="modal" data-bs-target="#kdsDetailModal"
+                  th:attr="data-order-id=${ticket.orderId}">
+            <span>View Ticket Details</span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reject Modal (KIT-02) -->
+  <div class="modal fade" id="kdsRejectModal" tabindex="-1" aria-labelledby="kdsRejectTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border-secondary">
+        <div class="modal-header border-secondary">
+          <h2 class="modal-title h5" id="kdsRejectTitle">Reject Order</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="kds-reject-form">
+          <div class="modal-body">
+            <input type="hidden" id="reject-order-id"/>
+            <input type="hidden" id="reject-order-version"/>
+            <p class="small restoos-kds-muted mb-2">Order: <strong id="reject-order-number"></strong></p>
+            <label for="reject-reason-input" class="form-label">Rejection reason (mandatory)</label>
+            <textarea id="reject-reason-input" class="form-control" rows="3" required maxlength="255"
+                      placeholder="e.g., Tandoor oven unavailable for this item"></textarea>
+          </div>
+          <div class="modal-footer border-secondary">
+            <button type="button" class="btn btn-outline-light restoos-kds-btn" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-danger restoos-kds-btn">Confirm Rejection</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flag Preparation Issue Modal (KIT-06) -->
+  <div class="modal fade" id="kdsFlagIssueModal" tabindex="-1" aria-labelledby="kdsIssueTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border-secondary">
+        <div class="modal-header border-secondary">
+          <h2 class="modal-title h5" id="kdsIssueTitle">Flag Preparation Issue</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="kds-issue-form">
+          <div class="modal-body">
+            <input type="hidden" id="issue-order-id"/>
+            <p class="small restoos-kds-muted mb-2">Order: <strong id="issue-order-number"></strong></p>
+            <div class="mb-3">
+              <label for="issue-item-select" class="form-label">Scope (Optional Item)</label>
+              <select id="issue-item-select" class="form-select">
+                <option value="">Entire Order</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="issue-type-select" class="form-label">Issue Type</label>
+              <select id="issue-type-select" class="form-select" required>
+                <option th:each="t : ${issueTypes}" th:value="${t.name()}" th:text="${t.name()}">OUT_OF_STOCK</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label for="issue-reason-input" class="form-label">Reason</label>
+              <textarea id="issue-reason-input" class="form-control" rows="3" required maxlength="500"
+                        placeholder="Describe what blocks preparation"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary">
+            <button type="button" class="btn btn-outline-light restoos-kds-btn" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-warning restoos-kds-btn">Flag Open Issue</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Ticket Modal (KIT-04) -->
+  <div class="modal fade" id="kdsDetailModal" tabindex="-1" aria-labelledby="kdsDetailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border-secondary">
+        <div class="modal-header border-secondary">
+          <h2 class="modal-title h5" id="kdsDetailTitle">Order Ticket Details</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="kds-detail-body">
+          <p class="small restoos-kds-muted mb-0">Loading ticket details...</p>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-outline-light restoos-kds-btn" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function getCsrfHeaders() {
+        const csrfInput = document.querySelector('input[name="_csrf"]');
+        const headers = { 'Content-Type': 'application/json' };
+        if (csrfInput && csrfInput.value) {
+          const headerName = csrfInput.dataset.csrfHeader || 'X-CSRF-TOKEN';
+          headers[headerName] = csrfInput.value;
+        }
+        return headers;
+      }
+
+      function showKdsError(message) {
+        const alertBox = document.getElementById('kds-alert-region');
+        if (!alertBox) return;
+        alertBox.textContent = message;
+        alertBox.classList.remove('d-none');
+      }
+
+      async function postJson(url, payload) {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: getCsrfHeaders(),
+          body: JSON.stringify(payload || {})
+        });
+        if (!response.ok) {
+          let errText = 'Action failed (' + response.status + ')';
+          try {
+            const errJson = await response.json();
+            if (errJson && errJson.message) errText = errJson.message;
+          } catch (ignored) {}
+          showKdsError(errText);
+          return false;
+        }
+        window.location.reload();
+        return true;
+      }
+
+      function updateElapsedTimers() {
+        const now = Date.now();
+        document.querySelectorAll('.kds-elapsed').forEach(function (el) {
+          const placed = el.dataset.placedAt;
+          if (!placed) return;
+          const diffSec = Math.max(0, Math.floor((now - Date.parse(placed)) / 1000));
+          const mins = Math.floor(diffSec / 60);
+          const secs = diffSec % 60;
+          el.textContent = mins > 0 ? mins + 'm ' + secs + 's' : secs + 's';
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        updateElapsedTimers();
+        setInterval(updateElapsedTimers, 5000);
+
+        const refreshBtn = document.getElementById('kds-refresh-btn');
+        if (refreshBtn) {
+          refreshBtn.addEventListener('click', function () { window.location.reload(); });
+        }
+
+        const soundBtn = document.getElementById('kds-sound-toggle');
+        if (soundBtn) {
+          soundBtn.addEventListener('click', function () {
+            const pressed = soundBtn.getAttribute('aria-pressed') === 'true';
+            soundBtn.setAttribute('aria-pressed', String(!pressed));
+            const label = soundBtn.querySelector('span');
+            if (label) label.textContent = !pressed ? 'Sound On' : 'Sound Off';
+          });
+        }
+
+        document.querySelectorAll('[data-kds-action]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const action = btn.dataset.kdsAction;
+            const orderId = btn.dataset.orderId;
+            const orderItemId = btn.dataset.orderItemId;
+            const issueId = btn.dataset.issueId;
+            const expectedVersion = btn.dataset.version ? Number(btn.dataset.version) : null;
+
+            if (action === 'accept') postJson('/api/kds/orders/' + orderId + '/accept', { expectedVersion });
+            else if (action === 'prepare-order') postJson('/api/kds/orders/' + orderId + '/prepare', { expectedVersion });
+            else if (action === 'ready-order') postJson('/api/kds/orders/' + orderId + '/ready', { expectedVersion });
+            else if (action === 'prepare-item') postJson('/api/kds/order-items/' + orderItemId + '/prepare', { expectedVersion });
+            else if (action === 'ready-item') postJson('/api/kds/order-items/' + orderItemId + '/ready', { expectedVersion });
+            else if (action === 'resolve-issue') postJson('/api/kds/issues/' + issueId + '/resolve', { resolutionNote: 'Resolved in kitchen', expectedVersion });
+            else if (action === 'cancel-blocked-item') postJson('/api/kds/order-items/' + orderItemId + '/cancel-blocked', { reason: btn.dataset.reason || 'Unavailable' });
+          });
+        });
+
+        const rejectModal = document.getElementById('kdsRejectModal');
+        if (rejectModal) {
+          rejectModal.addEventListener('show.bs.modal', function (event) {
+            const trigger = event.relatedTarget;
+            document.getElementById('reject-order-id').value = trigger.dataset.orderId;
+            document.getElementById('reject-order-version').value = trigger.dataset.version || '';
+            document.getElementById('reject-order-number').textContent = trigger.dataset.orderNumber;
+            document.getElementById('reject-reason-input').value = '';
+          });
+          document.getElementById('kds-reject-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const orderId = document.getElementById('reject-order-id').value;
+            const verRaw = document.getElementById('reject-order-version').value;
+            const reason = document.getElementById('reject-reason-input').value;
+            postJson('/api/kds/orders/' + orderId + '/reject', {
+              reason: reason,
+              expectedVersion: verRaw ? Number(verRaw) : null
+            });
+          });
+        }
+
+        const issueModal = document.getElementById('kdsFlagIssueModal');
+        if (issueModal) {
+          issueModal.addEventListener('show.bs.modal', async function (event) {
+            const trigger = event.relatedTarget;
+            const orderId = trigger.dataset.orderId;
+            document.getElementById('issue-order-id').value = orderId;
+            document.getElementById('issue-order-number').textContent = trigger.dataset.orderNumber;
+            document.getElementById('issue-reason-input').value = '';
+            const select = document.getElementById('issue-item-select');
+            select.innerHTML = '<option value="">Entire Order</option>';
+            try {
+              const resp = await fetch('/api/kds/orders/' + orderId);
+              if (resp.ok) {
+                const data = await resp.json();
+                (data.ticket.items || []).forEach(function (it) {
+                  if (it.itemStatus === 'ACCEPTED' || it.itemStatus === 'PREPARING') {
+                    const opt = document.createElement('option');
+                    opt.value = it.orderItemId;
+                    opt.textContent = it.quantity + 'x ' + it.itemName + ' (' + it.itemStatus + ')';
+                    select.appendChild(opt);
+                  }
+                });
+              }
+            } catch (ignored) {}
+          });
+          document.getElementById('kds-issue-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const orderId = Number(document.getElementById('issue-order-id').value);
+            const itemRaw = document.getElementById('issue-item-select').value;
+            const issueType = document.getElementById('issue-type-select').value;
+            const reason = document.getElementById('issue-reason-input').value;
+            postJson('/api/kds/issues', {
+              orderId: orderId,
+              orderItemId: itemRaw ? Number(itemRaw) : null,
+              issueType: issueType,
+              reason: reason
+            });
+          });
+        }
+
+        const detailModal = document.getElementById('kdsDetailModal');
+        if (detailModal) {
+          detailModal.addEventListener('show.bs.modal', async function (event) {
+            const orderId = event.relatedTarget.dataset.orderId;
+            const body = document.getElementById('kds-detail-body');
+            body.textContent = 'Loading ticket details...';
+            try {
+              const resp = await fetch('/api/kds/orders/' + orderId);
+              if (!resp.ok) {
+                body.textContent = 'Unable to load ticket details.';
+                return;
+              }
+              const data = await resp.json();
+              const t = data.ticket;
+              body.innerHTML = '';
+              const header = document.createElement('p');
+              header.className = 'fw-bold mb-2';
+              header.textContent = t.tableCode + ' · ' + t.orderNumber + ' (' + t.status + ')';
+              body.appendChild(header);
+
+              const ul = document.createElement('ul');
+              ul.className = 'list-group list-group-flush mb-3';
+              (t.items || []).forEach(function (it) {
+                const li = document.createElement('li');
+                li.className = 'list-group-item bg-dark text-light border-secondary';
+                li.textContent = it.quantity + 'x ' + it.itemName + ' — ' + it.itemStatus
+                  + (it.specialInstructions ? ' [' + it.specialInstructions + ']' : '');
+                ul.appendChild(li);
+              });
+              body.appendChild(ul);
+
+              const histTitle = document.createElement('h3');
+              histTitle.className = 'h6 fw-bold';
+              histTitle.textContent = 'Status History';
+              body.appendChild(histTitle);
+              const histList = document.createElement('ul');
+              histList.className = 'small mb-0';
+              (data.statusTimeline || []).forEach(function (ev) {
+                const li = document.createElement('li');
+                li.textContent = (ev.fromStatus || 'NEW') + ' -> ' + ev.toStatus;
+                histList.appendChild(li);
+              });
+              body.appendChild(histList);
+            } catch (err) {
+              body.textContent = 'Error loading ticket details.';
+            }
+          });
+        }
+
+        // Resync queue hook via RestoOsStompClient (KIT-08)
+        if (window.RestoOsStompClient) {
+          window.kdsStompClient = new window.RestoOsStompClient({
+            onResync: function () {
+              fetch('/api/kds/board').then(function (r) { if (r.ok) window.location.reload(); });
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</section>
+</html>

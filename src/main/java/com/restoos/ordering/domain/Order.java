@@ -152,6 +152,65 @@ public class Order extends BaseEntity {
         }
     }
 
+    public void reject(String reason, Instant now) {
+        if (this.status != OrderStatus.PLACED) {
+            throw DomainException.conflict("INVALID_ORDER_TRANSITION",
+                    "Order " + orderNumber + " cannot be rejected from state " + status);
+        }
+        if (reason == null || reason.isBlank()) {
+            throw DomainException.badRequest("REJECT_REASON_REQUIRED",
+                    "A rejection reason is mandatory when rejecting an order.");
+        }
+        this.status = OrderStatus.REJECTED;
+        this.cancelReason = reason.trim();
+        this.cancelledAt = now;
+        for (OrderItem item : items) {
+            if (item.getItemStatus() == OrderItemStatus.PLACED) {
+                item.markStatus(OrderItemStatus.REJECTED);
+            }
+        }
+    }
+
+    public void startPreparingAll() {
+        if (this.status != OrderStatus.ACCEPTED && this.status != OrderStatus.PREPARING) {
+            throw DomainException.conflict("INVALID_ORDER_TRANSITION",
+                    "Order " + orderNumber + " must be ACCEPTED before preparation can start (current: " + status + ")");
+        }
+        boolean transitioned = false;
+        for (OrderItem item : items) {
+            if (item.getItemStatus() == OrderItemStatus.ACCEPTED) {
+                item.startPreparing();
+                transitioned = true;
+            }
+        }
+        if (!transitioned && this.status == OrderStatus.ACCEPTED) {
+            throw DomainException.conflict("NO_ACTIVE_ITEMS_TO_PREPARE",
+                    "Order " + orderNumber + " has no active accepted items to prepare.");
+        }
+        recomputeStatusFromItems();
+    }
+
+    public void confirmAllActiveItemsReady() {
+        if (this.status == OrderStatus.PLACED) {
+            throw DomainException.conflict("EXPLICIT_ACCEPTANCE_REQUIRED",
+                    "Order " + orderNumber + " must be explicitly accepted before marking ready.");
+        }
+        List<OrderItem> active = items.stream()
+                .filter(i -> i.getItemStatus().isActive())
+                .toList();
+        if (active.isEmpty()) {
+            throw DomainException.conflict("NO_ACTIVE_ITEMS",
+                    "Order " + orderNumber + " has no active items.");
+        }
+        boolean anyStillCooking = active.stream().anyMatch(i ->
+                i.getItemStatus() != OrderItemStatus.READY && i.getItemStatus() != OrderItemStatus.SERVED);
+        if (anyStillCooking) {
+            throw DomainException.conflict("ITEMS_NOT_READY",
+                    "All active items on order " + orderNumber + " must be READY before the order is READY.");
+        }
+        recomputeStatusFromItems();
+    }
+
     /**
      * Derives parent order status deterministically from active (non-cancelled, non-rejected) items.
      */
@@ -231,6 +290,10 @@ public class Order extends BaseEntity {
 
     public List<OrderItem> getItems() {
         return items;
+    }
+
+    public Long getVersion() {
+        return version;
     }
 }
 
