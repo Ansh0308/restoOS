@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:restoos}
+    username: ${DB_USERNAME:restoos}
+    password: ${DB_PASSWORD:restoos_dev_password}
+  thymeleaf:
+    cache: false
+
+server:
+  address: 0.0.0.0
+

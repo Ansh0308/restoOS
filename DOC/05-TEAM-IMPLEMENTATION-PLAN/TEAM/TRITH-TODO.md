@@ -7,10 +7,10 @@
 
 ---
 
-## `EXEC-01` — Project Scaffold, Docker PG 16 & Flyway V1 (`T-01.1`, 3 pts, Reviewer: Bhavin, `NOT STARTED`)
-- [ ] **Branch:** `feat/trith/t-01-1-foundation-scaffold`
-- [ ] Verify Java 21, Docker Engine, ports; generate Maven Wrapper (`mvnw`/`mvnw.cmd`), `pom.xml` (Boot 3.5.x, PG 16, Flyway `flyway-database-postgresql`, ZXing, SpringDoc, Testcontainers)
-- [ ] Create `compose.yaml`, `.env.example`, `.gitignore`, `application*.yml` (`ddl-auto=validate`), `V1__init.sql`, `RestoOsApplicationTests` (Testcontainers)
+## `EXEC-01` — Project Scaffold, Docker PG 16 & Flyway V1 (`T-01.1`, 3 pts, Reviewer: Bhavin, `READY FOR REVIEW`)
+- [x] **Branch:** `feat/trith/t-01-1-foundation-scaffold`
+- [x] Verify Java 21, Docker Engine, ports; generate Maven Wrapper (`mvnw`/`mvnw.cmd`), `pom.xml` (Boot 3.5.x, PG 16, Flyway `flyway-database-postgresql`, ZXing, SpringDoc, Testcontainers)
+- [x] Create `compose.yaml`, `.env.example`, `.gitignore`, `application*.yml` (`ddl-auto=validate`), `V1__init.sql`, `RestoOsApplicationTests` (Testcontainers)
 - [ ] Merge to `main` first (`GATE-01` prerequisite for `T-01.2` & `T-01.3`).
 
 ## `EXEC-02` — Staff Identity, RBAC & Restaurant Profile (`T-02.1`, 5 pts, Reviewer: Bhavin, `NOT STARTED`)
