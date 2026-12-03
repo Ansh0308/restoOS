@@ -24,11 +24,11 @@
 - [x] Implement `ordering/` (Cart, server-side price/stock validation, `Idempotency-Key`, `Order`/`OrderItem` `BigDecimal` snapshots, `OrderStatusEvent`, customer pre-accept cancel `PLACED`)
 - [x] Implement `CUS-04`, `CUS-05` + `TST-CRT-001`, `TST-ORD-001`–`003`, `TST-CAN-001` (pre-accept) (`.\mvnw.cmd test` PASS `29/29`).
 
-## `EXEC-04` — STOMP Notifications & Customer Live Tracking (`T-04.1`, 5 pts, Reviewer: Trith, `NOT STARTED`)
-- [ ] **Branch:** `feat/ansh/t-04-1-stomp-customer-live`
-- [ ] Implement `notification/` (WebSocket/STOMP `ChannelInterceptor` isolating `/topic/session/{id}`, `@TransactionalEventListener(AFTER_COMMIT)`)
-- [ ] Implement `CUS-06` (5-state tracking, item readiness, accurate *"Your order is on its way"* vs. *"Some items..."* copy, reconnect HTTP resync) & `CUS-07` (Call Waiter)
-- [ ] Tests: `TST-RT-001`, `002`, `TST-CUS-001`, `TST-SR-001`.
+## `EXEC-04` — STOMP Notifications & Customer Live Tracking (`T-04.1`, 5 pts, Reviewer: Trith, `READY FOR REVIEW`)
+- [x] **Branch:** `feat/ansh/t-04-1-stomp-customer-live`
+- [x] Implement `notification/` (WebSocket/STOMP `ChannelInterceptor` isolating `/topic/session/{id}`, `@TransactionalEventListener(AFTER_COMMIT)`)
+- [x] Implement `CUS-06` (5-state tracking, item readiness, accurate *"Your order is on its way"* vs. *"Some items are on their way to your table"* copy, reconnect HTTP resync `/api/customer/orders/live`) & `CUS-07` (Call Waiter `/customer/call-waiter`)
+- [x] Tests: `TST-RT-001`, `002`, `TST-CUS-001`, `TST-SR-001` (`.\mvnw.cmd test` PASS `44/44`).
 
 ## `EXEC-05` — Owner Chart.js Analytics (`T-05.2`, 5 pts, Reviewer: Trith, `NOT STARTED`)
 - [ ] **Branch:** `feat/ansh/t-05-2-owner-analytics`

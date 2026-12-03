@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-customer :: layout('Live Order Tracking — RestoOS', 'The Urban Fork', ${tableLabel}, 'orders', ~{::section})}">
+<section class="py-2" th:attr="data-session-id=${tableSessionId}">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 fw-bold mb-0">Live Order Status</h1>
+    <a th:href="@{/customer/call-waiter}" class="btn btn-outline-primary btn-sm" style="min-height: 44px; display: inline-flex; align-items: center;">
+      Call Waiter
+    </a>
+  </div>
+
+  <div th:if="${#lists.isEmpty(orders)}" class="alert alert-light border">
+    No orders yet. <a th:href="@{/customer/menu}" class="alert-link">Browse Menu</a>
+  </div>
+
+  <div class="d-flex flex-column gap-3" id="live-orders-container" th:if="${!#lists.isEmpty(orders)}">
+    <article class="card border-0 shadow-sm" th:each="order : ${orders}">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="fw-bold">Order #<span th:text="${order.orderId()}">1</span></span>
+          <span class="badge text-bg-primary" th:text="${order.status()}">PLACED</span>
+        </div>
+        <p class="small fw-semibold text-success mb-2" th:text="${order.deliveryCopy()}">
+          Waiting for kitchen acceptance
+        </p>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item px-0 d-flex justify-content-between align-items-center"
+              th:each="item : ${order.items()}">
+            <span>
+              <span th:text="${item.itemNameSnapshot()}">Paneer Tikka</span>
+              <span class="text-muted small" th:text="' × ' + ${item.quantity()}"> × 1</span>
+            </span>
+            <span class="badge text-bg-secondary" th:text="${item.itemStatus()}">PLACED</span>
+          </li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+</html>
+
