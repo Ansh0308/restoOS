@@ -18,14 +18,14 @@
 - [x] Implement `identity/` (Spring Security RBAC, BCrypt, `StaffUser`, login/logout, `OWN-09`, `OWN-10`) & `restaurant/` (`RestaurantProfile`, `INR`/`Asia/Kolkata`/configurable tax policy, `OWN-19`)
 - [x] Tests: `TST-CFG-001`, `TST-SEC-001` (401/403 RBAC).
 
-## `EXEC-03` — Combined Billing Core & Basic Order View (`T-03.3`, 5 pts, Reviewer: Bhavin, `READY FOR REVIEW`)
+## `EXEC-03` — Combined Billing Core & Basic Order View (`T-03.3`, 5 pts, Reviewer: Bhavin, `COMPLETE`)
 - [x] **Branch:** `feat/trith/t-03-3-billing-core` (`V7__bills_and_bill_lines.sql`)
 - [x] Implement `billing/` (`BigDecimal` calculator, configurable tax/discount/service-charge/rounding, `bill_version`, `SETTLED_ZERO`, `CUS-08`, `OWN-12`, `OWN-20` printable receipt) & `OWN-11` basic order view
 - [x] Tests: `TST-BIL-001`, `TST-BIL-002`.
 
-## `EXEC-04` — Owner Live Ops, Staff Cancel & PaymentGateway Prep (`T-04.3`, 5 pts, Reviewer: Bhavin, `NOT STARTED`)
-- [ ] **Branch:** `feat/trith/t-04-3-live-ops-gateway-prep`
-- [ ] Implement `OWN-02` Live Ops dashboard, staff post-acceptance cancellation + `Bill` recalculation (`FR-027` + `OWN-11`), and `PaymentGateway` interface + `MockPaymentGateway` (`IMP-2.4`).
+## `EXEC-04` — Owner Live Ops, Staff Cancel & PaymentGateway Prep (`T-04.3`, 5 pts, Reviewer: Bhavin, `READY FOR REVIEW`)
+- [x] **Branch:** `feat/trith/t-04-3-live-ops-gateway-prep`
+- [x] Implement `OWN-02` Live Ops dashboard, staff post-acceptance cancellation + `Bill` recalculation (`FR-027` + `OWN-11`), and `PaymentGateway` interface + `MockPaymentGateway` (`IMP-2.4`).
 
 ## `EXEC-05` — Razorpay Integration, Reconciliation & Refunds (`T-05.1`, 8 pts, Reviewer: Bhavin, `NOT STARTED`)
 - [ ] **Branch:** `feat/trith/t-05-1-razorpay-payments` (`V9__payments_webhooks_and_refunds.sql`)

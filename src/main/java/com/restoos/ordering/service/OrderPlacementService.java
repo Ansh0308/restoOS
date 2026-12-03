@@ -154,6 +154,27 @@ public class OrderPlacementService implements OrderContract, BillingOrderContrac
     }
 
     @Transactional
+    public Order cancelByStaff(Long orderId, Long staffId, String reason) {
+        Order order = orderRepository.findWithItemsById(orderId)
+                .orElseThrow(() -> DomainException.notFound("ORDER_NOT_FOUND", "Order not found: " + orderId));
+        OrderStatus previous = order.getStatus();
+        Instant now = Instant.now();
+        order.cancelByStaff(reason, now);
+        Order saved = orderRepository.saveAndFlush(order);
+
+        statusEventRepository.save(OrderStatusEvent.of(
+                saved.getId(), previous, OrderStatus.CANCELLED, ActorType.STAFF, staffId,
+                saved.getCancelReason(), now));
+        auditService.record(ActorType.STAFF, staffId, "ORDER_CANCELLED_BY_STAFF", "Order",
+                String.valueOf(saved.getId()), "{\"status\":\"" + previous + "\"}",
+                "{\"status\":\"CANCELLED\"}", saved.getCancelReason());
+        eventPublisher.publishEvent(new OrderStatusChangedEvent(
+                saved.getId(), saved.getTableSessionId(), saved.getDiningTableId(),
+                previous.name(), OrderStatus.CANCELLED.name(), now));
+        return saved;
+    }
+
+    @Transactional
     public Order acceptOrderForTestOrKitchen(Long orderId, Long staffId) {
         Order order = orderRepository.findWithItemsById(orderId)
                 .orElseThrow(() -> DomainException.notFound("ORDER_NOT_FOUND", "Order not found: " + orderId));

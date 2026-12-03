@@ -11,6 +11,8 @@
     <a th:href="@{/admin/bills}" class="btn btn-outline-primary btn-sm">Combined Bills</a>
   </div>
 
+  <div th:if="${successMessage}" class="alert alert-success py-2 mb-0" role="status" th:text="${successMessage}"></div>
+
   <div th:if="${#lists.isEmpty(sessionOrders)}" class="card restoos-card">
     <div class="card-body text-secondary">No active dining sessions right now.</div>
   </div>
@@ -28,11 +30,12 @@
             <th>Status</th>
             <th>Items</th>
             <th class="text-end">Subtotal</th>
+            <th>Staff Action</th>
           </tr>
         </thead>
         <tbody>
           <tr th:if="${#lists.isEmpty(entry.orders)}">
-            <td colspan="4" class="text-secondary small">No orders placed in this session yet.</td>
+            <td colspan="5" class="text-secondary small">No orders placed in this session yet.</td>
           </tr>
           <tr th:each="ord : ${entry.orders}">
             <td class="fw-medium" th:text="'#' + ${ord.orderId}"></td>
@@ -43,6 +46,15 @@
               </ul>
             </td>
             <td class="text-end fw-semibold" th:text="'₹ ' + ${ord.subtotalAmount}"></td>
+            <td>
+              <form th:if="${ord.status == 'PLACED' || ord.status == 'ACCEPTED' || ord.status == 'PREPARING' || ord.status == 'READY'}"
+                    th:action="@{/admin/orders/{id}/cancel(id=${ord.orderId})}" method="post"
+                    class="d-flex gap-1 align-items-center">
+                <input type="text" name="reason" class="form-control form-control-sm" style="max-width: 150px;"
+                       placeholder="Cancel reason" required>
+                <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+              </form>
+            </td>
           </tr>
         </tbody>
       </table>

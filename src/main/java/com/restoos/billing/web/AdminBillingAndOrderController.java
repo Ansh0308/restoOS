@@ -2,6 +2,7 @@ package com.restoos.billing.web;
 
 import com.restoos.billing.domain.Bill;
 import com.restoos.billing.service.BillService;
+import com.restoos.billing.service.StaffCancellationService;
 import com.restoos.dining.domain.TableSession;
 import com.restoos.dining.service.TableSessionService;
 import com.restoos.identity.service.StaffPrincipal;
@@ -29,17 +30,20 @@ import java.util.List;
 public class AdminBillingAndOrderController {
 
     private final BillService billService;
+    private final StaffCancellationService staffCancellationService;
     private final OrderContract orderContract;
     private final TableSessionService tableSessionService;
     private final RestaurantProfileService restaurantProfileService;
 
     public AdminBillingAndOrderController(
             BillService billService,
+            StaffCancellationService staffCancellationService,
             OrderContract orderContract,
             TableSessionService tableSessionService,
             RestaurantProfileService restaurantProfileService
     ) {
         this.billService = billService;
+        this.staffCancellationService = staffCancellationService;
         this.orderContract = orderContract;
         this.tableSessionService = tableSessionService;
         this.restaurantProfileService = restaurantProfileService;
@@ -57,6 +61,26 @@ public class AdminBillingAndOrderController {
         model.addAttribute("sessionOrders", sessionOrders);
         populateStaffHeader(model, principal);
         return "billing/admin-orders";
+    }
+
+    @PostMapping("/admin/orders/{orderId}/cancel")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
+    public String cancelOrder(
+            @PathVariable Long orderId,
+            @RequestParam String reason,
+            @AuthenticationPrincipal StaffPrincipal principal,
+            RedirectAttributes redirectAttributes
+    ) {
+        StaffCancellationService.CancellationResult result = staffCancellationService.cancelOrderAndRecalculateBill(
+                orderId,
+                principal != null ? principal.getStaffId() : null,
+                reason
+        );
+        redirectAttributes.addFlashAttribute("successMessage",
+                "Cancelled Order #" + orderId + " and recalculated Bill #"
+                        + result.recalculatedBill().getId()
+                        + " (" + result.recalculatedBill().getStatus() + ")");
+        return "redirect:/admin/orders";
     }
 
     @GetMapping("/admin/bills")
