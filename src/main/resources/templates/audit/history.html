@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-admin :: layout('Audit History', ${staffName}, ${roleLabel}, 'audit', ~{::section})}">
+<body>
+<section class="d-grid gap-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Audit History</h1>
+    <p class="text-secondary mb-0">Immutable operational and security ledger with sensitive field redaction (OWN-18, FR-026).</p>
+  </div>
+
+  <form th:action="@{/admin/audit}" method="get" class="card restoos-card p-3">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-3">
+        <label for="entityType" class="form-label">Entity Type</label>
+        <input id="entityType" name="entityType" type="text" class="form-control" th:value="${selectedEntityType}" placeholder="e.g. TableSession">
+      </div>
+      <div class="col-md-4">
+        <label for="action" class="form-label">Action</label>
+        <input id="action" name="action" type="text" class="form-control" th:value="${selectedAction}" placeholder="e.g. SERVICE_REQUEST">
+      </div>
+      <div class="col-md-3">
+        <label for="actorType" class="form-label">Actor Type</label>
+        <select id="actorType" name="actorType" class="form-select">
+          <option value="">All Actors</option>
+          <option th:each="at : ${actorTypes}" th:value="${at.name()}" th:text="${at.name()}"
+                  th:selected="${selectedActorType != null && selectedActorType == at}"></option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Filter</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="card restoos-card">
+    <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+      <span class="fw-semibold">Recorded Events</span>
+      <span class="small text-secondary restoos-tabular" th:text="${auditPage.totalElements() + ' total events'}">0 total events</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">Time (UTC)</th>
+            <th scope="col">Actor</th>
+            <th scope="col">Action</th>
+            <th scope="col">Entity</th>
+            <th scope="col">State Change</th>
+            <th scope="col">Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:if="${#lists.isEmpty(auditPage.events())}">
+            <td colspan="6" class="text-center text-secondary py-4">No audit events match the selected filters.</td>
+          </tr>
+          <tr th:each="ev : ${auditPage.events()}">
+            <td class="small restoos-tabular" th:text="${ev.occurredAt()}">2026-12-03T10:00:00Z</td>
+            <td>
+              <span class="restoos-badge restoos-badge-neutral" th:text="${ev.actorType().name()}">STAFF</span>
+              <span class="small restoos-mono ms-1" th:if="${ev.actorId() != null}" th:text="${'#' + ev.actorId()}">#1</span>
+            </td>
+            <td class="fw-semibold restoos-mono small" th:text="${ev.action()}">ACTION</td>
+            <td class="small">
+              <span th:text="${ev.entityType()}">Entity</span>
+              <span class="restoos-mono text-secondary" th:if="${ev.entityId() != null}" th:text="${' #' + ev.entityId()}">#1</span>
+            </td>
+            <td class="small restoos-mono text-break">
+              <div th:if="${ev.beforeJson() != null}" th:text="${'Before: ' + ev.beforeJson()}"></div>
+              <div th:if="${ev.afterJson() != null}" th:text="${'After: ' + ev.afterJson()}"></div>
+            </td>
+            <td class="small" th:text="${ev.reason()}">Reason</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer bg-transparent">
+      <div th:replace="~{fragments/pagination :: pager(${auditPage.currentPage()}, ${auditPage.totalPages()}, '/admin/audit')}"></div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

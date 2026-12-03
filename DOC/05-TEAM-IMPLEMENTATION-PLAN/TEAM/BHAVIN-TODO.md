@@ -13,16 +13,16 @@
 - [x] Create `templates/layouts/base-*.html`, `templates/fragments/` (status badges, modals, connectivity banner), Bootstrap Icons SVG, `stomp-client.js` skeleton
 - [x] Verify Thymeleaf rendering in `@WebMvcTest`.
 
-## `EXEC-02` — Tables, ZXing QR & Menu Management (`T-02.2`, 5 pts, Reviewer: Ansh, `READY FOR REVIEW`)
+## `EXEC-02` — Tables, ZXing QR & Menu Management (`T-02.2`, 5 pts, Reviewer: Ansh, `MERGED — GATE-02 VERIFIED`)
 - [x] **Branch:** `feat/bhavin/t-02-2-tables-menu` (`V3__tables_qr_and_menu.sql`)
 - [x] Implement `tablemanagement/` (`DiningArea`, `DiningTable`, `TableQrIdentity`, ZXing QR PNG/revoke, `OWN-07`, `08`)
 - [x] Implement `menu/` (`MenuCategory`, `MenuItem`, `ModifierGroup/Option`, media upload validation, `MenuReadContract` impl, `OWN-03`–`06`)
-- [ ] Tests: `TST-QR-001`, `TST-MNU-002` (Unit/Media/WebMvc RBAC tests `15/15` PASS; `TableQrAndMenuIntegrationTest` compiled, pending Docker Desktop / PG 16 run at `GATE-02`).
+- [x] Tests: `TST-QR-001`, `TST-MNU-002` (`GATE-02` verified `28/28`).
 
-## `EXEC-03` — ServiceRequest BE, KDS/Waiter Fixtures & Audit UI (`T-03.2`, 5 pts, Reviewer: Ansh, `NOT STARTED`)
-- [ ] **Branch:** `feat/bhavin/t-03-2-service-audit-fixtures` (`V6__service_requests_and_audit.sql`)
-- [ ] Implement `service/` `ServiceRequest` creation & rate-limiting (`FR-014`) + `OWN-18` Audit History UI
-- [ ] Build `SyntheticOrderFixtureSource` (`OrderContract` test double) so KDS/Waiter dev runs independently; tests: `TST-SR-001`, `TST-AUD-001`.
+## `EXEC-03` — ServiceRequest BE, KDS/Waiter Fixtures & Audit UI (`T-03.2`, 5 pts, Reviewer: Ansh, `MERGED — PENDING GATE-03`)
+- [x] **Branch:** `feat/bhavin/t-03-2-service-audit-fixtures` (`V6__service_requests_and_audit.sql`)
+- [x] Implement `service/` `ServiceRequest` creation & rate-limiting (`FR-014`) + `OWN-18` Audit History UI
+- [x] Build `SyntheticOrderFixtureSource` (`OrderContract` test double) so KDS/Waiter dev runs independently; tests: `TST-SR-001`, `TST-AUD-001` (Unit/WebMvc/Redaction `21/21` PASS; `ServiceRequestAndAuditPgIntegrationTest` compiled, pending Docker PG 16 run at `GATE-03`).
 
 ## `EXEC-04` — Dark KDS, Item Prep & Generalised Waiter Claims (`T-04.2`, 8 pts, Reviewer: Ansh, `NOT STARTED`)
 - [ ] **Branch:** `feat/bhavin/t-04-2-kds-waiter` (`V8__prep_issues_and_delivery_claims.sql`)
