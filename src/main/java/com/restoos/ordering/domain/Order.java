@@ -134,6 +134,24 @@ public class Order extends BaseEntity {
         }
     }
 
+    public void cancelByStaff(String reason, Instant now) {
+        if (this.status == OrderStatus.SERVED
+                || this.status == OrderStatus.CANCELLED
+                || this.status == OrderStatus.REJECTED) {
+            throw DomainException.conflict("ORDER_CANNOT_CANCEL_TERMINAL",
+                    "Order " + orderNumber + " cannot be cancelled from terminal state " + status);
+        }
+        if (reason == null || reason.isBlank()) {
+            throw DomainException.badRequest("CANCEL_REASON_REQUIRED", "Cancellation reason is required for staff cancellation.");
+        }
+        this.status = OrderStatus.CANCELLED;
+        this.cancelReason = reason.trim();
+        this.cancelledAt = now;
+        for (OrderItem item : items) {
+            item.markStatus(OrderItemStatus.CANCELLED);
+        }
+    }
+
     /**
      * Derives parent order status deterministically from active (non-cancelled, non-rejected) items.
      */
