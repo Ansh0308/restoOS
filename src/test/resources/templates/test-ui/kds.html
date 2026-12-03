@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-kds :: layout('Kitchen Board', 'Chef Aarav', ~{::section})}">
+<body>
+<section>
+  <h1 class="restoos-kds-table-title">TABLE 05</h1>
+  <div th:replace="~{fragments/status-badge :: orderStatus('PREPARING')}"></div>
+</section>
+</body>
+</html>

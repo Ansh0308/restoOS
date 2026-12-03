@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-waiter :: layout('Waiter Floor', 'Rahul', 'ready', ~{::section})}">
+<body>
+<section>
+  <h1 class="h3">Waiter Floor</h1>
+  <div th:replace="~{fragments/status-badge :: deliveryClaimStatus('CLAIMED')}"></div>
+</section>
+</body>
+</html>

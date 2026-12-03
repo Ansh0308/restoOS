@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <div th:fragment="banner(state)"
+       data-restoos-connectivity-banner="true"
+       th:attr="data-connectivity-state=${state ?: 'LIVE'}"
+       class="restoos-connectivity-banner restoos-no-print"
+       th:classappend="${state == 'OFFLINE' ? 'restoos-connectivity-offline' :
+                        (state == 'RECONNECTING' ? 'restoos-connectivity-reconnecting' : 'restoos-connectivity-live')}"
+       role="status"
+       aria-live="polite">
+    <div class="d-flex align-items-center gap-2">
+      <svg class="restoos-icon" aria-hidden="true">
+        <use th:href="@{${state == 'OFFLINE' ? '/icons/bootstrap-icons.svg#wifi-off' :
+                         (state == 'RECONNECTING' ? '/icons/bootstrap-icons.svg#arrow-repeat' : '/icons/bootstrap-icons.svg#wifi')}}"></use>
+      </svg>
+      <span data-connectivity-message="true"
+            th:text="${state == 'OFFLINE' ? 'Offline. Please refresh or check your network connection.' :
+                     (state == 'RECONNECTING' ? 'Connection lost. Reconnecting to keep your order updated...' : 'Live updates connected')}">
+        Live updates connected
+      </span>
+    </div>
+  </div>
+</body>
+</html>

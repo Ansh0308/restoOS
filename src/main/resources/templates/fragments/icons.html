@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <svg th:fragment="icon(name)" class="restoos-icon" aria-hidden="true" focusable="false">
+    <use th:href="@{'/icons/bootstrap-icons.svg#' + ${name}}"></use>
+  </svg>
+</body>
+</html>

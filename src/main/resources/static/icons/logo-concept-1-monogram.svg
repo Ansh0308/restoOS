@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="RestoOS Logo Concept 1 - Connected Table Monogram">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#142D27"/>
+  <path d="M18 36 C18 25, 46 25, 46 36" fill="none" stroke="#F7F6F2" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="16" y1="40" x2="48" y2="40" stroke="#F7F6F2" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="32" cy="21" r="4" fill="#C28B48"/>
+  <circle cx="20" cy="46" r="3" fill="#16836D"/>
+  <circle cx="44" cy="46" r="3" fill="#16836D"/>
+</svg>
+

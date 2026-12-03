@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="RestoOS Favicon">
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#142D27"/>
+  <path d="M8 18 C8 12, 24 12, 24 18" fill="none" stroke="#F7F6F2" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="7" y1="21" x2="25" y2="21" stroke="#F7F6F2" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="16" cy="10" r="2.2" fill="#C28B48"/>
+</svg>
+

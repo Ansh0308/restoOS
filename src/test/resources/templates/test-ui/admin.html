@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-admin :: layout('Owner Dashboard', 'Ananya', 'OWNER', 'dashboard', ~{::section})}">
+<body>
+<section>
+  <h1 class="h2">Operations Dashboard</h1>
+  <div th:replace="~{fragments/pagination :: pager(0, 3, '/admin/orders')}"></div>
+</section>
+</body>
+</html>

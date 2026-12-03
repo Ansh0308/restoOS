@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <div th:fragment="confirmModal(modalId, title, bodyText, confirmLabel, confirmVariant)"
+       class="modal fade"
+       th:id="${modalId}"
+       tabindex="-1"
+       th:attr="aria-labelledby=${modalId + '-label'}"
+       aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" th:id="${modalId + '-label'}" th:text="${title}">Confirm action</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close dialog"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" th:text="${bodyText}">Are you sure you want to proceed?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button"
+                  class="btn"
+                  th:classappend="${confirmVariant == 'danger' ? 'btn-danger' : 'btn-primary'}"
+                  th:text="${confirmLabel}">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-customer :: layout('Customer Menu', 'The Urban Fork', 'Table 05', 'menu', ~{::section})}">
+<body>
+<section>
+  <h1 class="h3">Customer Surface</h1>
+  <div th:replace="~{fragments/status-badge :: orderStatus('PLACED')}"></div>
+</section>
+</body>
+</html>
