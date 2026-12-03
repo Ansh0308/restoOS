@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-restoos}
+      POSTGRES_USER: ${DB_USERNAME:-restoos}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-restoos_dev_password}
+      TZ: ${RESTOOS_DEFAULT_TIMEZONE:-Asia/Kolkata}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - restoos_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-restoos} -d ${DB_NAME:-restoos}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  restoos_pgdata:
+

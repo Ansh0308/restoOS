@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: restoos
+  profiles:
+    default: dev
+  jackson:
+    time-zone: ${RESTOOS_DEFAULT_TIMEZONE:Asia/Kolkata}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: ${RESTOOS_DEFAULT_TIMEZONE:Asia/Kolkata}
+  flyway:
+    enabled: true
+    out-of-order: false
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+restoos:
+  public-base-url: ${RESTOOS_PUBLIC_BASE_URL:http://localhost:8080}
+  default-currency: ${RESTOOS_DEFAULT_CURRENCY:INR}
+  default-timezone: ${RESTOOS_DEFAULT_TIMEZONE:Asia/Kolkata}
+  razorpay:
+    enabled: ${RAZORPAY_ENABLED:false}
