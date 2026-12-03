@@ -1,7 +1,13 @@
 package com.restoos.dining;
 
 import com.restoos.dining.service.TableSessionService;
+import com.restoos.menu.domain.DietaryTag;
+import com.restoos.menu.domain.MenuCategory;
+import com.restoos.menu.service.MenuManagementService;
 import com.restoos.shared.domain.DomainException;
+import com.restoos.tablemanagement.domain.DiningArea;
+import com.restoos.tablemanagement.domain.DiningTable;
+import com.restoos.tablemanagement.service.TableManagementService;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +21,7 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -50,18 +57,37 @@ class DiningSessionIntegrationTest {
     private TableSessionService sessionService;
 
     @Autowired
+    private TableManagementService tableManagementService;
+
+    @Autowired
+    private MenuManagementService menuManagementService;
+
+    @Autowired
     private MockMvc mockMvc;
 
     @Test
     void lifecycleJoinMenuRecoveryAndClosedSessionIsolation() throws Exception {
-        // TST-SES-001: Staff opens Table T-04 (id=4); duplicate open fails 409
-        TableSessionService.OpenedSessionResult opened = sessionService.openSession(4L, "T-04", 10L);
-        assertThatThrownBy(() -> sessionService.openSession(4L, "T-04", 10L))
+        DiningArea area = tableManagementService.createArea("Courtyard", 1, 10L);
+        DiningTable table = tableManagementService.createTable("T-04", 4, area.getId(), 10L);
+        String qrToken = tableManagementService.getOrCreateActiveQr(table.getId(), 10L).getQrToken();
+
+        MenuCategory mains = menuManagementService.createCategory("Mains", 1, 10L);
+        menuManagementService.createItem(new MenuManagementService.SaveMenuItemCommand(
+                mains.getId(), "Paneer Tikka Masala", "Rich tomato gravy",
+                new BigDecimal("340.00"), DietaryTag.VEG, null, true), null, 10L);
+        menuManagementService.createItem(new MenuManagementService.SaveMenuItemCommand(
+                mains.getId(), "Smoked Tandoori Chicken", "Char-grilled chicken",
+                new BigDecimal("420.00"), DietaryTag.NON_VEG, null, true), null, 10L);
+
+        // TST-SES-001: Staff opens Table T-04; duplicate open fails 409
+        TableSessionService.OpenedSessionResult opened =
+                sessionService.openSession(table.getId(), table.getTableCode(), 10L);
+        assertThatThrownBy(() -> sessionService.openSession(table.getId(), table.getTableCode(), 10L))
                 .isInstanceOf(DomainException.class)
                 .hasMessageContaining("already has an active");
 
-        // Customer joins via POST /t/t-04/join -> HttpOnly SameSite=Lax cookie + redirect
-        MvcResult joinResult = mockMvc.perform(post("/t/t-04/join")
+        // Customer joins via POST /t/{qrToken}/join -> HttpOnly SameSite=Lax cookie + redirect
+        MvcResult joinResult = mockMvc.perform(post("/t/" + qrToken + "/join")
                         .with(csrf())
                         .param("joinCode", opened.rawJoinCode()))
                 .andExpect(status().is3xxRedirection())
@@ -85,7 +111,7 @@ class DiningSessionIntegrationTest {
                         org.hamcrest.Matchers.containsString("Smoked Tandoori Chicken"))));
 
         // TST-SEC-002: Second device blocked from auto-takeover (409)
-        mockMvc.perform(post("/t/t-04/join")
+        mockMvc.perform(post("/t/" + qrToken + "/join")
                         .with(csrf())
                         .param("joinCode", opened.rawJoinCode()))
                 .andExpect(status().isConflict());
@@ -97,7 +123,7 @@ class DiningSessionIntegrationTest {
         mockMvc.perform(get("/customer/menu").cookie(customerCookie))
                 .andExpect(status().isUnauthorized());
 
-        MvcResult newJoin = mockMvc.perform(post("/t/t-04/join")
+        MvcResult newJoin = mockMvc.perform(post("/t/" + qrToken + "/join")
                         .with(csrf())
                         .param("joinCode", recovered.rawJoinCode()))
                 .andExpect(status().is3xxRedirection())
