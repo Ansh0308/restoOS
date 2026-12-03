@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-customer :: layout('Table Access — RestoOS', 'The Urban Fork', ${tableLabel}, 'menu', ~{::section})}">
+<section class="py-3">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4 text-center">
+      <h1 class="h5 fw-bold mb-2" th:text="${blockTitle}">Table Access Restricted</h1>
+      <p class="text-muted mb-0" th:text="${blockMessage}">
+        Please ask a staff member for assistance.
+      </p>
+    </div>
+  </div>
+</section>
+</html>
+

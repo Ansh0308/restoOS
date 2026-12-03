@@ -13,11 +13,11 @@
 - [x] Define Java contracts (`MenuReadContract`, `SessionReadContract`, `OrderContract`, `BillingOrderContract`, domain event records)
 - [x] Unit tests + Testcontainers `AuditService` test (`TST-AUD-001`); DoD: `.\mvnw.cmd test` passes (`8/8`), ready for PR review by Trith.
 
-## `EXEC-02` — Customer Dining Session & Menu Browse (`T-02.3`, 5 pts, Reviewer: Trith, `NOT STARTED`)
-- [ ] **Branch:** `feat/ansh/t-02-3-dining-session` (`V4__dining_and_customer_sessions.sql`)
-- [ ] Implement `dining/` (`TableSession`, 15-min single-use `HMAC-SHA256` Join Code, max 5 attempts, `CustomerSession` anti-hijack lock, staff open/recover/close)
-- [ ] Implement `CUS-01`, `CUS-02`, `CUS-03` (via `MenuReadContract` / `FakeMenuReadService` if parallel), `CUS-11`, `WTR-07`
-- [ ] Tests: `TST-SEC-002`, `003`, `TST-SES-001`, `TST-MNU-001` (partial UQ index concurrency + rate limit); DoD: PR reviewed by Trith.
+## `EXEC-02` — Customer Dining Session & Menu Browse (`T-02.3`, 5 pts, Reviewer: Trith, `READY FOR REVIEW`)
+- [x] **Branch:** `feat/ansh/t-02-3-dining-session` (`V4__dining_and_customer_sessions.sql`)
+- [x] Implement `dining/` (`TableSession`, 15-min single-use `HMAC-SHA256` Join Code, max 5 attempts, `CustomerSession` anti-hijack lock, staff open/recover/close)
+- [x] Implement `CUS-01`, `CUS-02`, `CUS-03`, `CUS-11`, `WTR-07` (via `MenuReadContract` / `FakeMenuReadService` fallback)
+- [x] Tests: `TST-SEC-002`, `003`, `TST-SES-001`, `TST-MNU-001` (`.\mvnw.cmd test` PASS `15/15` incl. partial UQ index concurrency + 5-attempt lockout); DoD: PR ready for Trith.
 
 ## `EXEC-03` — Cart, Order Placement & Snapshots (`T-03.1`, 5 pts, Reviewer: Trith, `NOT STARTED`)
 - [ ] **Branch:** `feat/ansh/t-03-1-ordering` (`V5__orders_and_snapshots.sql`)
