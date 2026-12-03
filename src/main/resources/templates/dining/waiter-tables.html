@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-waiter :: layout('Tables & Sessions — RestoOS', ${staffName}, 'tables', ~{::section})}">
+<section class="py-2">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h1 class="h4 fw-bold mb-0">Active Dining Sessions</h1>
+      <p class="text-muted small mb-0">Open tables, regenerate 15-minute joining codes, or authorise customer device transfer.</p>
+    </div>
+  </div>
+
+  <div th:if="${#lists.isEmpty(activeSessions)}" class="alert alert-light border">
+    No active dining sessions right now.
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-md-6 col-lg-4" th:each="ts : ${activeSessions}">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h5 fw-bold mb-0" th:text="${ts.tableCode}">T-04</h2>
+            <span class="badge text-bg-success" th:text="${ts.status}">OPEN</span>
+          </div>
+          <p class="small text-muted mb-0">
+            Session #<span th:text="${ts.id}">1</span> · Attempts: <span th:text="${ts.joinAttemptCount}">0</span>/5
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</html>
+
