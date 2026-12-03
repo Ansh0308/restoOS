@@ -5,7 +5,7 @@
 
 | Task ID | Branch | Status | Files Changed | Tests Executed & Result | PR / Commit |
 |---|---|---|---|---|---|
-| `T-01.2` | — | `NOT STARTED` | — | `NOT RUN` | — |
+| `T-01.2` | `feat/ansh/t-01-2-shared-contracts` | `READY FOR REVIEW` | `shared/domain/*` (`BaseEntity`, `Money`, `DomainException`, `IdempotencyRecord`), `shared/web/*` (`ApiErrorResponse`, `GlobalExceptionHandler`), `shared/contract/*` (`MenuReadContract`, `SessionReadContract`, `OrderContract`, `BillingOrderContract`), `shared/event/*` (7 domain events), `audit/*` (`ActorType`, `AuditEvent`, `AuditEventStore`, `InMemoryAuditEventStore`, `AuditService`), tests (`MoneyTest`, `GlobalExceptionHandlerTest`, `AuditServiceIntegrationTest`) | `.\mvnw.cmd test` PASS (`8/8`: `RestoOsApplicationTests` 1/1, `AuditServiceIntegrationTest` 1/1 PG 16.15, `GlobalExceptionHandlerTest` 2/2, `MoneyTest` 4/4) | Pending commit/push & Trith review |
 | `T-02.3` | — | `NOT STARTED` | — | `NOT RUN` | — |
 | `T-03.1` | — | `NOT STARTED` | — | `NOT RUN` | — |
 | `T-04.1` | — | `NOT STARTED` | — | `NOT RUN` | — |

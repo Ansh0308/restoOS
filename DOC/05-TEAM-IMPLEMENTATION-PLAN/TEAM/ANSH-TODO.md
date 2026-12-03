@@ -7,11 +7,11 @@
 
 ---
 
-## `EXEC-01` — Shared Foundation (`T-01.2`, 3 pts, Reviewer: Trith, `NOT STARTED`)
-- [ ] **Branch:** `feat/ansh/t-01-2-shared-contracts` (after `T-01.1` merges)
-- [ ] Implement `com.restoos.shared` (`BaseEntity`, `Money`, `DomainException`, `IdempotencyRecord`) & `com.restoos.audit` (`AuditEvent`, `AuditService`, `FR-026`)
-- [ ] Define Java contracts (`MenuReadContract`, `SessionReadContract`, `OrderContract`, `BillingOrderContract`, domain event records)
-- [ ] Unit tests + Testcontainers `AuditService` test (`TST-AUD-001`); DoD: `./mvnw test` passes, PR reviewed by Trith.
+## `EXEC-01` — Shared Foundation (`T-01.2`, 3 pts, Reviewer: Trith, `READY FOR REVIEW`)
+- [x] **Branch:** `feat/ansh/t-01-2-shared-contracts` (after `T-01.1` merges)
+- [x] Implement `com.restoos.shared` (`BaseEntity`, `Money`, `DomainException`, `IdempotencyRecord`) & `com.restoos.audit` (`AuditEvent`, `AuditService`, `FR-026`)
+- [x] Define Java contracts (`MenuReadContract`, `SessionReadContract`, `OrderContract`, `BillingOrderContract`, domain event records)
+- [x] Unit tests + Testcontainers `AuditService` test (`TST-AUD-001`); DoD: `.\mvnw.cmd test` passes (`8/8`), ready for PR review by Trith.
 
 ## `EXEC-02` — Customer Dining Session & Menu Browse (`T-02.3`, 5 pts, Reviewer: Trith, `NOT STARTED`)
 - [ ] **Branch:** `feat/ansh/t-02-3-dining-session` (`V4__dining_and_customer_sessions.sql`)
