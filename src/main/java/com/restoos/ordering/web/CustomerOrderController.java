@@ -96,6 +96,22 @@ public class CustomerOrderController {
         return "redirect:/customer/orders/" + placed.getId();
     }
 
+    @GetMapping("/customer/orders")
+    public String listOrders(
+            @CookieValue(name = CustomerDiningController.CUSTOMER_COOKIE_NAME, required = false) String customerToken,
+            Model model,
+            HttpServletResponse response
+    ) {
+        Optional<TableSessionService.CustomerSessionContext> ctx = sessionService.resolveActiveCustomer(customerToken);
+        if (ctx.isEmpty()) {
+            return unauthorizedBlocked(model, response);
+        }
+        TableSessionService.CustomerSessionContext session = ctx.get();
+        model.addAttribute("tableLabel", session.tableCode());
+        model.addAttribute("orders", orderPlacementService.findOrdersBySession(session.tableSessionId()));
+        return "ordering/customer-orders";
+    }
+
     @GetMapping("/customer/orders/{orderId}")
     public String viewOrderConfirmation(
             @PathVariable Long orderId,
