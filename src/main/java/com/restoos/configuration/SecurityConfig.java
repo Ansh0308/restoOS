@@ -33,11 +33,14 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/css/**", "/js/**", "/icons/**", "/images/**", "/webjars/**",
                                 "/actuator/health/**", "/login", "/error",
-                                "/t/**", "/customer/**", "/api/webhooks/razorpay/**"
+                                "/t/**", "/customer/**", "/api/customer/**", "/api/webhooks/razorpay/**"
                         ).permitAll()
                         // Owner-only restaurant configuration (OWN-19)
                         .requestMatchers("/admin/settings/**", "/api/admin/settings/**")
                         .hasRole("OWNER")
+                        // Billing & printable receipts (OWN-12, OWN-20)
+                        .requestMatchers("/admin/bills/**", "/staff/bills/**")
+                        .hasAnyRole("CASHIER", "MANAGER", "OWNER")
                         // Owner & Manager admin portal
                         .requestMatchers("/admin/**", "/api/admin/**")
                         .hasAnyRole("OWNER", "MANAGER")

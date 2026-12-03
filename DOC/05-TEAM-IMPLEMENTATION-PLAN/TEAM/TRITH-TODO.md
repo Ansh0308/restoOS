@@ -13,15 +13,15 @@
 - [x] Create `compose.yaml`, `.env.example`, `.gitignore`, `application*.yml` (`ddl-auto=validate`), `V1__init.sql`, `RestoOsApplicationTests` (Testcontainers)
 - [x] Merge to `main` first (`GATE-01` prerequisite for `T-01.2` & `T-01.3`).
 
-## `EXEC-02` — Staff Identity, RBAC & Restaurant Profile (`T-02.1`, 5 pts, Reviewer: Bhavin, `READY FOR REVIEW`)
+## `EXEC-02` — Staff Identity, RBAC & Restaurant Profile (`T-02.1`, 5 pts, Reviewer: Bhavin, `COMPLETE`)
 - [x] **Branch:** `feat/trith/t-02-1-identity-restaurant` (`V2__identity_and_restaurant.sql`)
 - [x] Implement `identity/` (Spring Security RBAC, BCrypt, `StaffUser`, login/logout, `OWN-09`, `OWN-10`) & `restaurant/` (`RestaurantProfile`, `INR`/`Asia/Kolkata`/configurable tax policy, `OWN-19`)
 - [x] Tests: `TST-CFG-001`, `TST-SEC-001` (401/403 RBAC).
 
-## `EXEC-03` — Combined Billing Core & Basic Order View (`T-03.3`, 5 pts, Reviewer: Bhavin, `NOT STARTED`)
-- [ ] **Branch:** `feat/trith/t-03-3-billing-core` (`V7__bills_and_bill_lines.sql`)
-- [ ] Implement `billing/` (`BigDecimal` calculator, configurable tax/discount/service-charge/rounding, `bill_version`, `SETTLED_ZERO`, `CUS-08`, `OWN-12`, `OWN-20` printable receipt) & `OWN-11` basic order view
-- [ ] Tests: `TST-BIL-001`, `TST-BIL-002`.
+## `EXEC-03` — Combined Billing Core & Basic Order View (`T-03.3`, 5 pts, Reviewer: Bhavin, `READY FOR REVIEW`)
+- [x] **Branch:** `feat/trith/t-03-3-billing-core` (`V7__bills_and_bill_lines.sql`)
+- [x] Implement `billing/` (`BigDecimal` calculator, configurable tax/discount/service-charge/rounding, `bill_version`, `SETTLED_ZERO`, `CUS-08`, `OWN-12`, `OWN-20` printable receipt) & `OWN-11` basic order view
+- [x] Tests: `TST-BIL-001`, `TST-BIL-002`.
 
 ## `EXEC-04` — Owner Live Ops, Staff Cancel & PaymentGateway Prep (`T-04.3`, 5 pts, Reviewer: Bhavin, `NOT STARTED`)
 - [ ] **Branch:** `feat/trith/t-04-3-live-ops-gateway-prep`
