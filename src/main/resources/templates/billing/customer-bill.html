@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-customer :: layout('Your Table Bill', ${restaurantName}, ${tableLabel}, 'bill', ~{::section})}">
+<body>
+<section class="d-grid gap-3">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <h1 class="h4 fw-bold mb-0">Combined Table Bill</h1>
+      <small class="text-secondary" th:text="'Bill v' + ${bill.billVersion}"></small>
+    </div>
+    <span class="badge text-bg-secondary" th:text="${bill.status}"></span>
+  </div>
+
+  <div class="card restoos-card">
+    <div class="card-header bg-transparent fw-semibold">Itemised Summary</div>
+    <div th:if="${#lists.isEmpty(bill.lines)}" class="card-body text-secondary small">
+      No active billable items yet. Cancelled or rejected orders are excluded.
+    </div>
+    <ul th:unless="${#lists.isEmpty(bill.lines)}" class="list-group list-group-flush">
+      <li class="list-group-item d-flex justify-content-between align-items-center" th:each="line : ${bill.lines}">
+        <div>
+          <div class="fw-medium" th:text="${line.description}"></div>
+          <small class="text-secondary" th:text="${line.quantity} + ' × ' + ${currency} + ' ' + ${line.unitPrice}"></small>
+        </div>
+        <span class="fw-semibold" th:text="${currency} + ' ' + ${line.lineTotal}"></span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card restoos-card">
+    <div class="card-body d-grid gap-2 small">
+      <div class="d-flex justify-content-between">
+        <span class="text-secondary">Subtotal</span>
+        <span th:text="${currency} + ' ' + ${bill.subtotal}"></span>
+      </div>
+      <div class="d-flex justify-content-between" th:if="${bill.discountAmount.signum() > 0}">
+        <span class="text-secondary">Discount</span>
+        <span class="text-success" th:text="'-' + ${currency} + ' ' + ${bill.discountAmount}"></span>
+      </div>
+      <div class="d-flex justify-content-between" th:if="${bill.serviceCharge.signum() > 0}">
+        <span class="text-secondary">Service Charge</span>
+        <span th:text="${currency} + ' ' + ${bill.serviceCharge}"></span>
+      </div>
+      <div class="d-flex justify-content-between">
+        <span class="text-secondary">Taxes</span>
+        <span th:text="${currency} + ' ' + ${bill.taxAmount}"></span>
+      </div>
+      <div class="d-flex justify-content-between" th:if="${bill.roundingAdjustment.signum() != 0}">
+        <span class="text-secondary">Rounding</span>
+        <span th:text="${currency} + ' ' + ${bill.roundingAdjustment}"></span>
+      </div>
+      <hr class="my-1">
+      <div class="d-flex justify-content-between fs-6 fw-bold">
+        <span>Total Payable</span>
+        <span th:text="${currency} + ' ' + ${bill.totalAmount}"></span>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
+

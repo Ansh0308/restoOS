@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-admin :: layout('Combined Bills', ${staffName}, ${roleLabel}, 'orders', ~{::section})}">
+<body>
+<section class="d-grid gap-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Combined Table Bills</h1>
+    <p class="text-secondary mb-0">Session-level bills, bill_version guards, and printable receipts (OWN-12, OWN-20).</p>
+  </div>
+
+  <div th:if="${successMessage}" class="alert alert-success py-2 mb-0" role="status" th:text="${successMessage}"></div>
+
+  <div class="card restoos-card">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Bill #</th>
+            <th>Session #</th>
+            <th>Status</th>
+            <th>Version</th>
+            <th class="text-end">Subtotal</th>
+            <th class="text-end">Tax</th>
+            <th class="text-end">Total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:if="${#lists.isEmpty(bills)}">
+            <td colspan="8" class="text-secondary">No bills generated yet.</td>
+          </tr>
+          <tr th:each="b : ${bills}">
+            <td class="fw-medium" th:text="'#' + ${b.id}"></td>
+            <td th:text="'#' + ${b.tableSessionId}"></td>
+            <td><span class="badge text-bg-secondary" th:text="${b.status}"></span></td>
+            <td th:text="'v' + ${b.billVersion}"></td>
+            <td class="text-end" th:text="${currency} + ' ' + ${b.subtotal}"></td>
+            <td class="text-end" th:text="${currency} + ' ' + ${b.taxAmount}"></td>
+            <td class="text-end fw-bold" th:text="${currency} + ' ' + ${b.totalAmount}"></td>
+            <td>
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+                <a th:href="@{/staff/bills/{id}/receipt(id=${b.id})}" class="btn btn-sm btn-outline-secondary">Receipt</a>
+                <form th:if="${b.status.name() != 'PAID'}"
+                      th:action="@{/admin/bills/session/{sid}/recalculate(sid=${b.tableSessionId})}"
+                      method="post" class="d-flex gap-1 align-items-center">
+                  <input type="number" name="discountAmount" step="0.01" min="0" class="form-control form-control-sm"
+                         style="max-width: 100px;" th:value="${b.discountAmount}" aria-label="Discount amount">
+                  <button type="submit" class="btn btn-sm btn-outline-primary">Recalc</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</body>
+</html>
+
