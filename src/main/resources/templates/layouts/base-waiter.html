@@ -8,51 +8,178 @@
   <link rel="icon" type="image/svg+xml" th:href="@{/icons/logo-concept-1-favicon.svg}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/tokens.css}">
   <link rel="stylesheet" th:href="@{/css/bootstrap-overrides.css}">
   <link rel="stylesheet" th:href="@{/css/base.css}">
+  <link rel="stylesheet" th:href="@{/css/waiter.css}">
 </head>
-<body class="restoos-light-surface d-flex flex-column min-vh-100">
+<body class="restoos-waiter-surface">
   <a class="restoos-skip-link" href="#main-content">Skip to waiter floor</a>
-  <div th:replace="~{fragments/header :: staffHeader('Waiter Floor', ${staffName}, 'WAITER')}"></div>
-  <div th:replace="~{fragments/connectivity-banner :: banner('LIVE')}"></div>
 
-  <nav aria-label="Waiter Navigation" class="bg-white border-bottom px-3 py-2 restoos-no-print">
-    <div class="restoos-container-waiter">
-      <div class="restoos-pill-nav">
-        <a class="btn btn-sm"
-           th:classappend="${activeNav == 'overview' ? 'btn-primary' : 'btn-outline-primary border-0'}"
-           th:href="@{/waiter/overview}"
-           th:attr="aria-current=${activeNav == 'overview' ? 'page' : null}">Overview</a>
-        <a class="btn btn-sm"
-           th:classappend="${activeNav == 'ready' ? 'btn-primary' : 'btn-outline-primary border-0'}"
-           th:href="@{/waiter/ready}"
-           th:attr="aria-current=${activeNav == 'ready' ? 'page' : null}">Ready to Collect</a>
-        <a class="btn btn-sm"
-           th:classappend="${activeNav == 'claims' ? 'btn-primary' : 'btn-outline-primary border-0'}"
-           th:href="@{/waiter/claims}"
-           th:attr="aria-current=${activeNav == 'claims' ? 'page' : null}">My Active Claims</a>
-        <a class="btn btn-sm"
-           th:classappend="${activeNav == 'tables' ? 'btn-primary' : 'btn-outline-primary border-0'}"
-           th:href="@{/waiter/tables}"
-           th:attr="aria-current=${activeNav == 'tables' ? 'page' : null}">Tables</a>
-        <a class="btn btn-sm"
-           th:classappend="${activeNav == 'calls' ? 'btn-primary' : 'btn-outline-primary border-0'}"
-           th:href="@{/waiter/calls}"
-           th:attr="aria-current=${activeNav == 'calls' ? 'page' : null}">Waiter Calls</a>
+  <!-- Ambient Modern Hospitality Waves -->
+  <div class="wtr-ambient-bg" aria-hidden="true">
+    <svg class="wtr-wave-top" viewBox="0 0 640 220" fill="none" preserveAspectRatio="none">
+      <path d="M120 0C230 80 380 108 640 32V0H120Z" fill="rgba(225, 236, 224, 0.62)"/>
+      <path d="M240 0C345 55 480 72 640 16" stroke="rgba(194, 139, 72, 0.34)" stroke-width="1.5"/>
+    </svg>
+    <svg class="wtr-wave-bottom" viewBox="0 0 960 150" fill="none" preserveAspectRatio="none">
+      <path d="M0 110C240 50 520 130 960 65V150H0V110Z" fill="rgba(225, 236, 224, 0.52)"/>
+    </svg>
+  </div>
+
+  <div class="wtr-shell">
+    <!-- Desktop & Tablet Sidebar -->
+    <aside class="wtr-sidebar d-none d-md-flex restoos-no-print" aria-label="Waiter Navigation">
+      <div class="wtr-brand-row">
+        <img th:src="@{/icons/logo-concept-1-dark-bg.svg}" alt="RestoOS" width="38" height="38" class="flex-shrink-0">
+        <div class="wtr-brand-text">
+          <div class="wtr-brand-title">RestoOS</div>
+          <div class="wtr-brand-sub">Waiter Operations</div>
+        </div>
       </div>
+
+      <nav class="wtr-nav-list">
+        <a class="wtr-nav-link" th:classappend="${activeNav == 'overview' ? 'is-active' : ''}"
+           th:href="@{/waiter/overview}" th:attr="aria-current=${activeNav == 'overview' ? 'page' : null}" title="Overview">
+          <span class="wtr-nav-left">
+            <svg class="restoos-icon" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#grid}"></use></svg>
+            <span class="wtr-nav-text">Overview</span>
+          </span>
+        </a>
+
+        <a class="wtr-nav-link" th:classappend="${activeNav == 'ready' ? 'is-active' : ''}"
+           th:href="@{/waiter/ready}" th:attr="aria-current=${activeNav == 'ready' ? 'page' : null}" title="Ready to Collect">
+          <span class="wtr-nav-left">
+            <svg class="restoos-icon" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
+            <span class="wtr-nav-text">Ready to Collect</span>
+          </span>
+          <span class="wtr-nav-badge" data-wtr-badge="ready"
+                th:text="${dashboard != null ? dashboard.summary.readyToCollectItems : ''}"
+                th:classappend="${dashboard == null or dashboard.summary.readyToCollectItems == 0 ? 'd-none' : ''}">0</span>
+        </a>
+
+        <a class="wtr-nav-link" th:classappend="${activeNav == 'claims' ? 'is-active' : ''}"
+           th:href="@{/waiter/claims}" th:attr="aria-current=${activeNav == 'claims' ? 'page' : null}" title="My Active Claims">
+          <span class="wtr-nav-left">
+            <svg class="restoos-icon" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check2-all}"></use></svg>
+            <span class="wtr-nav-text">My Active Claims</span>
+          </span>
+          <span class="wtr-nav-badge" data-wtr-badge="claims"
+                th:text="${dashboard != null ? dashboard.summary.myActiveClaims : ''}"
+                th:classappend="${dashboard == null or dashboard.summary.myActiveClaims == 0 ? 'd-none' : ''}">0</span>
+        </a>
+
+        <a class="wtr-nav-link" th:classappend="${activeNav == 'tables' ? 'is-active' : ''}"
+           th:href="@{/waiter/tables}" th:attr="aria-current=${activeNav == 'tables' ? 'page' : null}" title="Tables">
+          <span class="wtr-nav-left">
+            <svg class="restoos-icon" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#qr-code}"></use></svg>
+            <span class="wtr-nav-text">Tables</span>
+          </span>
+          <span class="wtr-nav-badge" data-wtr-badge="tables"
+                th:text="${dashboard != null ? dashboard.summary.activeTables : ''}"
+                th:classappend="${dashboard == null or dashboard.summary.activeTables == 0 ? 'd-none' : ''}">0</span>
+        </a>
+
+        <a class="wtr-nav-link" th:classappend="${activeNav == 'calls' ? 'is-active' : ''}"
+           th:href="@{/waiter/calls}" th:attr="aria-current=${activeNav == 'calls' ? 'page' : null}" title="Waiter Calls">
+          <span class="wtr-nav-left">
+            <svg class="restoos-icon" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#exclamation-circle}"></use></svg>
+            <span class="wtr-nav-text">Waiter Calls</span>
+          </span>
+          <span class="wtr-nav-badge wtr-nav-badge-alert" data-wtr-badge="calls"
+                th:text="${dashboard != null ? dashboard.summary.pendingCalls : ''}"
+                th:classappend="${dashboard == null or dashboard.summary.pendingCalls == 0 ? 'd-none' : ''}">0</span>
+        </a>
+      </nav>
+
+      <!-- Subtle Decorative Hospitality Cloche -->
+      <div class="wtr-sidebar-art" aria-hidden="true">
+        <svg viewBox="0 0 120 64" width="110" height="58" fill="none">
+          <path d="M60 15V10M55 10H65" stroke="#C28B48" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M28 45C28 28.43 42.33 15 60 15C77.67 15 92 28.43 92 45H28Z" stroke="rgba(247,246,242,0.38)" stroke-width="1.6" fill="rgba(22,131,109,0.22)"/>
+          <path d="M18 49H102" stroke="#C28B48" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="small" style="color: rgba(247,246,242,0.58); font-size: 0.72rem;">Generalised Floor Service</div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="wtr-main-col">
+      <!-- Top Header -->
+      <header class="wtr-header px-3 px-xl-4 py-2 restoos-no-print">
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <img th:src="@{/icons/logo-concept-1-monogram.svg}" alt="RestoOS" width="30" height="30" class="d-md-none flex-shrink-0">
+            <span class="wtr-header-title text-truncate">Waiter Floor</span>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <span class="wtr-staff-chip d-none d-sm-inline-flex">
+              <svg class="restoos-icon" width="14" height="14" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#person}"></use></svg>
+              <span th:text="${staffName ?: 'Floor Staff'}">Floor Staff</span>
+              <span class="badge text-bg-success rounded-pill" style="font-size: 0.68rem;">WAITER</span>
+            </span>
+
+            <form th:action="@{/logout}" method="post" class="m-0">
+              <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+              <button type="submit" class="btn wtr-signout-btn">
+                <svg class="restoos-icon" width="15" height="15" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#box-arrow-right}"></use></svg>
+                <span>Sign Out</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </header>
+
+      <!-- Live Status Strip -->
+      <div class="wtr-live-wrap px-3 px-xl-4 pt-3 restoos-no-print">
+        <div th:replace="~{fragments/connectivity-banner :: banner('LIVE')}"></div>
+      </div>
+
+      <!-- Main Content -->
+      <main id="main-content" class="flex-grow-1 px-3 px-xl-4 py-3 wtr-main-content">
+        <th:block th:replace="${content}"></th:block>
+      </main>
     </div>
+  </div>
+
+  <!-- Mobile Fixed Bottom Navigation -->
+  <nav class="wtr-mobile-nav d-md-none restoos-no-print" aria-label="Mobile Waiter Navigation">
+    <a class="wtr-mobile-nav-item" th:classappend="${activeNav == 'overview' ? 'is-active' : ''}" th:href="@{/waiter/overview}">
+      <svg class="restoos-icon" width="19" height="19" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#grid}"></use></svg>
+      <span>Overview</span>
+    </a>
+    <a class="wtr-mobile-nav-item" th:classappend="${activeNav == 'ready' ? 'is-active' : ''}" th:href="@{/waiter/ready}">
+      <svg class="restoos-icon" width="19" height="19" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
+      <span>Ready</span>
+      <span class="wtr-mobile-badge" data-wtr-badge="ready"
+            th:text="${dashboard != null ? dashboard.summary.readyToCollectItems : ''}"
+            th:classappend="${dashboard == null or dashboard.summary.readyToCollectItems == 0 ? 'd-none' : ''}">0</span>
+    </a>
+    <a class="wtr-mobile-nav-item" th:classappend="${activeNav == 'claims' ? 'is-active' : ''}" th:href="@{/waiter/claims}">
+      <svg class="restoos-icon" width="19" height="19" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check2-all}"></use></svg>
+      <span>Claims</span>
+      <span class="wtr-mobile-badge" data-wtr-badge="claims"
+            th:text="${dashboard != null ? dashboard.summary.myActiveClaims : ''}"
+            th:classappend="${dashboard == null or dashboard.summary.myActiveClaims == 0 ? 'd-none' : ''}">0</span>
+    </a>
+    <a class="wtr-mobile-nav-item" th:classappend="${activeNav == 'tables' ? 'is-active' : ''}" th:href="@{/waiter/tables}">
+      <svg class="restoos-icon" width="19" height="19" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#qr-code}"></use></svg>
+      <span>Tables</span>
+    </a>
+    <a class="wtr-mobile-nav-item" th:classappend="${activeNav == 'calls' ? 'is-active' : ''}" th:href="@{/waiter/calls}">
+      <svg class="restoos-icon" width="19" height="19" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#exclamation-circle}"></use></svg>
+      <span>Calls</span>
+      <span class="wtr-mobile-badge" data-wtr-badge="calls"
+            th:text="${dashboard != null ? dashboard.summary.pendingCalls : ''}"
+            th:classappend="${dashboard == null or dashboard.summary.pendingCalls == 0 ? 'd-none' : ''}">0</span>
+    </a>
   </nav>
 
-  <main id="main-content" class="flex-grow-1 py-3 px-3">
-    <div class="restoos-container-waiter">
-      <th:block th:replace="${content}"></th:block>
-    </div>
-  </main>
-
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script th:src="@{/js/stomp-client.js}" defer></script>
   <script th:src="@{/js/ui-core.js}" defer></script>
 </body>

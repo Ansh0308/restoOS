@@ -1,78 +1,100 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-waiter :: layout('My Active Claims — RestoOS', ${staffName}, 'claims', ~{::section})}">
-<section class="py-2" data-waiter-claims>
+<section class="py-1" data-waiter-claims>
   <input type="hidden" name="_csrf" th:if="${_csrf != null}" th:value="${_csrf.token}" th:attr="data-csrf-header=${_csrf.headerName}"/>
-  <div id="waiter-alert-region" class="alert alert-danger d-none mb-3" role="alert" aria-live="assertive"></div>
+  <div id="waiter-alert-region" class="alert alert-danger d-none mb-3 rounded-3" role="alert" aria-live="assertive"></div>
 
-  <!-- WTR-04 & WTR-05: My Active Delivery Claims & Serve Confirmation -->
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <div>
-      <h1 class="h4 fw-bold mb-0">My Active Delivery Claims</h1>
-      <p class="text-muted small mb-0">Confirm served once placed at table, or release claim if unable to deliver.</p>
+  <!-- Hero Header -->
+  <div class="wtr-page-hero mb-4 wtr-stagger">
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-none d-sm-flex align-items-center justify-content-center rounded-4 p-2"
+           style="background: var(--wtr-sage-soft); border: 1px solid rgba(22,131,109,0.2);">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
+          <rect x="8" y="28" width="32" height="5" rx="2.5" fill="#142D27"/>
+          <path d="M13 28C13 21.92 17.92 17 24 17C30.08 17 35 21.92 35 28H13Z" fill="#EDF4EA" stroke="#16836D" stroke-width="2"/>
+          <circle cx="24" cy="14" r="2.5" fill="#C28B48"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="wtr-hero-title">My Active Delivery Claims</h1>
+        <p class="wtr-hero-sub">Confirm served once placed at table, or release claim if unable to deliver.</p>
+      </div>
     </div>
-    <a th:href="@{/waiter/ready}" class="btn btn-outline-primary" style="min-height: 44px;">Ready Queue</a>
+    <a th:href="@{/waiter/ready}" class="btn btn-outline-success wtr-btn-touch">
+      <svg class="restoos-icon" width="16" height="16" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
+      <span>Ready Queue</span>
+    </a>
   </div>
 
-  <div th:if="${#lists.isEmpty(dashboard.myActiveClaims)}" class="alert alert-light border mb-4">
-    You have no active delivery claims. Collect ready items from the Ready Queue first.
+  <div th:if="${#lists.isEmpty(dashboard.myActiveClaims)}" class="wtr-empty-state mb-4 wtr-stagger">
+    <svg class="wtr-empty-svg" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+      <ellipse cx="90" cy="112" rx="54" ry="12" fill="#E3ECE0"/>
+      <g class="wtr-svg-float">
+        <rect x="44" y="84" width="92" height="10" rx="5" fill="#142D27"/>
+        <path d="M56 84C56 65.22 71.22 50 90 50C108.78 50 124 65.22 124 84H56Z" fill="#FAFBF7" stroke="#16836D" stroke-width="2"/>
+        <circle cx="90" cy="45" r="5" fill="#C28B48"/>
+      </g>
+    </svg>
+    <h2 class="h5 fw-bold mb-1">No active delivery claims</h2>
+    <p class="text-muted small mb-3">Collect ready items from the Ready Queue to begin delivery to the guest table.</p>
+    <a th:href="@{/waiter/ready}" class="btn wtr-btn-forest wtr-btn-touch">Go to Ready Queue</a>
   </div>
 
-  <div class="row g-3 mb-4">
-    <div class="col-12 col-lg-6" th:each="claim : ${dashboard.myActiveClaims}">
-      <div class="card border-0 shadow-sm h-100">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center mb-2">
+  <div class="row g-3 mb-4" th:if="${!#lists.isEmpty(dashboard.myActiveClaims)}">
+    <div class="col-12 col-lg-6 wtr-stagger" th:each="claim : ${dashboard.myActiveClaims}">
+      <div class="wtr-card p-3 h-100 d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
             <div>
-              <h2 class="h5 fw-bold mb-0" th:text="'Table ' + ${claim.tableCode}">Table T-05</h2>
+              <h2 class="wtr-table-title mb-0" th:text="'Table ' + ${claim.tableCode}">Table T-05</h2>
               <span class="small text-muted font-monospace" th:text="${claim.orderNumber + ' · Claim #' + claim.claimId}">ORD-1002</span>
             </div>
             <span th:replace="~{fragments/status-badge :: deliveryClaimStatus(${claim.status})}"></span>
           </div>
 
           <ul class="list-group list-group-flush mb-3">
-            <li class="list-group-item px-0 d-flex justify-content-between align-items-center gap-2"
+            <li class="list-group-item bg-transparent px-0 py-2 d-flex justify-content-between align-items-center gap-2"
                 th:each="ci : ${claim.items}">
               <div>
                 <span class="fw-semibold" th:text="${ci.quantity + 'x ' + ci.itemName}">2x Lime Soda</span>
-                <span class="badge ms-2"
+                <span class="badge rounded-pill ms-2"
                       th:classappend="${ci.status == 'SERVED' ? 'text-bg-success' : 'text-bg-info'}"
                       th:text="${ci.status}">CLAIMED</span>
               </div>
-              <button th:if="${ci.status == 'CLAIMED'}" type="button" class="btn btn-sm btn-success"
-                      style="min-height: 44px;"
+              <button th:if="${ci.status == 'CLAIMED'}" type="button" class="btn btn-sm btn-success wtr-btn-touch"
                       data-waiter-action="serve-item"
                       th:attr="data-order-item-id=${ci.orderItemId},data-claim-version=${claim.version},data-item-version=${ci.orderItemVersion}">
-                <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check2-all}"></use></svg>
+                <svg class="restoos-icon" width="15" height="15" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check2-all}"></use></svg>
                 <span>Mark Served</span>
               </button>
             </li>
           </ul>
+        </div>
 
-          <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-success flex-grow-1" style="min-height: 44px;"
-                    data-waiter-action="serve-claim"
-                    th:attr="data-claim-id=${claim.claimId},data-version=${claim.version}">
-              <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check2-all}"></use></svg>
-              <span>Confirm Served</span>
-            </button>
-            <button type="button" class="btn btn-outline-danger" style="min-height: 44px;"
-                    data-waiter-action="release-claim"
-                    th:attr="data-claim-id=${claim.claimId},data-version=${claim.version}">
-              <span>Release Claim</span>
-            </button>
-          </div>
+        <div class="d-flex flex-wrap gap-2 pt-2 border-top">
+          <button type="button" class="btn btn-success wtr-btn-touch flex-grow-1"
+                  data-waiter-action="serve-claim"
+                  th:attr="data-claim-id=${claim.claimId},data-version=${claim.version}">
+            <svg class="restoos-icon" width="16" height="16" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check2-all}"></use></svg>
+            <span>Confirm Served</span>
+          </button>
+          <button type="button" class="btn btn-outline-danger wtr-btn-touch"
+                  data-waiter-action="release-claim"
+                  th:attr="data-claim-id=${claim.claimId},data-version=${claim.version}">
+            <span>Release Claim</span>
+          </button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Floor-wide Claims Oversight (Manager/Owner override / reassign visibility) -->
-  <div th:if="${isManagerOrOwner and !#lists.isEmpty(dashboard.allActiveClaims)}">
+  <div th:if="${isManagerOrOwner and !#lists.isEmpty(dashboard.allActiveClaims)}" class="wtr-stagger">
     <h2 class="h5 fw-bold mb-2">All Active Floor Claims (Manager/Owner Oversight)</h2>
-    <div class="table-responsive card border-0 shadow-sm">
+    <div class="wtr-card table-responsive overflow-hidden">
       <table class="table table-hover align-middle mb-0">
-        <thead>
+        <thead class="table-light">
           <tr>
             <th>Claim #</th>
             <th>Table</th>
@@ -84,15 +106,15 @@
         <tbody>
           <tr th:each="c : ${dashboard.allActiveClaims}">
             <td class="font-monospace" th:text="${'#' + c.claimId}">#1</td>
-            <td th:text="${c.tableCode}">T-05</td>
+            <td class="fw-semibold" th:text="${c.tableCode}">T-05</td>
             <td class="font-monospace" th:text="${c.orderNumber}">ORD-1002</td>
             <td th:text="${c.waiterName}">Arjun</td>
-            <td class="d-flex gap-2">
-              <button type="button" class="btn btn-sm btn-outline-success" style="min-height: 44px;"
+            <td class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-sm btn-outline-success wtr-btn-touch"
                       data-waiter-action="serve-claim" th:attr="data-claim-id=${c.claimId},data-version=${c.version}">
                 Override Served
               </button>
-              <button type="button" class="btn btn-sm btn-outline-danger" style="min-height: 44px;"
+              <button type="button" class="btn btn-sm btn-outline-danger wtr-btn-touch"
                       data-waiter-action="release-claim" th:attr="data-claim-id=${c.claimId},data-version=${c.version}">
                 Release
               </button>

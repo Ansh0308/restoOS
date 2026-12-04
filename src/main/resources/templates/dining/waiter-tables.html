@@ -1,78 +1,271 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-waiter :: layout('Tables & Sessions — RestoOS', ${staffName}, 'tables', ~{::section})}">
-<section class="py-2">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <div>
-      <h1 class="h4 fw-bold mb-0">Tables &amp; Dining Sessions</h1>
-      <p class="text-muted small mb-0">Open tables, generate 15-minute joining codes, recover devices, or close settled sessions.</p>
+<section class="py-1" data-waiter-tables data-wtr-hydrate-badges>
+  <!-- Hero Header -->
+  <div class="wtr-page-hero mb-3 wtr-stagger">
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-none d-sm-flex align-items-center justify-content-center rounded-4 p-2"
+           style="background: var(--wtr-amber-soft); border: 1px solid rgba(194,139,72,0.3);">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
+          <rect x="12" y="18" width="24" height="5" rx="2.5" fill="#142D27"/>
+          <path d="M24 23V37M18 37H30" stroke="#142D27" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M8 25V37M6 25H11V31H6" stroke="#C28B48" stroke-width="2" stroke-linecap="round"/>
+          <path d="M40 25V37M42 25H37V31H42" stroke="#C28B48" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="wtr-hero-title">Tables &amp; Dining Sessions</h1>
+        <p class="wtr-hero-sub">Open tables, generate 15-minute joining codes, recover devices, or close settled sessions.</p>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <span class="badge rounded-pill bg-white border text-dark px-3 py-2 fw-semibold">
+        Total: <span class="font-monospace" th:text="${#lists.size(tables)}">0</span>
+      </span>
+      <span class="badge rounded-pill text-bg-success px-3 py-2 fw-semibold">
+        Open: <span class="font-monospace" th:text="${#lists.size(activeSessions)}">0</span>
+      </span>
+      <span class="badge rounded-pill text-bg-light border text-dark px-3 py-2 fw-semibold">
+        Available: <span class="font-monospace" th:text="${#lists.size(tables) - #lists.size(activeSessions)}">0</span>
+      </span>
     </div>
   </div>
 
-  <div th:if="${joinCodeBanner}" class="alert alert-success fw-semibold" role="status" th:text="${joinCodeBanner}">
-    Joining code generated
+  <!-- Flash Banners -->
+  <div th:if="${joinCodeBanner}" class="wtr-joincode-banner mb-3 wtr-stagger" role="status">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="fw-semibold" id="wtr-joincode-text" th:text="${joinCodeBanner}">Joining code generated</div>
+      <div id="wtr-joincode-actions" class="d-none d-flex align-items-center gap-2">
+        <span class="wtr-joincode-digits" id="wtr-joincode-value"></span>
+        <button type="button" class="btn btn-sm btn-outline-success wtr-btn-touch" data-wtr-copy-code="">
+          <svg class="restoos-icon" width="15" height="15" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#clipboard}"></use></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+    </div>
   </div>
-  <div th:if="${errorBanner}" class="alert alert-danger" role="alert" th:text="${errorBanner}">
+
+  <div th:if="${errorBanner}" class="alert alert-danger rounded-3 mb-3 wtr-stagger" role="alert" th:text="${errorBanner}">
     Error
   </div>
 
-  <div th:if="${#lists.isEmpty(tables)}" class="alert alert-light border">
-    No active dining tables configured yet. Ask Owner/Manager to create tables under Admin &rarr; Tables.
+  <!-- Filter Bar -->
+  <div th:if="${!#lists.isEmpty(tables)}" class="wtr-filter-bar mb-3 wtr-stagger">
+    <div class="row g-2 align-items-center">
+      <div class="col-12 col-md-4">
+        <div class="input-group input-group-sm">
+          <span class="input-group-text bg-transparent border-0">
+            <svg class="restoos-icon text-muted" width="15" height="15" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#search}"></use></svg>
+          </span>
+          <input type="search" class="form-control border-0 bg-transparent" data-wtr-search
+                 placeholder="Search table or area..." aria-label="Search tables">
+        </div>
+      </div>
+      <div class="col-12 col-md-8 d-flex flex-wrap justify-content-md-end gap-2">
+        <button type="button" class="wtr-filter-pill is-active" data-wtr-status-filter="ALL">All Statuses</button>
+        <button type="button" class="wtr-filter-pill" data-wtr-status-filter="AVAILABLE">Available</button>
+        <button type="button" class="wtr-filter-pill" data-wtr-status-filter="OPEN">Open</button>
+        <div id="wtr-area-pills" class="d-flex flex-wrap gap-2"></div>
+      </div>
+    </div>
   </div>
 
-  <div class="row g-3">
-    <div class="col-12 col-md-6 col-lg-4" th:each="tbl : ${tables}"
-         th:with="ts=${sessionByTableId[tbl.id]}">
-      <div class="card border-0 shadow-sm h-100">
-        <div class="card-body d-flex flex-column justify-content-between gap-2">
-          <div>
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <h2 class="h5 fw-bold mb-0" th:text="${tbl.tableCode}">T-04</h2>
-              <span class="badge"
-                    th:classappend="${ts != null ? 'text-bg-success' : 'text-bg-secondary'}"
-                    th:text="${ts != null ? ts.status : 'AVAILABLE'}">AVAILABLE</span>
+  <div th:if="${#lists.isEmpty(tables)}" class="wtr-empty-state wtr-stagger">
+    <h2 class="h5 fw-bold mb-1">No active dining tables configured yet</h2>
+    <p class="text-muted small mb-0">Ask Owner/Manager to create tables under Admin &rarr; Tables.</p>
+  </div>
+
+  <div id="wtr-filter-empty" class="wtr-empty-state d-none mb-3">
+    <p class="fw-semibold mb-0">No dining tables match your current search or filter.</p>
+  </div>
+
+  <div class="row g-3" th:if="${!#lists.isEmpty(tables)}">
+    <div class="col-12 col-md-6 col-xl-4 wtr-stagger" th:each="tbl : ${tables}"
+         th:with="ts=${sessionByTableId[tbl.id]}, areaName=${tbl.diningArea != null ? tbl.diningArea.name : 'Main Dining'}"
+         data-wtr-filter-item
+         th:attr="data-filter-text=${tbl.tableCode + ' ' + areaName},
+                  data-filter-area=${areaName},
+                  data-filter-status=${ts != null ? 'OPEN' : 'AVAILABLE'}">
+      <div class="wtr-card p-3 h-100 d-flex flex-column justify-content-between gap-3"
+           th:classappend="${ts != null ? 'wtr-table-card-open' : 'wtr-table-card-available'}">
+        <div>
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <div>
+              <h2 class="wtr-table-title mb-0" th:text="${tbl.tableCode}">T-04</h2>
+              <div class="small text-muted">
+                <span th:text="${areaName}">Main Dining</span>
+                · Seats <span th:text="${tbl.capacity}">4</span>
+              </div>
             </div>
-            <p class="small text-muted mb-2">
-              <span th:text="${tbl.diningArea != null ? tbl.diningArea.name : 'Main Dining'}">Main Dining</span>
-              · Seats <span th:text="${tbl.capacity}">4</span>
-              <span th:if="${ts != null}"> · Attempts <span th:text="${ts.joinAttemptCount}">0</span>/5</span>
-            </p>
+            <span class="badge rounded-pill"
+                  th:classappend="${ts != null ? 'text-bg-success' : 'text-bg-secondary'}"
+                  th:text="${ts != null ? ts.status : 'AVAILABLE'}">AVAILABLE</span>
           </div>
 
-          <div th:if="${ts == null}">
-            <form th:action="@{/waiter/tables/open}" method="post">
-              <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-              <input type="hidden" name="diningTableId" th:value="${tbl.id}">
-              <input type="hidden" name="tableCode" th:value="${tbl.tableCode}">
-              <button type="submit" class="btn btn-primary btn-sm w-100" style="min-height: 44px;">
-                Open Table Session
-              </button>
-            </form>
+          <div class="d-flex align-items-center justify-content-between py-2 px-2 rounded-3 mb-1"
+               style="background: rgba(255,255,255,0.65); border: 1px solid rgba(20,45,39,0.06);">
+            <svg viewBox="0 0 64 28" width="54" height="24" fill="none" aria-hidden="true">
+              <rect x="16" y="8" width="32" height="5" rx="2.5" th:attr="fill=${ts != null ? '#16836D' : '#9A6B32'}"/>
+              <path d="M32 13V24M25 24H39" stroke="#142D27" stroke-width="2" stroke-linecap="round"/>
+              <path d="M10 14V24M8 14H13V19H8" stroke="#6B7B75" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M54 14V24M56 14H51V19H56" stroke="#6B7B75" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="small font-monospace text-muted" th:if="${ts != null}">
+              Attempts <strong th:text="${ts.joinAttemptCount}">0</strong>/5
+            </span>
+            <span class="small text-muted" th:if="${ts == null}">Ready for guests</span>
           </div>
+        </div>
 
-          <div th:if="${ts != null}" class="d-flex flex-wrap gap-2">
-            <form th:action="@{/waiter/tables/{id}/regenerate(id=${ts.id})}" method="post" class="flex-grow-1">
-              <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-              <button type="submit" class="btn btn-outline-primary btn-sm w-100" style="min-height: 44px;">
-                New Code
-              </button>
-            </form>
-            <form th:action="@{/waiter/tables/{id}/recover(id=${ts.id})}" method="post" class="flex-grow-1">
-              <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-              <button type="submit" class="btn btn-outline-warning btn-sm w-100" style="min-height: 44px;">
-                Recover
-              </button>
-            </form>
-            <form th:action="@{/waiter/tables/{id}/close(id=${ts.id})}" method="post" class="w-100">
-              <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-              <button type="submit" class="btn btn-outline-danger btn-sm w-100" style="min-height: 44px;">
-                Close Session
-              </button>
-            </form>
-          </div>
+        <div th:if="${ts == null}">
+          <form th:action="@{/waiter/tables/open}" method="post">
+            <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <input type="hidden" name="diningTableId" th:value="${tbl.id}">
+            <input type="hidden" name="tableCode" th:value="${tbl.tableCode}">
+            <button type="submit" class="btn wtr-btn-forest wtr-btn-touch w-100">
+              <svg class="restoos-icon" width="16" height="16" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#plus-circle}"></use></svg>
+              <span>Open Table Session</span>
+            </button>
+          </form>
+        </div>
+
+        <div th:if="${ts != null}" class="d-flex flex-wrap gap-2">
+          <form th:action="@{/waiter/tables/{id}/regenerate(id=${ts.id})}" method="post" class="flex-grow-1">
+            <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button type="submit" class="btn btn-outline-success wtr-btn-touch w-100">
+              <span>New Code</span>
+            </button>
+          </form>
+
+          <button type="button" class="btn btn-outline-warning wtr-btn-touch flex-grow-1"
+                  data-bs-toggle="modal" data-bs-target="#wtrRecoverModal"
+                  th:attr="data-action-url=@{/waiter/tables/{id}/recover(id=${ts.id})},data-table-code=${tbl.tableCode}">
+            <span>Recover</span>
+          </button>
+
+          <button type="button" class="btn btn-outline-danger wtr-btn-touch w-100"
+                  data-bs-toggle="modal" data-bs-target="#wtrCloseSessionModal"
+                  th:attr="data-action-url=@{/waiter/tables/{id}/close(id=${ts.id})},data-table-code=${tbl.tableCode}">
+            <span>Close Session</span>
+          </button>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Device Recovery Confirmation Modal -->
+  <div class="modal fade wtr-modal-sheet" id="wtrRecoverModal" tabindex="-1" aria-labelledby="wtrRecoverTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-bottom">
+          <h2 class="modal-title h5 fw-bold" id="wtrRecoverTitle">Recover / Transfer Customer Device</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="wtr-recover-form" method="post">
+          <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+          <div class="modal-body">
+            <p class="mb-2">Table: <strong id="wtr-recover-table">T-04</strong></p>
+            <p class="small text-muted mb-0">
+              Confirming recovery revokes the previous customer device credential immediately and generates a fresh 15-minute single-use joining code.
+            </p>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-outline-secondary wtr-btn-touch" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-warning wtr-btn-touch">Revoke &amp; Generate Code</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Close Session Confirmation Modal -->
+  <div class="modal fade wtr-modal-sheet" id="wtrCloseSessionModal" tabindex="-1" aria-labelledby="wtrCloseTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-bottom">
+          <h2 class="modal-title h5 fw-bold" id="wtrCloseTitle">Close Table Session</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="wtr-close-form" method="post">
+          <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+          <div class="modal-body">
+            <p class="mb-2">Table: <strong id="wtr-close-table">T-04</strong></p>
+            <p class="small text-muted mb-0">
+              Closing a session ends customer QR access. Server validation requires all active orders to be resolved and the bill to be settled.
+            </p>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-outline-secondary wtr-btn-touch" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-danger wtr-btn-touch">Confirm Close Session</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script th:src="@{/js/waiter-ops.js}" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Dynamically build dining area filter pills from actual rendered tables
+      const areaContainer = document.getElementById('wtr-area-pills');
+      if (areaContainer) {
+        const areas = new Set();
+        document.querySelectorAll('[data-filter-area]').forEach(function (el) {
+          if (el.dataset.filterArea) areas.add(el.dataset.filterArea);
+        });
+        if (areas.size > 1) {
+          const allBtn = document.createElement('button');
+          allBtn.type = 'button';
+          allBtn.className = 'wtr-filter-pill is-active';
+          allBtn.dataset.wtrAreaFilter = 'ALL';
+          allBtn.textContent = 'All Areas';
+          areaContainer.appendChild(allBtn);
+          areas.forEach(function (area) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'wtr-filter-pill';
+            btn.dataset.wtrAreaFilter = area;
+            btn.textContent = area;
+            areaContainer.appendChild(btn);
+          });
+        }
+      }
+
+      // Highlight 6-character joining code if present in flash banner
+      const bannerText = document.getElementById('wtr-joincode-text');
+      const actionsBox = document.getElementById('wtr-joincode-actions');
+      const codeValueEl = document.getElementById('wtr-joincode-value');
+      const copyBtn = document.querySelector('[data-wtr-copy-code]');
+      if (bannerText && actionsBox && codeValueEl) {
+        const match = (bannerText.textContent || '').match(/:\s*([A-Z0-9]{6})\s*$/);
+        if (match) {
+          codeValueEl.textContent = match[1];
+          if (copyBtn) copyBtn.dataset.wtrCopyCode = match[1];
+          actionsBox.classList.remove('d-none');
+        }
+      }
+
+      // Wire confirmation modals to target session form URL
+      const recoverModal = document.getElementById('wtrRecoverModal');
+      if (recoverModal) {
+        recoverModal.addEventListener('show.bs.modal', function (e) {
+          const trigger = e.relatedTarget;
+          document.getElementById('wtr-recover-form').action = trigger.dataset.actionUrl;
+          document.getElementById('wtr-recover-table').textContent = trigger.dataset.tableCode;
+        });
+      }
+
+      const closeModal = document.getElementById('wtrCloseSessionModal');
+      if (closeModal) {
+        closeModal.addEventListener('show.bs.modal', function (e) {
+          const trigger = e.relatedTarget;
+          document.getElementById('wtr-close-form').action = trigger.dataset.actionUrl;
+          document.getElementById('wtr-close-table').textContent = trigger.dataset.tableCode;
+        });
+      }
+    });
+  </script>
 </section>
 </html>

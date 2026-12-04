@@ -1,48 +1,102 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org"
+<html lang="en" data-bs-theme="light" data-kds-theme="light" xmlns:th="http://www.thymeleaf.org"
       th:fragment="layout(pageTitle, staffName, content)">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title th:text="${pageTitle ?: 'RestoOS Kitchen Display'}">RestoOS Kitchen Display</title>
-  <link rel="icon" type="image/svg+xml" th:href="@{/icons/logo-concept-1-favicon.svg}">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" th:href="@{/css/tokens.css}">
-  <link rel="stylesheet" th:href="@{/css/bootstrap-overrides.css}">
-  <link rel="stylesheet" th:href="@{/css/base.css}">
-  <link rel="stylesheet" th:href="@{/css/kds.css}">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title th:text="${pageTitle}">Kitchen Display System — RestoOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link th:href="@{/css/tokens.css}" rel="stylesheet"/>
+  <link th:href="@{/css/base.css}" rel="stylesheet"/>
+  <link th:href="@{/css/bootstrap-overrides.css}" rel="stylesheet"/>
+  <link th:href="@{/css/kds.css}" rel="stylesheet"/>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('restoos.kds.theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-kds-theme', savedTheme);
+          document.documentElement.setAttribute('data-bs-theme', savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="restoos-kds-surface d-flex flex-column min-vh-100">
-  <a class="restoos-skip-link" href="#main-content">Skip to kitchen board</a>
-  <header class="restoos-kds-header py-2 px-3">
-    <div class="d-flex align-items-center justify-content-between gap-3">
-      <div class="d-flex align-items-center gap-2">
-        <img th:src="@{/icons/logo-concept-1-dark-bg.svg}" alt="RestoOS" width="36" height="36">
-        <div>
-          <span class="fw-bold fs-5">Kitchen Display System</span>
-          <span class="ms-2 small restoos-kds-muted" th:text="${staffName ?: 'Kitchen'}">Kitchen</span>
+  <a class="restoos-skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Ambient Modern Hospitality decorative waves -->
+  <div class="kds-ambient-bg" aria-hidden="true">
+    <svg class="kds-wave-top" viewBox="0 0 640 220" fill="none" preserveAspectRatio="none">
+      <path d="M110 0C220 82 365 112 640 34V0H110Z" fill="rgba(225, 236, 224, 0.68)"/>
+      <path d="M235 0C340 58 475 74 640 16" stroke="rgba(194, 139, 72, 0.38)" stroke-width="1.5"/>
+    </svg>
+    <svg class="kds-wave-bottom" viewBox="0 0 1440 160" fill="none" preserveAspectRatio="none">
+      <path d="M0 105C220 42 460 132 760 92C1040 54 1250 108 1440 72V160H0V105Z" fill="rgba(225, 236, 224, 0.65)"/>
+      <path d="M0 84C195 118 390 142 620 156" stroke="rgba(194, 139, 72, 0.35)" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <header class="restoos-kds-header px-3 px-xl-4 py-2 py-md-3 position-relative">
+    <div class="d-flex flex-wrap flex-md-nowrap align-items-center justify-content-between gap-3">
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="kds-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 24" width="26" height="22" fill="none">
+              <path d="M14 4V2M11 2H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M5 17C5 11.477 9.029 7 14 7C18.971 7 23 11.477 23 17H5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M2.5 19.5H25.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="kds-header-title">Kitchen Display System</span>
+        </div>
+
+        <span class="kds-header-divider d-none d-sm-inline-block" aria-hidden="true"></span>
+
+        <div class="kds-staff-pill">
+          <svg class="kds-staff-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M7 10C4.79 10 3 8.21 3 6C3 3.79 4.79 2 7 2C7.86 2 8.66 2.27 9.31 2.74C10.02 1.69 11.18 1 12.5 1C13.82 1 14.98 1.69 15.69 2.74C16.34 2.27 17.14 2 18 2C20.21 2 22 3.79 22 6C22 8.21 20.21 10 18 10V15H7V10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M7 18H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span th:text="${staffName ?: 'Kitchen'}">Head Chef</span>
         </div>
       </div>
-      <div class="d-flex align-items-center gap-2">
-        <button type="button" class="btn btn-outline-light restoos-kds-btn" id="kds-sound-toggle" aria-pressed="false">
-          <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
-          <span>Sound Off</span>
+
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <button type="button" class="btn kds-pill-btn kds-sound-btn" id="kds-sound-toggle" aria-pressed="true">
+          <svg class="restoos-icon kds-sound-icon" width="16" height="16" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
+          <span>Sound On</span>
         </button>
+
+        <button type="button" class="btn kds-pill-btn kds-theme-btn" id="kds-theme-toggle"
+                aria-label="Toggle Light or Dark KDS theme" title="Switch Light / Dark theme">
+          <svg class="restoos-icon" width="16" height="16" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#moon-stars}"></use></svg>
+          <span class="d-none d-md-inline kds-theme-label">Dark</span>
+        </button>
+
         <form th:action="@{/logout}" method="post" class="m-0">
-          <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-          <button type="submit" class="btn btn-outline-light restoos-kds-btn">Sign Out</button>
+          <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+          <button type="submit" class="btn kds-pill-btn kds-signout-btn">
+            <svg class="restoos-icon" width="16" height="16" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#box-arrow-right}"></use></svg>
+            <span>Sign Out</span>
+          </button>
         </form>
       </div>
     </div>
   </header>
-  <div th:replace="~{fragments/connectivity-banner :: banner('LIVE')}"></div>
 
-  <main id="main-content" class="flex-grow-1 p-3">
+  <div class="kds-live-strip-wrap px-3 px-xl-4 pt-3 position-relative">
+    <div th:replace="~{fragments/connectivity-banner :: banner('LIVE')}"></div>
+  </div>
+
+  <main id="main-content" class="flex-grow-1 px-3 px-xl-4 py-3 position-relative">
     <th:block th:replace="${content}"></th:block>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-  <script th:src="@{/js/stomp-client.js}" defer></script>
-  <script th:src="@{/js/ui-core.js}" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script th:src="@{/js/stomp-client.js}"></script>
 </body>
 </html>
