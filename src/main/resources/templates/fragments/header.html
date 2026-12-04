@@ -13,6 +13,10 @@
       </div>
       <div class="d-flex align-items-center gap-2">
         <span class="small text-secondary" aria-label="Currency">INR (&#8377;)</span>
+        <form th:action="@{/customer/logout}" method="post" class="m-0 restoos-no-print">
+          <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+          <button type="submit" class="btn btn-outline-primary btn-sm" style="min-height: 36px;">Leave</button>
+        </form>
       </div>
     </div>
   </header>

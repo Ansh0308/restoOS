@@ -28,6 +28,10 @@
           <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
           <span>Sound Off</span>
         </button>
+        <form th:action="@{/logout}" method="post" class="m-0">
+          <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+          <button type="submit" class="btn btn-outline-light restoos-kds-btn">Sign Out</button>
+        </form>
       </div>
     </div>
   </header>

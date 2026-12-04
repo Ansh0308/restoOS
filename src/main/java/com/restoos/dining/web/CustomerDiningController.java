@@ -160,5 +160,21 @@ public class CustomerDiningController {
         model.addAttribute("menuItems", items);
         return "dining/customer-menu";
     }
+
+    @PostMapping("/customer/logout")
+    public String logoutCustomer(Model model, HttpServletResponse response) {
+        ResponseCookie cleared = ResponseCookie.from(CUSTOMER_COOKIE_NAME, "")
+                .httpOnly(true)
+                .secure(properties.isSecureCookie())
+                .sameSite("Lax")
+                .path("/")
+                .maxAge(0)
+                .build();
+        response.addHeader(HttpHeaders.SET_COOKIE, cleared.toString());
+        model.addAttribute("blockTitle", "Signed Out of Table");
+        model.addAttribute("blockMessage", "You have left this table view. Scan the table QR again if you wish to rejoin with a valid code.");
+        model.addAttribute("tableLabel", "Guest");
+        return "dining/customer-blocked";
+    }
 }
 
