@@ -12,6 +12,9 @@ public interface DiningTableRepository extends JpaRepository<DiningTable, Long> 
     @Query("SELECT t FROM DiningTable t LEFT JOIN FETCH t.diningArea ORDER BY t.tableCode ASC")
     List<DiningTable> findAllWithAreaOrdered();
 
+    @Query("SELECT t FROM DiningTable t LEFT JOIN FETCH t.diningArea WHERE t.id = :id")
+    Optional<DiningTable> findWithAreaById(Long id);
+
     boolean existsByTableCodeIgnoreCase(String tableCode);
 
     Optional<DiningTable> findByTableCodeIgnoreCase(String tableCode);

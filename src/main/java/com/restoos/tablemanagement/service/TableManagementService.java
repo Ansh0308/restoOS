@@ -93,7 +93,7 @@ public class TableManagementService implements TableQrLookupContract {
 
     @Transactional(readOnly = true)
     public DiningTable getTable(Long tableId) {
-        return tableRepository.findById(tableId)
+        return tableRepository.findWithAreaById(tableId)
                 .orElseThrow(() -> DomainException.notFound("TABLE_NOT_FOUND", "Dining table not found: " + tableId));
     }
 
