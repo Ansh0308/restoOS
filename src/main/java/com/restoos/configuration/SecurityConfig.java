@@ -38,8 +38,8 @@ public class SecurityConfig {
                         // Owner-only restaurant configuration (OWN-19)
                         .requestMatchers("/admin/settings/**", "/api/admin/settings/**")
                         .hasRole("OWNER")
-                        // Billing & printable receipts (OWN-12, OWN-20)
-                        .requestMatchers("/admin/bills/**", "/staff/bills/**")
+                        // Billing & printable receipts (OWN-12, OWN-13, OWN-20)
+                        .requestMatchers("/admin/bills/**", "/admin/payments/**", "/staff/bills/**")
                         .hasAnyRole("CASHIER", "MANAGER", "OWNER")
                         // Owner & Manager admin portal
                         .requestMatchers("/admin/**", "/api/admin/**")

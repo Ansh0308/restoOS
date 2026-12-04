@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-admin :: layout('Refund Management', ${staffName}, ${roleLabel}, 'orders', ~{::section})}">
+<body>
+<section class="d-grid gap-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Refund Management</h1>
+      <p class="text-secondary mb-0">Linked refunds with mandatory reason capture (OWN-14, FR-027).</p>
+    </div>
+    <a th:href="@{/admin/payments}" class="btn btn-outline-secondary btn-sm">Back to Payments</a>
+  </div>
+
+  <div th:if="${successMessage}" class="alert alert-success py-2 mb-0" role="status" th:text="${successMessage}"></div>
+
+  <div class="card restoos-card">
+    <div class="card-header bg-transparent fw-semibold">Initiate Linked Refund</div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Attempt #</th>
+            <th>Bill #</th>
+            <th>Status</th>
+            <th class="text-end">Amount</th>
+            <th>Refund</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="a : ${attempts}" th:if="${a.status.name() == 'SUCCESSFUL' || a.status.name() == 'CONFLICT_RECONCILIATION_REQUIRED'}">
+            <td th:text="'#' + ${a.id}"></td>
+            <td th:text="'#' + ${a.billId}"></td>
+            <td><span class="badge text-bg-secondary" th:text="${a.status}"></span></td>
+            <td class="text-end fw-semibold" th:text="${currency} + ' ' + ${a.amount}"></td>
+            <td>
+              <form th:action="@{/admin/payments/{id}/refund(id=${a.id})}" method="post" class="d-flex flex-wrap gap-2">
+                <input type="number" name="amount" step="0.01" min="0.01" th:max="${a.amount}" th:value="${a.amount}"
+                       class="form-control form-control-sm" style="max-width: 110px;" required>
+                <input type="text" name="reason" class="form-control form-control-sm" style="max-width: 220px;"
+                       placeholder="Mandatory refund reason" required>
+                <button type="submit" class="btn btn-sm btn-outline-danger">Initiate Refund</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card restoos-card">
+    <div class="card-header bg-transparent fw-semibold">Refund History</div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Refund #</th>
+            <th>Attempt #</th>
+            <th>Bill #</th>
+            <th class="text-end">Amount</th>
+            <th>Status</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:if="${#lists.isEmpty(refunds)}">
+            <td colspan="6" class="text-secondary small">No refunds recorded yet.</td>
+          </tr>
+          <tr th:each="r : ${refunds}">
+            <td th:text="'#' + ${r.id}"></td>
+            <td th:text="'#' + ${r.paymentAttemptId}"></td>
+            <td th:text="'#' + ${r.billId}"></td>
+            <td class="text-end fw-semibold" th:text="${currency} + ' ' + ${r.amount}"></td>
+            <td><span class="badge text-bg-secondary" th:text="${r.status}"></span></td>
+            <td th:text="${r.reason}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</body>
+</html>
+
