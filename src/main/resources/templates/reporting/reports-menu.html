@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-admin :: layout('Menu & Category Analytics — RestoOS', ${staffName}, ${roleLabel}, 'dashboard', ~{::section})}">
+<section class="py-2">
+  <h1 class="h4 fw-bold mb-3">Menu &amp; Category Performance (OWN-16)</h1>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm p-3">
+        <h2 class="h6 fw-bold mb-2">Category Revenue (RPT-09)</h2>
+        <canvas id="categoryRevenueChart" height="160"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm p-3">
+        <h2 class="h6 fw-bold mb-2">Top Items (RPT-08)</h2>
+        <table class="table table-sm mb-0">
+          <thead><tr><th>Item</th><th>Qty</th><th>Revenue</th></tr></thead>
+          <tbody>
+            <tr th:each="it : ${report.itemPerformance()}">
+              <td th:text="${it.itemName()}">Item</td>
+              <td th:text="${it.quantitySold()}">0</td>
+              <td style="font-variant-numeric: tabular-nums;">&#8377;<span th:text="${#numbers.formatDecimal(it.revenue(), 1, 2)}">0.00</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script th:inline="javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      const cats = /*[[${report.categoryPerformance()}]]*/ [];
+      if (typeof Chart !== 'undefined') {
+        new Chart(document.getElementById('categoryRevenueChart'), {
+          type: 'bar',
+          data: {
+            labels: cats.map(c => c.categoryName),
+            datasets: [{ label: 'Revenue (INR)', data: cats.map(c => c.revenue), backgroundColor: '#142D27' }]
+          }
+        });
+      }
+    });
+  </script>
+</section>
+</html>
+

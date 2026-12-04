@@ -30,9 +30,9 @@
 - [x] Implement `CUS-06` (5-state tracking, item readiness, accurate *"Your order is on its way"* vs. *"Some items are on their way to your table"* copy, reconnect HTTP resync `/api/customer/orders/live`) & `CUS-07` (Call Waiter `/customer/call-waiter`)
 - [x] Tests: `TST-RT-001`, `002`, `TST-CUS-001`, `TST-SR-001` (`.\mvnw.cmd test` PASS `44/44`).
 
-## `EXEC-05` — Owner Chart.js Analytics (`T-05.2`, 5 pts, Reviewer: Trith, `NOT STARTED`)
-- [ ] **Branch:** `feat/ansh/t-05-2-owner-analytics`
-- [ ] Implement `reporting/` (`OWN-01`, `OWN-15`–`17`, `RPT-01`–`14` PostgreSQL queries, `Asia/Kolkata` timezone, Chart.js 4.x) + customer Razorpay E2E tests (`TST-OWN-001`, `TST-REP-001`).
+## `EXEC-05` — Owner Chart.js Analytics (`T-05.2`, 5 pts, Reviewer: Trith, `READY FOR REVIEW`)
+- [x] **Branch:** `feat/ansh/t-05-2-owner-analytics`
+- [x] Implement `reporting/` (`OWN-01` `/admin/dashboard`, `OWN-15`–`17` `/admin/reports/*`, `RPT-01`–`14` PostgreSQL queries, `Asia/Kolkata` timezone, Chart.js 4.x) + customer Razorpay/Mock checkout-to-analytics E2E tests (`TST-REP-001`, `.\mvnw.cmd test "-DargLine=-Xmx1536m"` PASS `56/56`).
 
 ## `EXEC-06` — Phase 3 Inventory & Recipes (`T-06.1`, 5 pts, Reviewer: Trith, `NOT STARTED`)
 - [ ] **Branch:** `feat/ansh/t-06-1-erp-inventory` (`V10__erp_inventory_and_recipes.sql`)
