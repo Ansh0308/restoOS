@@ -19,41 +19,41 @@
 
   <div class="row g-3 mb-4">
     <div class="col-12 col-md-6 col-xl-3">
-      <div class="card border-0 shadow-sm h-100">
+      <div class="card border-0 shadow-sm h-100 restoos-kpi-card">
         <div class="card-body">
           <div class="text-muted small">Gross Order Value (RPT-01)</div>
-          <div class="h4 fw-bold mb-0" style="font-variant-numeric: tabular-nums;">
-            &#8377;<span th:text="${#numbers.formatDecimal(report.grossOrderValue(), 1, 2)}">0.00</span>
+          <div class="h4 fw-bold mb-0 restoos-tabular">
+            &#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.grossOrderValue(), 1, 2)}">0.00</span>
           </div>
         </div>
       </div>
     </div>
     <div class="col-12 col-md-6 col-xl-3">
-      <div class="card border-0 shadow-sm h-100">
+      <div class="card border-0 shadow-sm h-100 restoos-kpi-card">
         <div class="card-body">
           <div class="text-muted small">Net Sales Excl. Tax (RPT-02)</div>
-          <div class="h4 fw-bold mb-0" style="font-variant-numeric: tabular-nums;">
-            &#8377;<span th:text="${#numbers.formatDecimal(report.netSales(), 1, 2)}">0.00</span>
+          <div class="h4 fw-bold mb-0 restoos-tabular">
+            &#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.netSales(), 1, 2)}">0.00</span>
           </div>
         </div>
       </div>
     </div>
     <div class="col-12 col-md-6 col-xl-3">
-      <div class="card border-0 shadow-sm h-100">
+      <div class="card border-0 shadow-sm h-100 restoos-kpi-card">
         <div class="card-body">
           <div class="text-muted small">Verified Collected (RPT-03)</div>
-          <div class="h4 fw-bold text-success mb-0" style="font-variant-numeric: tabular-nums;">
-            &#8377;<span th:text="${#numbers.formatDecimal(report.collectedPayments(), 1, 2)}">0.00</span>
+          <div class="h4 fw-bold text-success mb-0 restoos-tabular">
+            &#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.collectedPayments(), 1, 2)}">0.00</span>
           </div>
         </div>
       </div>
     </div>
     <div class="col-12 col-md-6 col-xl-3">
-      <div class="card border-0 shadow-sm h-100">
+      <div class="card border-0 shadow-sm h-100 restoos-kpi-card">
         <div class="card-body">
           <div class="text-muted small">Outstanding Bills (RPT-04)</div>
-          <div class="h4 fw-bold text-warning mb-0" style="font-variant-numeric: tabular-nums;">
-            &#8377;<span th:text="${#numbers.formatDecimal(report.outstandingBalances(), 1, 2)}">0.00</span>
+          <div class="h4 fw-bold text-warning mb-0 restoos-tabular">
+            &#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.outstandingBalances(), 1, 2)}">0.00</span>
           </div>
         </div>
       </div>

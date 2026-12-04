@@ -25,6 +25,16 @@
         <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#receipt}"></use></svg>
         <span>Orders</span>
       </a>
+      <a class="nav-link" th:href="@{/admin/bills}"
+         th:attr="aria-current=${activeSection == 'bills' ? 'page' : null}">
+        <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#cash}"></use></svg>
+        <span>Bills &amp; Receipts</span>
+      </a>
+      <a class="nav-link" th:href="@{/admin/payments}"
+         th:attr="aria-current=${activeSection == 'payments' ? 'page' : null}">
+        <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check-circle}"></use></svg>
+        <span>Payments</span>
+      </a>
       <a class="nav-link" th:href="@{/admin/tables}"
          th:attr="aria-current=${activeSection == 'tables' ? 'page' : null}">
         <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#qr-code}"></use></svg>

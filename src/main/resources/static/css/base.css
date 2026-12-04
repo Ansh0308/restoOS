@@ -2,6 +2,10 @@
 
 body.restoos-light-surface {
   background-color: var(--restoos-surface-bg);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(22, 131, 109, 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(194, 139, 72, 0.07) 0px, transparent 45%);
+  background-attachment: fixed;
   color: var(--restoos-text-primary);
   font-family: var(--restoos-font-body);
   font-size: 1rem;
@@ -382,4 +386,98 @@ body.restoos-light-surface {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ==========================================================================
+ * Portal-Wide Polish: Forms, Tables, Lists, KPI Cards & Smooth Reveals
+ * ========================================================================== */
+
+@keyframes restoosRowFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-control,
+.form-select {
+  border-color: var(--restoos-border);
+  border-radius: var(--restoos-radius-md);
+  transition: border-color var(--restoos-motion-fast) var(--restoos-motion-easing),
+              box-shadow var(--restoos-motion-fast) var(--restoos-motion-easing),
+              background-color var(--restoos-motion-fast) var(--restoos-motion-easing);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--restoos-brand-accent);
+  box-shadow: 0 0 0 3px rgba(22, 131, 109, 0.16);
+}
+
+.table > tbody > tr {
+  transition: background-color 140ms var(--restoos-motion-easing);
+  animation: restoosRowFade 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.table > tbody > tr:nth-child(1) { animation-delay: 15ms; }
+.table > tbody > tr:nth-child(2) { animation-delay: 35ms; }
+.table > tbody > tr:nth-child(3) { animation-delay: 55ms; }
+.table > tbody > tr:nth-child(4) { animation-delay: 75ms; }
+.table > tbody > tr:nth-child(5) { animation-delay: 95ms; }
+.table > tbody > tr:nth-child(6) { animation-delay: 115ms; }
+.table > tbody > tr:nth-child(7) { animation-delay: 135ms; }
+.table > tbody > tr:nth-child(8) { animation-delay: 155ms; }
+
+@media (hover: hover) {
+  .table > tbody > tr:hover {
+    background-color: rgba(22, 131, 109, 0.045);
+  }
+}
+
+.list-group-item {
+  animation: restoosRowFade 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: background-color 140ms var(--restoos-motion-easing);
+}
+
+.list-group-item:nth-child(1) { animation-delay: 20ms; }
+.list-group-item:nth-child(2) { animation-delay: 50ms; }
+.list-group-item:nth-child(3) { animation-delay: 80ms; }
+.list-group-item:nth-child(4) { animation-delay: 110ms; }
+.list-group-item:nth-child(5) { animation-delay: 140ms; }
+
+.restoos-kpi-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.restoos-kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--restoos-brand-primary), var(--restoos-brand-accent), var(--restoos-brand-secondary));
+}
+
+.restoos-login-card {
+  border: 1px solid var(--restoos-border);
+  border-radius: 18px;
+  box-shadow: var(--restoos-shadow-lg);
+  overflow: hidden;
+  animation: restoosFadeSlideUp 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.restoos-login-banner {
+  background: linear-gradient(135deg, var(--restoos-brand-primary) 0%, #1C3E36 100%);
+  color: var(--restoos-text-inverse);
+  padding: 1.75rem 1.5rem 1.25rem;
+}
+
+main#main-content {
+  animation: restoosRowFade 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
