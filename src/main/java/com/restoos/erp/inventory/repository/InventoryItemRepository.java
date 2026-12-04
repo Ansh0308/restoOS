@@ -68,4 +68,12 @@ public interface InventoryItemRepository extends JpaRepository<InventoryItem, Lo
               AND (i.currentQty - i.reservedQty) >= :qty
             """)
     int deductUnreservedAtomic(@Param("itemId") Long itemId, @Param("qty") BigDecimal qty);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("""
+            UPDATE InventoryItem i
+            SET i.unitCost = :unitCost, i.version = i.version + 1
+            WHERE i.id = :itemId AND i.active = true
+            """)
+    int updateUnitCostAtomic(@Param("itemId") Long itemId, @Param("unitCost") BigDecimal unitCost);
 }
