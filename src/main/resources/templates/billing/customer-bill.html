@@ -56,6 +56,13 @@
       </div>
     </div>
   </div>
+
+  <form th:if="${(bill.status.name() == 'UNPAID' || bill.status.name() == 'PAYMENT_PENDING') && bill.totalAmount.signum() > 0}"
+        th:action="@{/customer/bill/pay}" method="post">
+    <button type="submit" class="btn btn-primary w-100 py-2">Pay Online (Razorpay / UPI)</button>
+  </form>
+  <a th:if="${bill.status.name() == 'PAID' || bill.status.name() == 'SETTLED_ZERO'}"
+     th:href="@{/customer/receipt}" class="btn btn-outline-primary w-100 py-2">View Printable Receipt</a>
 </section>
 </body>
 </html>

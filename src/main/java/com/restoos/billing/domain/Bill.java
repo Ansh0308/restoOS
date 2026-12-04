@@ -146,6 +146,21 @@ public class Bill {
         }
     }
 
+    public void markPaymentPending() {
+        if (this.status == BillStatus.UNPAID) {
+            this.status = BillStatus.PAYMENT_PENDING;
+        }
+    }
+
+    public void markPaid(Instant paidAt) {
+        this.status = BillStatus.PAID;
+        this.paidAt = paidAt;
+    }
+
+    public void markRefunded(boolean fullRefund) {
+        this.status = fullRefund ? BillStatus.REFUNDED : BillStatus.PARTIALLY_REFUNDED;
+    }
+
     private static BigDecimal scale(BigDecimal value) {
         return value.setScale(2, RoundingMode.HALF_UP);
     }

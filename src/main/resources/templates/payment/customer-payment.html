@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-customer :: layout('Payment Status', ${restaurantName}, ${tableLabel}, 'bill', ~{::section})}">
+<body>
+<section class="d-grid gap-3">
+  <div th:if="${testMode}" class="alert alert-warning py-2 small mb-0" role="status">
+    <strong>Test Mode:</strong> Simulated / Razorpay Test payment environment. Do not use real card/UPI credentials.
+  </div>
+
+  <div class="card restoos-card">
+    <div class="card-body d-grid gap-2">
+      <div class="d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold mb-0">Bill Payment</h1>
+        <span class="badge text-bg-secondary" th:text="${attempt.status}"></span>
+      </div>
+      <div class="fs-4 fw-bold" th:text="${currency} + ' ' + ${attempt.amount}"></div>
+      <div class="small text-secondary" th:text="'Order Ref: ' + ${attempt.gatewayOrderId}"></div>
+
+      <div th:if="${attempt.status.name() == 'PENDING' || attempt.status.name() == 'INITIATED'}" class="alert alert-info py-2 small mb-0">
+        Checking payment — do not pay again. Waiting for server-side verification.
+      </div>
+      <div th:if="${attempt.status.name() == 'SUCCESSFUL' && bill.status.name() == 'PAID'}" class="alert alert-success py-2 small mb-0">
+        Verified PAID. <a th:href="@{/customer/receipt}" class="alert-link">View Printable Receipt</a>
+      </div>
+      <div th:if="${attempt.status.name() == 'CONFLICT_RECONCILIATION_REQUIRED'}" class="alert alert-warning py-2 small mb-0">
+        Payment flagged for staff reconciliation. Please speak with the cashier or manager.
+      </div>
+      <div th:if="${attempt.status.name() == 'FAILED' || attempt.status.name() == 'EXPIRED'}" class="alert alert-danger py-2 small mb-0">
+        Payment did not complete. <a th:href="@{/customer/bill}" class="alert-link">Return to Bill and Retry</a>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
+

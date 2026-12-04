@@ -23,15 +23,15 @@
 - [x] Implement `billing/` (`BigDecimal` calculator, configurable tax/discount/service-charge/rounding, `bill_version`, `SETTLED_ZERO`, `CUS-08`, `OWN-12`, `OWN-20` printable receipt) & `OWN-11` basic order view
 - [x] Tests: `TST-BIL-001`, `TST-BIL-002`.
 
-## `EXEC-04` — Owner Live Ops, Staff Cancel & PaymentGateway Prep (`T-04.3`, 5 pts, Reviewer: Bhavin, `READY FOR REVIEW`)
+## `EXEC-04` — Owner Live Ops, Staff Cancel & PaymentGateway Prep (`T-04.3`, 5 pts, Reviewer: Bhavin, `COMPLETE`)
 - [x] **Branch:** `feat/trith/t-04-3-live-ops-gateway-prep`
 - [x] Implement `OWN-02` Live Ops dashboard, staff post-acceptance cancellation + `Bill` recalculation (`FR-027` + `OWN-11`), and `PaymentGateway` interface + `MockPaymentGateway` (`IMP-2.4`).
 
-## `EXEC-05` — Razorpay Integration, Reconciliation & Refunds (`T-05.1`, 8 pts, Reviewer: Bhavin, `NOT STARTED`)
-- [ ] **Branch:** `feat/trith/t-05-1-razorpay-payments` (`V9__payments_webhooks_and_refunds.sql`)
-- [ ] **Step 1:** Verify Razorpay Test-Mode QR Codes API vs. Orders/Checkout capability (`Q-P2-02`)
-- [ ] **Step 2:** Implement `RazorpayPaymentGateway`, `CUS-09`, `10`, raw-body `X-Razorpay-Signature` HMAC webhook, `webhook_events` idempotency, late/excess payment `CONFLICT_RECONCILIATION_REQUIRED`, manual cash, linked `Refund`s, `OWN-13`, `14`
-- [ ] Tests: `TST-PAY-001`–`005`, `TST-REC-001`, `TST-CAN-001` (refund).
+## `EXEC-05` — Razorpay Integration, Reconciliation & Refunds (`T-05.1`, 8 pts, Reviewer: Bhavin, `READY FOR REVIEW`)
+- [x] **Branch:** `feat/trith/t-05-1-razorpay-payments` (`V9__payments_webhooks_and_refunds.sql`)
+- [x] **Step 1:** Verify Razorpay Test-Mode QR Codes API vs. Orders/Checkout capability (`Q-P2-02`)
+- [x] **Step 2:** Implement `RazorpayPaymentGateway`, `CUS-09`, `10`, raw-body `X-Razorpay-Signature` HMAC webhook, `webhook_events` idempotency, late/excess payment `CONFLICT_RECONCILIATION_REQUIRED`, manual cash, linked `Refund`s, `OWN-13`, `14`
+- [x] Tests: `TST-PAY-001`–`005`, `TST-REC-001`, `TST-CAN-001` (refund).
 
 ## `EXEC-06` — Phase 3 Expenses, Cash, Shifts & Hardening (`T-06.3`, 5 pts, Reviewer: Bhavin, `NOT STARTED`)
 - [ ] **Branch:** `feat/trith/t-06-3-erp-cash-hardening` (`V12__erp_expenses_cash_and_shifts.sql`)
