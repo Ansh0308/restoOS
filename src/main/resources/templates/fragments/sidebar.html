@@ -56,6 +56,16 @@
         <svg class="restoos-icon" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#shield-check}"></use></svg>
         <span class="adm-nav-text">Audit History</span>
       </a>
+      <a class="nav-link" th:href="@{/admin/erp/purchasing}"
+         th:attr="aria-current=${activeSection == 'purchasing' ? 'page' : null}">
+        <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#cart}"></use></svg>
+        <span>Purchasing &amp; ERP</span>
+      </a>
+      <a class="nav-link" th:href="@{/admin/erp/finance}"
+         th:attr="aria-current=${activeSection == 'finance' ? 'page' : null}">
+        <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#wallet2}"></use></svg>
+        <span>Expenses, Cash &amp; Shifts</span>
+      </a>
     </nav>
 
     <div class="adm-sidebar-art" aria-hidden="true">

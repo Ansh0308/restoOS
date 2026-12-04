@@ -1,5 +1,6 @@
 package com.restoos.configuration;
 
+import com.restoos.erp.inventory.service.InventoryService;
 import com.restoos.identity.domain.StaffRole;
 import com.restoos.identity.repository.StaffUserRepository;
 import com.restoos.identity.service.StaffUserService;
@@ -39,31 +40,51 @@ public class DevDemoDataSeeder implements ApplicationRunner {
     private final StaffUserService staffUserService;
     private final TableManagementService tableManagementService;
     private final MenuManagementService menuManagementService;
+    private final InventoryService inventoryService;
 
     public DevDemoDataSeeder(
             StaffUserRepository staffUserRepository,
             StaffUserService staffUserService,
             TableManagementService tableManagementService,
-            MenuManagementService menuManagementService
+            MenuManagementService menuManagementService,
+            InventoryService inventoryService
     ) {
         this.staffUserRepository = staffUserRepository;
         this.staffUserService = staffUserService;
         this.tableManagementService = tableManagementService;
         this.menuManagementService = menuManagementService;
+        this.inventoryService = inventoryService;
     }
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
         seedStaffIfEmpty();
+        Long actorId = staffUserRepository.findByUsernameIgnoreCase("owner")
+                .map(u -> u.getId())
+                .orElse(1L);
+        seedInventoryIfEmpty(actorId);
         if (!Files.isDirectory(MASTER_DATA_DIR)) {
             log.info("RESTOOS-DEMO-DATA/MASTER-DATA not found; skipping demo master data seed");
             return;
         }
-        Long actorId = staffUserRepository.findByUsernameIgnoreCase("owner")
-                .map(u -> u.getId())
-                .orElse(1L);
         seedAreasAndTablesIfEmpty(actorId);
         seedMenuIfEmpty(actorId);
+    }
+
+    private void seedInventoryIfEmpty(Long actorId) {
+        if (!inventoryService.listItems().isEmpty()) {
+            return;
+        }
+        inventoryService.createItem("ING-PNR-001", "Fresh Paneer Block", "KG",
+                new BigDecimal("18.000"), new BigDecimal("5.000"), new BigDecimal("320.00"), actorId);
+        inventoryService.createItem("ING-RICE-001", "Aged Basmati Rice", "KG",
+                new BigDecimal("40.000"), new BigDecimal("10.000"), new BigDecimal("115.00"), actorId);
+        inventoryService.createItem("ING-ATTA-001", "Whole Wheat Flour (Atta)", "KG",
+                new BigDecimal("35.000"), new BigDecimal("10.000"), new BigDecimal("52.00"), actorId);
+        inventoryService.createItem("ING-BTR-001", "Cultured Cooking Butter", "KG",
+                new BigDecimal("12.000"), new BigDecimal("4.000"), new BigDecimal("540.00"), actorId);
+        inventoryService.createItem("ING-LIME-001", "Fresh Lime", "KG",
+                new BigDecimal("8.000"), new BigDecimal("3.000"), new BigDecimal("95.00"), actorId);
     }
 
     private void seedStaffIfEmpty() {

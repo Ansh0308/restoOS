@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-admin :: layout('ERP Finance, Cash & Shifts — RestoOS', 'finance', ${staffName}, ${roleLabel}, ~{::section})}">
+<section class="container-fluid py-2" data-erp-finance>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h1 class="h4 fw-bold mb-0">ERP Finance: Cash Drawer, Operating Expenses &amp; Staff Shifts</h1>
+      <p class="text-muted small mb-0">Reconcile counter cash against verified payments, log operating vouchers, track shift handovers, and export accounting CSVs.</p>
+    </div>
+    <span class="badge text-bg-success">Phase 3 ERP · FR-036 &amp; FR-039</span>
+  </div>
+
+  <div th:if="${successMessage != null}" class="alert alert-success" role="status" th:text="${successMessage}">Saved</div>
+  <div th:if="${errorMessage != null}" class="alert alert-danger" role="alert" th:text="${errorMessage}">Error</div>
+
+  <!-- Accounting & Tax CSV Exports (FR-039) -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+      <h2 class="h6 fw-bold mb-0">Accounting &amp; Tax CSV Exports (Owner Only)</h2>
+      <span class="badge text-bg-secondary">IST · INR</span>
+    </div>
+    <div class="card-body d-flex flex-wrap gap-2">
+      <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/erp/finance/exports/sales.csv}">Download Sales &amp; Tax CSV</a>
+      <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/erp/finance/exports/expenses.csv}">Download Expenses CSV</a>
+      <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/erp/finance/exports/cash-sessions.csv}">Download Cash Reconciliation CSV</a>
+      <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/erp/finance/exports/shifts.csv}">Download Staff Shifts CSV</a>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <!-- Cash Drawer Reconciliation -->
+    <div class="col-12 col-xl-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white">
+          <h2 class="h6 fw-bold mb-0">Counter Cash Drawer Reconciliation</h2>
+        </div>
+        <div class="card-body">
+          <div th:if="${openCashSummary == null}" class="mb-3">
+            <p class="small text-muted">No open cash register session. Open MAIN_COUNTER before recording cash-drawer expenses.</p>
+            <form th:action="@{/admin/erp/finance/cash/open}" method="post" class="row g-2">
+              <div class="col-5">
+                <input type="text" name="registerName" value="MAIN_COUNTER" class="form-control form-control-sm" required>
+              </div>
+              <div class="col-4">
+                <input type="number" step="0.01" min="0" name="openingFloat" value="2000.00" class="form-control form-control-sm" required>
+              </div>
+              <div class="col-3">
+                <button type="submit" class="btn btn-sm btn-primary w-100">Open Drawer</button>
+              </div>
+            </form>
+          </div>
+          <div th:if="${openCashSummary != null}" class="mb-3 p-3 bg-light rounded">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong th:text="${openCashSession.sessionCode} + ' (' + ${openCashSession.registerName} + ')'">CASH-OPEN</strong>
+              <span class="badge text-bg-success">OPEN</span>
+            </div>
+            <div class="row g-2 small mb-2">
+              <div class="col-6">Opening Float: <strong th:text="'INR ' + ${openCashSession.openingFloat}">INR 0.00</strong></div>
+              <div class="col-6">Cash Sales: <strong th:text="'INR ' + ${openCashSummary.expectedCashSales}">INR 0.00</strong></div>
+              <div class="col-6">Cash Expenses: <strong th:text="'INR ' + ${openCashSummary.cashExpensesPaid}">INR 0.00</strong></div>
+              <div class="col-6">Expected Closing: <strong th:text="'INR ' + ${openCashSummary.expectedClosingCash}">INR 0.00</strong></div>
+            </div>
+            <form th:action="@{/admin/erp/finance/cash/{id}/close(id=${openCashSession.id})}" method="post" class="row g-2">
+              <input type="hidden" name="version" th:value="${openCashSession.version}">
+              <div class="col-4">
+                <input type="number" step="0.01" min="0" name="actualClosingCash" placeholder="Counted INR" class="form-control form-control-sm" required>
+              </div>
+              <div class="col-5">
+                <input type="text" name="closingNotes" placeholder="Variance / handover notes" class="form-control form-control-sm">
+              </div>
+              <div class="col-3">
+                <button type="submit" class="btn btn-sm btn-warning w-100">Close Drawer</button>
+              </div>
+            </form>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead><tr><th>Session</th><th>Float</th><th>Sales</th><th>Expected</th><th>Actual</th><th>Variance</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr th:each="s : ${cashSessions}">
+                  <td th:text="${s.sessionCode}">CASH-1</td>
+                  <td th:text="${s.openingFloat}">0.00</td>
+                  <td th:text="${s.expectedCashSales}">0.00</td>
+                  <td th:text="${s.expectedClosingCash}">0.00</td>
+                  <td th:text="${s.actualClosingCash != null ? s.actualClosingCash : '-'}">-</td>
+                  <td th:text="${s.varianceAmount != null ? s.varianceAmount : '-'}">-</td>
+                  <td><span class="badge text-bg-secondary" th:text="${s.status}">OPEN</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Operating Expenses -->
+    <div class="col-12 col-xl-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white">
+          <h2 class="h6 fw-bold mb-0">Record Operating Expense</h2>
+        </div>
+        <div class="card-body">
+          <form th:action="@{/admin/erp/finance/expenses}" method="post" class="row g-2 mb-3">
+            <div class="col-4">
+              <input type="date" name="expenseDate" th:value="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}" class="form-control form-control-sm" required>
+            </div>
+            <div class="col-4">
+              <select name="category" class="form-select form-select-sm" required>
+                <option th:each="cat : ${expenseCategories}" th:value="${cat}" th:text="${cat}">UTILITIES</option>
+              </select>
+            </div>
+            <div class="col-4">
+              <select name="paymentMethod" class="form-select form-select-sm" required>
+                <option th:each="pm : ${paymentMethods}" th:value="${pm}" th:text="${pm}">BANK_TRANSFER</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <input type="text" name="description" placeholder="Expense description" class="form-control form-control-sm" required>
+            </div>
+            <div class="col-3">
+              <input type="number" step="0.01" min="0.01" name="amount" placeholder="Amount INR" class="form-control form-control-sm" required>
+            </div>
+            <div class="col-3">
+              <button type="submit" class="btn btn-sm btn-primary w-100">Log Expense</button>
+            </div>
+          </form>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead><tr><th>Ref</th><th>Date</th><th>Category</th><th>Description</th><th>Method</th><th>Amount</th></tr></thead>
+              <tbody>
+                <tr th:each="e : ${expenses}">
+                  <td th:text="${e.expenseNumber}">EXP-1</td>
+                  <td th:text="${e.expenseDate}">2026-12-04</td>
+                  <td th:text="${e.category}">UTILITIES</td>
+                  <td th:text="${e.description}">Gas refill</td>
+                  <td th:text="${e.paymentMethod}">CASH_DRAWER</td>
+                  <td th:text="'INR ' + ${e.amount}">INR 0.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff Shifts & Handovers (FR-036) -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-white">
+      <h2 class="h6 fw-bold mb-0">Staff Shifts, Attendance &amp; Handovers</h2>
+    </div>
+    <div class="card-body">
+      <form th:action="@{/admin/erp/finance/shifts/clock-in}" method="post" class="row g-2 mb-3">
+        <div class="col-4">
+          <select name="staffUserId" class="form-select form-select-sm" required>
+            <option th:each="u : ${staffMembers}" th:value="${u.id}" th:text="${u.fullName} + ' (' + ${u.role.displayName} + ')'">Staff</option>
+          </select>
+        </div>
+        <div class="col-4">
+          <select name="shiftLabel" class="form-select form-select-sm">
+            <option value="MORNING">MORNING</option>
+            <option value="EVENING">EVENING</option>
+            <option value="NIGHT">NIGHT</option>
+            <option value="GENERAL">GENERAL</option>
+          </select>
+        </div>
+        <div class="col-4">
+          <button type="submit" class="btn btn-sm btn-success w-100">Clock In Staff</button>
+        </div>
+      </form>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>ID</th><th>Staff</th><th>Date</th><th>Label</th><th>Status</th><th>Worked (min)</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr th:each="sh : ${shifts}">
+              <td th:text="${sh.id}">1</td>
+              <td th:text="${staffNames[sh.staffUserId] ?: ('Staff #' + sh.staffUserId)}">Staff</td>
+              <td th:text="${sh.shiftDate}">2026-12-04</td>
+              <td th:text="${sh.shiftLabel}">MORNING</td>
+              <td><span class="badge text-bg-info" th:text="${sh.status}">ACTIVE</span></td>
+              <td th:text="${sh.workedMinutes != null ? sh.workedMinutes : '-'}">-</td>
+              <td>
+                <form th:if="${sh.status.name() == 'ACTIVE'}" th:action="@{/admin/erp/finance/shifts/{id}/clock-out(id=${sh.id})}" method="post" class="d-inline">
+                  <input type="hidden" name="version" th:value="${sh.version}">
+                  <button type="submit" class="btn btn-xs btn-outline-danger">Clock Out</button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</html>
