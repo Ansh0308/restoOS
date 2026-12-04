@@ -55,6 +55,11 @@
         <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#shield-check}"></use></svg>
         <span>Audit History</span>
       </a>
+      <a class="nav-link" th:href="@{/admin/erp/purchasing}"
+         th:attr="aria-current=${activeSection == 'purchasing' ? 'page' : null}">
+        <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#cart}"></use></svg>
+        <span>Purchasing &amp; ERP</span>
+      </a>
     </nav>
   </aside>
 </body>
