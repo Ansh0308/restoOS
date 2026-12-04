@@ -50,16 +50,20 @@
         <span th:text="${currency} + ' ' + ${bill.roundingAdjustment}"></span>
       </div>
       <hr class="my-1">
-      <div class="d-flex justify-content-between fs-6 fw-bold">
+      <div class="d-flex justify-content-between fs-6 fw-bold restoos-tabular">
         <span>Total Payable</span>
-        <span th:text="${currency} + ' ' + ${bill.totalAmount}"></span>
+        <span style="color: var(--restoos-brand-primary);" th:text="${currency} + ' ' + ${bill.totalAmount}"></span>
       </div>
     </div>
   </div>
 
   <form th:if="${(bill.status.name() == 'UNPAID' || bill.status.name() == 'PAYMENT_PENDING') && bill.totalAmount.signum() > 0}"
         th:action="@{/customer/bill/pay}" method="post">
-    <button type="submit" class="btn btn-primary w-100 py-2">Pay Online (Razorpay / UPI)</button>
+    <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+    <button type="submit" class="btn restoos-btn-pay w-100 py-2">
+      <span>Pay Online (Razorpay / UPI)</span>
+      <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#receipt}"></use></svg>
+    </button>
   </form>
   <a th:if="${bill.status.name() == 'PAID' || bill.status.name() == 'SETTLED_ZERO'}"
      th:href="@{/customer/receipt}" class="btn btn-outline-primary w-100 py-2">View Printable Receipt</a>

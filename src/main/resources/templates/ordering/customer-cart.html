@@ -4,8 +4,11 @@
 <section class="py-2">
   <h1 class="h4 fw-bold mb-3">Your Cart</h1>
 
-  <div th:if="${#lists.isEmpty(cart.lines())}" class="alert alert-light border">
-    Your cart is empty. <a th:href="@{/customer/menu}" class="alert-link">Browse the menu</a> to add items.
+  <div th:if="${#lists.isEmpty(cart.lines())}" class="restoos-empty-state">
+    <svg class="restoos-icon fs-2 mb-2 text-secondary" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#cart}"></use></svg>
+    <h2 class="h6 fw-bold mb-1">Your cart is empty</h2>
+    <p class="small text-secondary mb-3">Explore freshly prepared dishes from our kitchen.</p>
+    <a th:href="@{/customer/menu}" class="btn btn-primary btn-sm">Browse Menu</a>
   </div>
 
   <div th:if="${!#lists.isEmpty(cart.lines())}">
@@ -44,7 +47,7 @@
         <input id="specialInstructions" name="specialInstructions" type="text" maxlength="250"
                class="form-control" placeholder="e.g., Less spicy, serve starters first">
       </div>
-      <button type="submit" class="btn btn-primary w-100" style="min-height: 48px;">
+      <button type="submit" class="btn restoos-btn-pay w-100" style="min-height: 48px;">
         Place Order
       </button>
     </form>

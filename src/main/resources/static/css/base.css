@@ -481,3 +481,129 @@ body.restoos-light-surface {
 main#main-content {
   animation: restoosRowFade 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* ==========================================================================
+ * Adapted UI/ Reference Components (Concept A Palette & WCAG 2.2 AA)
+ * ========================================================================== */
+
+/* Adapted from UI/Pay_Button.html — sweep sheen CTA */
+@keyframes restoosShine {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+.restoos-btn-pay {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--restoos-brand-primary) 0%, var(--restoos-brand-accent) 100%);
+  border: none;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(20, 45, 39, 0.22);
+}
+
+.restoos-btn-pay::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .restoos-btn-pay:hover {
+    color: #FFFFFF;
+    box-shadow: 0 6px 20px rgba(22, 131, 109, 0.32);
+    transform: translateY(-1px);
+  }
+  .restoos-btn-pay:hover::after {
+    animation: restoosShine 650ms var(--restoos-motion-easing);
+  }
+}
+
+/* Adapted from UI/logout-login_button.html — accessible icon-slide Sign Out */
+.restoos-btn-signout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: var(--restoos-radius-pill);
+  padding-inline: 0.9rem;
+}
+
+.restoos-btn-signout .restoos-icon {
+  transition: transform 180ms var(--restoos-motion-easing);
+}
+
+@media (hover: hover) {
+  .restoos-btn-signout:hover .restoos-icon {
+    transform: translateX(2px);
+  }
+}
+
+/* Adapted from UI/Header_Radio_Navigation.html — segmented pill nav */
+.restoos-pill-nav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  background-color: var(--restoos-surface-default);
+  border: 1px solid var(--restoos-border);
+  border-radius: var(--restoos-radius-lg);
+  box-shadow: var(--restoos-shadow-sm);
+}
+
+.restoos-pill-nav .btn {
+  border-radius: var(--restoos-radius-md);
+}
+
+/* Adapted from UI/Heartbeat_Loader.html — Emerald verification pulse */
+@keyframes restoosPulseStroke {
+  0% { stroke-dashoffset: 192; opacity: 1; }
+  75% { opacity: 0.35; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.restoos-pulse-loader svg polyline.pulse-back {
+  fill: none;
+  stroke: var(--restoos-divider);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.restoos-pulse-loader svg polyline.pulse-front {
+  fill: none;
+  stroke: var(--restoos-brand-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48, 144;
+  stroke-dashoffset: 192;
+  animation: restoosPulseStroke 1.5s linear infinite;
+}
+
+/* Shimmer Skeleton Placeholder */
+@keyframes restoosShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.restoos-skeleton {
+  background: linear-gradient(90deg, var(--restoos-surface-subtle) 25%, #FFFFFF 50%, var(--restoos-surface-subtle) 75%);
+  background-size: 200% 100%;
+  animation: restoosShimmer 1.4s ease-in-out infinite;
+  border-radius: var(--restoos-radius-sm);
+}
+
+/* Branded Empty State */
+.restoos-empty-state {
+  text-align: center;
+  padding: 2.25rem 1.5rem;
+  background-color: var(--restoos-surface-default);
+  border: 1px dashed var(--restoos-border);
+  border-radius: var(--restoos-radius-lg);
+  animation: restoosPopIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

@@ -1,9 +1,35 @@
 /**
  * RestoOS Core UI Helpers — accessible modal focus restoration, keyboard hooks,
- * smooth submit feedback, and KPI count-up animations.
+ * smooth submit feedback, KPI count-up animations, and toast notifications.
  */
-(function () {
+(function (global) {
   'use strict';
+
+  function showToast(message, variant) {
+    if (!message) return;
+    let container = document.getElementById('restoos-toast-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'restoos-toast-container';
+      container.className = 'position-fixed bottom-0 end-0 p-3 d-flex flex-column gap-2 restoos-no-print';
+      container.style.zIndex = '1080';
+      document.body.appendChild(container);
+    }
+    const toast = document.createElement('div');
+    const tone = variant === 'danger' ? 'text-bg-danger' : (variant === 'warning' ? 'text-bg-warning' : 'text-bg-success');
+    toast.className = 'toast show align-items-center border-0 shadow ' + tone;
+    toast.setAttribute('role', 'status');
+    toast.innerHTML = '<div class="d-flex"><div class="toast-body fw-medium"></div>' +
+      '<button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="Close"></button></div>';
+    toast.querySelector('.toast-body').textContent = message;
+    toast.querySelector('.btn-close').addEventListener('click', function () {
+      toast.remove();
+    });
+    container.appendChild(toast);
+    setTimeout(function () {
+      toast.remove();
+    }, 4500);
+  }
 
   document.addEventListener('DOMContentLoaded', function () {
     const modals = document.querySelectorAll('.modal');
@@ -19,7 +45,6 @@
       });
     });
 
-    // Subtle loading opacity feedback on form submission
     document.querySelectorAll('form').forEach(function (form) {
       form.addEventListener('submit', function () {
         const submitBtn = form.querySelector('button[type="submit"]');
@@ -29,7 +54,6 @@
       });
     });
 
-    // Subtle animated number count-up for elements marked with [data-count-up]
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!prefersReduced) {
       document.querySelectorAll('[data-count-up]').forEach(function (el) {
@@ -48,4 +72,6 @@
       });
     }
   });
-})();
+
+  global.RestoOsUi = { showToast: showToast };
+})(window);

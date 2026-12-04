@@ -2,10 +2,18 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-customer :: layout('Your Orders — RestoOS', 'The Urban Fork', ${tableLabel}, 'orders', ~{::section})}">
 <section class="py-2">
-  <h1 class="h4 fw-bold mb-3">Your Orders</h1>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 fw-bold mb-0">Your Orders</h1>
+    <a th:href="@{/customer/orders/live}" class="btn btn-outline-primary btn-sm" style="min-height: 40px;">
+      Live Tracker
+    </a>
+  </div>
 
-  <div th:if="${#lists.isEmpty(orders)}" class="alert alert-light border">
-    No orders placed yet. <a th:href="@{/customer/menu}" class="alert-link">Browse the menu</a> to start ordering.
+  <div th:if="${#lists.isEmpty(orders)}" class="restoos-empty-state">
+    <svg class="restoos-icon fs-2 mb-2 text-secondary" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#clock}"></use></svg>
+    <h2 class="h6 fw-bold mb-1">No orders placed yet</h2>
+    <p class="small text-secondary mb-3">Add items from the menu to send your first order to the kitchen.</p>
+    <a th:href="@{/customer/menu}" class="btn btn-primary btn-sm">Browse Menu</a>
   </div>
 
   <div class="d-flex flex-column gap-3" th:if="${!#lists.isEmpty(orders)}">

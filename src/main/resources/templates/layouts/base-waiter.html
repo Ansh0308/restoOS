@@ -20,27 +20,29 @@
   <div th:replace="~{fragments/connectivity-banner :: banner('LIVE')}"></div>
 
   <nav aria-label="Waiter Navigation" class="bg-white border-bottom px-3 py-2 restoos-no-print">
-    <div class="restoos-container-waiter d-flex flex-wrap gap-2">
-      <a class="btn btn-sm"
-         th:classappend="${activeNav == 'overview' ? 'btn-primary' : 'btn-outline-primary'}"
-         th:href="@{/waiter/overview}"
-         th:attr="aria-current=${activeNav == 'overview' ? 'page' : null}">Overview</a>
-      <a class="btn btn-sm"
-         th:classappend="${activeNav == 'ready' ? 'btn-primary' : 'btn-outline-primary'}"
-         th:href="@{/waiter/ready}"
-         th:attr="aria-current=${activeNav == 'ready' ? 'page' : null}">Ready to Collect</a>
-      <a class="btn btn-sm"
-         th:classappend="${activeNav == 'claims' ? 'btn-primary' : 'btn-outline-primary'}"
-         th:href="@{/waiter/claims}"
-         th:attr="aria-current=${activeNav == 'claims' ? 'page' : null}">My Active Claims</a>
-      <a class="btn btn-sm"
-         th:classappend="${activeNav == 'tables' ? 'btn-primary' : 'btn-outline-primary'}"
-         th:href="@{/waiter/tables}"
-         th:attr="aria-current=${activeNav == 'tables' ? 'page' : null}">Tables</a>
-      <a class="btn btn-sm"
-         th:classappend="${activeNav == 'calls' ? 'btn-primary' : 'btn-outline-primary'}"
-         th:href="@{/waiter/calls}"
-         th:attr="aria-current=${activeNav == 'calls' ? 'page' : null}">Waiter Calls</a>
+    <div class="restoos-container-waiter">
+      <div class="restoos-pill-nav">
+        <a class="btn btn-sm"
+           th:classappend="${activeNav == 'overview' ? 'btn-primary' : 'btn-outline-primary border-0'}"
+           th:href="@{/waiter/overview}"
+           th:attr="aria-current=${activeNav == 'overview' ? 'page' : null}">Overview</a>
+        <a class="btn btn-sm"
+           th:classappend="${activeNav == 'ready' ? 'btn-primary' : 'btn-outline-primary border-0'}"
+           th:href="@{/waiter/ready}"
+           th:attr="aria-current=${activeNav == 'ready' ? 'page' : null}">Ready to Collect</a>
+        <a class="btn btn-sm"
+           th:classappend="${activeNav == 'claims' ? 'btn-primary' : 'btn-outline-primary border-0'}"
+           th:href="@{/waiter/claims}"
+           th:attr="aria-current=${activeNav == 'claims' ? 'page' : null}">My Active Claims</a>
+        <a class="btn btn-sm"
+           th:classappend="${activeNav == 'tables' ? 'btn-primary' : 'btn-outline-primary border-0'}"
+           th:href="@{/waiter/tables}"
+           th:attr="aria-current=${activeNav == 'tables' ? 'page' : null}">Tables</a>
+        <a class="btn btn-sm"
+           th:classappend="${activeNav == 'calls' ? 'btn-primary' : 'btn-outline-primary border-0'}"
+           th:href="@{/waiter/calls}"
+           th:attr="aria-current=${activeNav == 'calls' ? 'page' : null}">Waiter Calls</a>
+      </div>
     </div>
   </nav>
 
