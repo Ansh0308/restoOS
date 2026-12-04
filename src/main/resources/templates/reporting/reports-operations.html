@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-admin :: layout('Operations & Service SLA — RestoOS', ${staffName}, ${roleLabel}, 'dashboard', ~{::section})}">
+<section class="py-2">
+  <h1 class="h4 fw-bold mb-3">Kitchen &amp; Floor Operations SLA (OWN-17)</h1>
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Avg Kitchen Prep Time (RPT-11)</div><div class="h5 fw-bold"><span th:text="${report.avgPrepMinutes()}">0.0</span> min</div></div></div>
+    <div class="col-md-4"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Avg Waiter Delivery Time (RPT-11)</div><div class="h5 fw-bold"><span th:text="${report.avgServiceMinutes()}">0.0</span> min</div></div></div>
+    <div class="col-md-4"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Avg Waiter Call Response (RPT-12)</div><div class="h5 fw-bold"><span th:text="${report.avgWaiterCallMinutes()}">0.0</span> min</div></div></div>
+  </div>
+  <div class="card border-0 shadow-sm p-3">
+    <h2 class="h6 fw-bold mb-2">Cancellation &amp; Rejection Reasons (RPT-14)</h2>
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Reason</th><th>Outcome</th><th>Count</th></tr></thead>
+      <tbody>
+        <tr th:each="r : ${report.cancellationReasons()}">
+          <td th:text="${r.reason()}">Reason</td>
+          <td th:text="${r.status()}">CANCELLED</td>
+          <td th:text="${r.count()}">0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</html>
+

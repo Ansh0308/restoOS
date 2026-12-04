@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base-admin :: layout('Owner Dashboard — RestoOS', ${staffName}, ${roleLabel}, 'dashboard', ~{::section})}">
+<section class="py-2">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h1 class="h4 fw-bold mb-0">Executive Dashboard</h1>
+      <p class="text-muted small mb-0">
+        Range: <span th:text="${report.fromDate()}">2026-11-05</span> to <span th:text="${report.toDate()}">2026-12-04</span>
+        · Timezone: <span th:text="${report.timezone()}">Asia/Kolkata</span> (Cancelled/Rejected orders excluded from sales)
+      </p>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-primary btn-sm" th:href="@{/admin/reports/sales}">Sales Report</a>
+      <a class="btn btn-outline-primary btn-sm" th:href="@{/admin/reports/menu}">Menu Analytics</a>
+      <a class="btn btn-outline-primary btn-sm" th:href="@{/admin/reports/operations}">Operations SLA</a>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-md-6 col-xl-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Gross Order Value (RPT-01)</div>
+          <div class="h4 fw-bold mb-0" style="font-variant-numeric: tabular-nums;">
+            &#8377;<span th:text="${#numbers.formatDecimal(report.grossOrderValue(), 1, 2)}">0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Net Sales Excl. Tax (RPT-02)</div>
+          <div class="h4 fw-bold mb-0" style="font-variant-numeric: tabular-nums;">
+            &#8377;<span th:text="${#numbers.formatDecimal(report.netSales(), 1, 2)}">0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Verified Collected (RPT-03)</div>
+          <div class="h4 fw-bold text-success mb-0" style="font-variant-numeric: tabular-nums;">
+            &#8377;<span th:text="${#numbers.formatDecimal(report.collectedPayments(), 1, 2)}">0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Outstanding Bills (RPT-04)</div>
+          <div class="h4 fw-bold text-warning mb-0" style="font-variant-numeric: tabular-nums;">
+            &#8377;<span th:text="${#numbers.formatDecimal(report.outstandingBalances(), 1, 2)}">0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-7">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h6 fw-bold mb-3">Peak Ordering Hours (RPT-10)</h2>
+          <canvas id="peakHoursChart" height="140"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-5">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h6 fw-bold mb-3">Payment Method Split (RPT-13)</h2>
+          <canvas id="paymentSplitChart" height="140"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script th:inline="javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      const hours = /*[[${report.peakHours()}]]*/ [];
+      const payments = /*[[${report.paymentMethods()}]]*/ [];
+      if (typeof Chart !== 'undefined') {
+        new Chart(document.getElementById('peakHoursChart'), {
+          type: 'bar',
+          data: {
+            labels: hours.map(h => h.hourOfDay + ':00'),
+            datasets: [{ label: 'Orders', data: hours.map(h => h.orderCount), backgroundColor: '#16836D' }]
+          },
+          options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+        new Chart(document.getElementById('paymentSplitChart'), {
+          type: 'doughnut',
+          data: {
+            labels: payments.map(p => p.method),
+            datasets: [{ data: payments.map(p => p.totalAmount), backgroundColor: ['#142D27', '#16836D', '#C28B48'] }]
+          }
+        });
+      }
+    });
+  </script>
+</section>
+</html>
+
