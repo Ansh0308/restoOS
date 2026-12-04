@@ -1,81 +1,119 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-admin :: layout('Owner Dashboard — RestoOS', ${staffName}, ${roleLabel}, 'dashboard', ~{::section})}">
-<section class="py-2">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<section class="py-1">
+  <!-- Segmented Dashboard Subnavigation -->
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 adm-stagger">
+    <nav class="adm-subnav" aria-label="Dashboard Reports">
+      <a class="adm-subnav-link is-active" th:href="@{/admin/dashboard}">Overview</a>
+      <a class="adm-subnav-link" th:href="@{/admin/reports/sales}">Sales Report</a>
+      <a class="adm-subnav-link" th:href="@{/admin/reports/menu}">Menu Analytics</a>
+      <a class="adm-subnav-link" th:href="@{/admin/reports/operations}">Operations SLA</a>
+    </nav>
+    <span class="badge rounded-pill bg-white border text-secondary px-3 py-2 fw-medium">
+      <span th:text="${report.fromDate()}">2026-11-05</span> &ndash; <span th:text="${report.toDate()}">2026-12-04</span>
+      · <span th:text="${report.timezone()}">Asia/Kolkata</span>
+    </span>
+  </div>
+
+  <!-- Hero Welcome Banner -->
+  <div class="adm-hero mb-4 adm-stagger">
     <div>
-      <h1 class="h4 fw-bold mb-0">Executive Dashboard</h1>
-      <p class="text-muted small mb-0">
-        Range: <span th:text="${report.fromDate()}">2026-11-05</span> to <span th:text="${report.toDate()}">2026-12-04</span>
-        · Timezone: <span th:text="${report.timezone()}">Asia/Kolkata</span> (Cancelled/Rejected orders excluded from sales)
+      <h1 class="adm-hero-title">Executive Dashboard</h1>
+      <p class="adm-hero-sub">
+        Restaurant operations at a glance — sales, orders, and payment collection. Cancelled and rejected orders are excluded from sales.
       </p>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a th:href="@{/admin/reports/sales}" class="btn adm-btn-forest btn-sm px-3 py-2">View Sales Report</a>
+        <a th:href="@{/admin/live}" class="btn btn-outline-success btn-sm px-3 py-2">Live Operations</a>
+      </div>
     </div>
-    <div class="restoos-pill-nav">
-      <a class="btn btn-primary btn-sm" th:href="@{/admin/dashboard}">Overview</a>
-      <a class="btn btn-outline-primary border-0 btn-sm" th:href="@{/admin/reports/sales}">Sales Report</a>
-      <a class="btn btn-outline-primary border-0 btn-sm" th:href="@{/admin/reports/menu}">Menu Analytics</a>
-      <a class="btn btn-outline-primary border-0 btn-sm" th:href="@{/admin/reports/operations}">Operations SLA</a>
+
+    <div class="d-none d-md-block adm-svg-float" aria-hidden="true">
+      <svg viewBox="0 0 210 110" width="195" height="102" fill="none">
+        <ellipse cx="115" cy="96" rx="76" ry="10" fill="#E3ECE0"/>
+        <!-- Hanging pendant lamp -->
+        <path d="M115 0V22" stroke="#9A6B32" stroke-width="2"/>
+        <path d="M101 32C101 24.27 107.27 18 115 18C122.73 18 129 24.27 129 32H101Z" fill="#C28B48"/>
+        <!-- Dining table & chairs -->
+        <rect x="76" y="56" width="78" height="8" rx="4" fill="#142D27"/>
+        <path d="M115 64V92M99 92H131" stroke="#142D27" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M58 64V92M53 64H65V78H53" stroke="#C28B48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M172 64V92M177 64H165V78H177" stroke="#C28B48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Cloche on table -->
+        <path d="M101 56C101 48.27 107.27 42 115 42C122.73 42 129 48.27 129 56H101Z" fill="#EDF4EA" stroke="#16836D" stroke-width="1.8"/>
+        <!-- Botanical leaf accent -->
+        <path d="M28 94C28 74 40 64 50 64C50 78 40 90 28 94Z" fill="#8FAE98" opacity="0.6"/>
+      </svg>
     </div>
   </div>
 
+  <!-- KPI Cards -->
   <div class="row g-3 mb-4">
-    <div class="col-12 col-md-6 col-xl-3">
-      <div class="card border-0 shadow-sm h-100 restoos-kpi-card">
-        <div class="card-body">
-          <div class="text-muted small">Gross Order Value (RPT-01)</div>
-          <div class="h4 fw-bold mb-0 restoos-tabular">
-            &#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.grossOrderValue(), 1, 2)}">0.00</span>
-          </div>
+    <div class="col-12 col-sm-6 col-xl-3 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-ivory">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-secondary">Gross Order Value (RPT-01)</span>
+          <svg class="restoos-icon text-secondary" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#receipt}"></use></svg>
+        </div>
+        <div class="adm-kpi-value">
+          &#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.grossOrderValue(), 1, 2)}">0.00</span>
         </div>
       </div>
     </div>
-    <div class="col-12 col-md-6 col-xl-3">
-      <div class="card border-0 shadow-sm h-100 restoos-kpi-card">
-        <div class="card-body">
-          <div class="text-muted small">Net Sales Excl. Tax (RPT-02)</div>
-          <div class="h4 fw-bold mb-0 restoos-tabular">
-            &#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.netSales(), 1, 2)}">0.00</span>
-          </div>
+    <div class="col-12 col-sm-6 col-xl-3 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-sage">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-secondary">Net Sales Excl. Tax (RPT-02)</span>
+          <svg class="restoos-icon text-success" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#graph-up-arrow}"></use></svg>
+        </div>
+        <div class="adm-kpi-value" style="color: var(--adm-forest);">
+          &#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.netSales(), 1, 2)}">0.00</span>
         </div>
       </div>
     </div>
-    <div class="col-12 col-md-6 col-xl-3">
-      <div class="card border-0 shadow-sm h-100 restoos-kpi-card">
-        <div class="card-body">
-          <div class="text-muted small">Verified Collected (RPT-03)</div>
-          <div class="h4 fw-bold text-success mb-0 restoos-tabular">
-            &#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.collectedPayments(), 1, 2)}">0.00</span>
-          </div>
+    <div class="col-12 col-sm-6 col-xl-3 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-mint">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-secondary">Verified Collected (RPT-03)</span>
+          <svg class="restoos-icon text-success" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check-circle}"></use></svg>
+        </div>
+        <div class="adm-kpi-value text-success">
+          &#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.collectedPayments(), 1, 2)}">0.00</span>
         </div>
       </div>
     </div>
-    <div class="col-12 col-md-6 col-xl-3">
-      <div class="card border-0 shadow-sm h-100 restoos-kpi-card">
-        <div class="card-body">
-          <div class="text-muted small">Outstanding Bills (RPT-04)</div>
-          <div class="h4 fw-bold text-warning mb-0 restoos-tabular">
-            &#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.outstandingBalances(), 1, 2)}">0.00</span>
-          </div>
+    <div class="col-12 col-sm-6 col-xl-3 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-amber">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-secondary">Outstanding Bills (RPT-04)</span>
+          <svg class="restoos-icon" style="color: var(--adm-brass-deep);" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#cash}"></use></svg>
+        </div>
+        <div class="adm-kpi-value" style="color: var(--adm-brass-deep);">
+          &#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.outstandingBalances(), 1, 2)}">0.00</span>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Charts Row -->
   <div class="row g-3">
-    <div class="col-12 col-lg-7">
-      <div class="card border-0 shadow-sm h-100">
-        <div class="card-body">
-          <h2 class="h6 fw-bold mb-3">Peak Ordering Hours (RPT-10)</h2>
-          <canvas id="peakHoursChart" height="140"></canvas>
+    <div class="col-12 col-lg-7 adm-stagger">
+      <div class="adm-card p-3 p-lg-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-bold mb-0">Peak Ordering Hours (RPT-10)</h2>
+          <span class="small text-muted">Orders by hour</span>
         </div>
+        <canvas id="peakHoursChart" height="145"></canvas>
       </div>
     </div>
-    <div class="col-12 col-lg-5">
-      <div class="card border-0 shadow-sm h-100">
-        <div class="card-body">
-          <h2 class="h6 fw-bold mb-3">Payment Method Split (RPT-13)</h2>
-          <canvas id="paymentSplitChart" height="140"></canvas>
+    <div class="col-12 col-lg-5 adm-stagger">
+      <div class="adm-card p-3 p-lg-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-bold mb-0">Payment Method Split (RPT-13)</h2>
+          <span class="small text-muted">Verified INR</span>
         </div>
+        <canvas id="paymentSplitChart" height="145"></canvas>
       </div>
     </div>
   </div>
@@ -85,20 +123,46 @@
     window.addEventListener('DOMContentLoaded', () => {
       const hours = /*[[${report.peakHours()}]]*/ [];
       const payments = /*[[${report.paymentMethods()}]]*/ [];
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (typeof Chart !== 'undefined') {
+        Chart.defaults.font.family = "'Inter', sans-serif";
         new Chart(document.getElementById('peakHoursChart'), {
           type: 'bar',
           data: {
             labels: hours.map(h => h.hourOfDay + ':00'),
-            datasets: [{ label: 'Orders', data: hours.map(h => h.orderCount), backgroundColor: '#16836D' }]
+            datasets: [{
+              label: 'Orders',
+              data: hours.map(h => h.orderCount),
+              backgroundColor: '#16836D',
+              borderRadius: 6
+            }]
           },
-          options: { responsive: true, plugins: { legend: { display: false } } }
+          options: {
+            responsive: true,
+            animation: reduced ? false : { duration: 550 },
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, grid: { color: 'rgba(20,45,39,0.06)' } },
+              x: { grid: { display: false } }
+            }
+          }
         });
         new Chart(document.getElementById('paymentSplitChart'), {
           type: 'doughnut',
           data: {
             labels: payments.map(p => p.method),
-            datasets: [{ data: payments.map(p => p.totalAmount), backgroundColor: ['#142D27', '#16836D', '#C28B48'] }]
+            datasets: [{
+              data: payments.map(p => p.totalAmount),
+              backgroundColor: ['#142D27', '#16836D', '#C28B48', '#52B788'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            cutout: '66%',
+            animation: reduced ? false : { duration: 600 },
+            plugins: { legend: { position: 'bottom' } }
           }
         });
       }
@@ -106,4 +170,3 @@
   </script>
 </section>
 </html>
-

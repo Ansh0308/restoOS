@@ -3,9 +3,18 @@
       th:replace="~{layouts/base-admin :: layout('Audit History', ${staffName}, ${roleLabel}, 'audit', ~{::section})}">
 <body>
 <section class="d-grid gap-4">
-  <div>
-    <h1 class="h3 fw-bold mb-1">Audit History</h1>
-    <p class="text-secondary mb-0">Immutable operational and security ledger with sensitive field redaction (OWN-18, FR-026).</p>
+  <div class="adm-hero adm-stagger">
+    <div>
+      <h1 class="adm-hero-title">Audit History</h1>
+      <p class="adm-hero-sub">Immutable operational and security ledger with sensitive field redaction (OWN-18, FR-026).</p>
+    </div>
+    <div class="d-none d-md-block adm-svg-float" aria-hidden="true">
+      <svg viewBox="0 0 120 90" width="110" height="82" fill="none">
+        <ellipse cx="60" cy="78" rx="38" ry="7" fill="#E3ECE0"/>
+        <path d="M60 16L88 26V46C88 61 75 72 60 76C45 72 32 61 32 46V26L60 16Z" fill="#EDF4EA" stroke="#142D27" stroke-width="2.2"/>
+        <path d="M49 46L56 53L72 37" stroke="#16836D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
   </div>
 
   <form th:action="@{/admin/audit}" method="get" class="card restoos-card p-3">

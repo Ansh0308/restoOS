@@ -1,49 +1,143 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layouts/base-customer :: layout('Menu — RestoOS', 'The Urban Fork', ${tableLabel}, 'menu', ~{::section})}">
-<section class="py-2">
-  <div class="restoos-menu-hero mb-3">
-    <div class="d-flex align-items-center justify-content-between gap-2">
-      <div>
-        <span class="badge text-bg-light text-dark mb-1">Table <span th:text="${tableLabel}">T01</span></span>
-        <h1 class="h4 fw-bold mb-1">The Urban Fork Menu</h1>
-        <p class="small mb-0 opacity-75">Freshly prepared to order · All prices in INR (&#8377;)</p>
+  th:replace="~{layouts/base-customer :: layout('Menu — RestoOS', 'The Urban Fork', ${tableLabel}, 'menu', ~{::section})}">
+<section class="py-1" data-cus-menu>
+  <input type="hidden" name="_csrf" th:if="${_csrf != null}" th:value="${_csrf.token}"
+    th:attr="data-csrf-header=${_csrf.headerName}" />
+
+  <div id="cus-menu-alert" class="alert alert-danger d-none mb-3 rounded-3" role="alert" aria-live="assertive"></div>
+
+  <!-- Added-to-Cart Toast -->
+  <div id="cus-added-toast" class="cus-added-toast d-none" role="status" aria-live="polite">
+    <span class="cus-toast-check" aria-hidden="true">
+      <svg class="restoos-icon" width="16" height="16">
+        <use th:href="@{/icons/bootstrap-icons.svg#check2-all}"></use>
+      </svg>
+    </span>
+    <div class="flex-grow-1 min-w-0">
+      <div class="fw-bold small lh-sm">Added to cart</div>
+      <div class="small text-muted text-truncate" id="cus-toast-detail">Item × 1</div>
+    </div>
+    <button type="button" id="cus-toast-close" class="btn-close btn-sm" aria-label="Close notification"></button>
+  </div>
+
+  <!-- Menu Hero Banner -->
+  <div class="cus-menu-hero mb-3 cus-stagger">
+    <div class="row align-items-center g-3">
+      <div class="col-12 col-sm-7">
+        <div class="cus-hero-eyebrow mb-1">OUR MENU · TABLE <span th:text="${tableLabel}">T01</span></div>
+        <h1 class="cus-hero-title mb-2">Fresh, Vegetarian &amp; Chef-Curated</h1>
+        <p class="small text-muted mb-3">Freshly prepared to order · All prices in INR (&#8377;)</p>
+        <a class="cus-cat-chip" th:classappend="${vegOnly ? 'is-active' : ''}"
+          th:href="@{/customer/menu(vegOnly=${!vegOnly})}">
+          <span th:text="${vegOnly ? 'Veg Only ✓' : 'Veg Only'}">Veg Only</span>
+        </a>
       </div>
-      <a class="btn btn-sm"
-         th:classappend="${vegOnly ? 'btn-warning' : 'btn-outline-light'}"
-         th:href="@{/customer/menu(vegOnly=${!vegOnly})}"
-         style="min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap;">
-        <span th:text="${vegOnly ? 'Veg Only ✓' : 'Veg Only'}">Veg Only</span>
-      </a>
+      <div class="col-12 col-sm-5 text-center text-sm-end d-none d-sm-block cus-svg-float" aria-hidden="true">
+        <svg viewBox="0 0 180 120" width="168" height="112" fill="none">
+          <ellipse cx="98" cy="102" rx="64" ry="11" fill="#E3ECE0" />
+          <path d="M44 64H152C149 84 128 96 98 96C68 96 47 84 44 64Z" fill="#457B59" />
+          <ellipse cx="98" cy="64" rx="54" ry="12" fill="#FBF3E3" stroke="#C28B48" stroke-width="1.5" />
+          <circle cx="76" cy="58" r="9" fill="#D97736" />
+          <circle cx="98" cy="55" r="10" fill="#E59A3C" />
+          <circle cx="118" cy="59" r="8" fill="#16836D" />
+          <path d="M36 92C36 74 47 64 56 64C56 76 47 88 36 92Z" fill="#8FAE98" opacity="0.7" />
+          <path d="M84 34C81 26 88 20 84 12M102 32C99 24 106 18 102 10" stroke="#A3B9A8" stroke-width="2.5"
+            stroke-linecap="round" />
+        </svg>
+      </div>
     </div>
   </div>
 
-  <div th:if="${#lists.isEmpty(menuItems)}" class="alert alert-info">
-    No active menu items available right now.
+  <!-- Search & Quick Filter Strip -->
+  <div class="cus-search-wrap mb-3 d-flex align-items-center gap-2 cus-stagger">
+    <svg class="restoos-icon text-muted ms-1" width="16" height="16" aria-hidden="true">
+      <use th:href="@{/icons/bootstrap-icons.svg#search}"></use>
+    </svg>
+    <input id="cus-menu-search" type="search" class="form-control border-0 bg-transparent shadow-none"
+      placeholder="Search dishes..." aria-label="Search menu items">
   </div>
 
-  <div class="d-flex flex-column gap-3">
-    <article class="card border-0 shadow-sm" th:each="item : ${menuItems}">
-      <div class="card-body d-flex justify-content-between align-items-center gap-3">
-        <div>
-          <span class="restoos-badge mb-1"
-                th:classappend="${item.vegetarian() ? 'restoos-badge-ready' : 'restoos-badge-rejected'}"
-                th:text="${item.vegetarian() ? 'VEG' : 'NON-VEG'}">VEG</span>
-          <h2 class="h6 fw-bold mb-1" th:text="${item.name()}">Paneer Tikka Masala</h2>
-          <p class="mb-0 fw-semibold restoos-tabular" style="color: var(--restoos-brand-primary);">
-            &#8377;<span th:text="${#numbers.formatDecimal(item.unitPrice(), 1, 2)}">340.00</span>
-          </p>
+  <div th:if="${#lists.isEmpty(menuItems)}" class="cus-empty-state">
+    <h2 class="h5 fw-bold mb-1">No active menu items available</h2>
+    <p class="small text-muted mb-0">Please check back shortly or ask your waiter for recommendations.</p>
+  </div>
+
+  <div id="cus-search-empty" class="cus-empty-state d-none mb-3">
+    <p class="fw-semibold mb-0">No dishes match your search.</p>
+  </div>
+
+  <!-- Food Cards List -->
+  <div class="d-flex flex-column gap-3" th:if="${!#lists.isEmpty(menuItems)}">
+    <article class="cus-food-card cus-stagger" th:each="item : ${menuItems}" data-cus-food-card
+      th:attr="data-menu-item-id=${item.id()},data-filter-text=${item.name()}">
+      <div class="d-flex align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+          <div class="cus-food-thumb" aria-hidden="true">
+            <svg viewBox="0 0 64 54" width="52" height="44" fill="none">
+              <circle cx="32" cy="29" r="19" fill="#FFFFFF" stroke="#D5DFD4" stroke-width="2" />
+              <circle cx="32" cy="29" r="13" fill="#EDF4EA" />
+              <circle cx="27" cy="26" r="4" fill="#C28B48" />
+              <circle cx="36" cy="31" r="4.5" fill="#16836D" />
+              <circle cx="34" cy="24" r="3" fill="#E59A3C" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span class="restoos-badge mb-1"
+              th:classappend="${item.vegetarian() ? 'restoos-badge-ready' : 'restoos-badge-rejected'}"
+              th:text="${item.vegetarian() ? 'VEG' : 'NON-VEG'}">VEG</span>
+            <h2 class="h6 fw-bold mb-1 text-truncate" th:text="${item.name()}">Paneer Tikka Masala</h2>
+            <p class="mb-0 cus-price">
+              &#8377;<span th:text="${#numbers.formatDecimal(item.unitPrice(), 1, 2)}">340.00</span>
+            </p>
+          </div>
         </div>
-        <form th:action="@{/customer/cart/add}" method="post" class="d-flex align-items-center gap-2">
-          <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-          <input type="hidden" name="menuItemId" th:value="${item.id()}">
-          <input type="hidden" name="quantity" value="1">
-          <button type="submit" class="btn btn-primary btn-sm px-3" style="min-height: 44px;">
-            + Add
-          </button>
-        </form>
+
+        <div class="flex-shrink-0">
+          <!-- Initial + Add form (intercepted by customer-menu.js for continuous add-to-cart) -->
+          <form th:action="@{/customer/cart/add}" method="post" class="m-0" data-cus-add-form>
+            <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <input type="hidden" name="menuItemId" th:value="${item.id()}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn cus-add-btn">
+              <span>+ Add</span>
+            </button>
+          </form>
+
+          <!-- Continuous Stepper (- N +) shown when qty > 0 -->
+          <div class="cus-qty-stepper d-none" data-cus-stepper>
+            <button type="button" class="cus-qty-btn" data-cus-step="-1" aria-label="Decrease quantity">&minus;</button>
+            <span class="cus-qty-num" data-cus-qty-val>1</span>
+            <button type="button" class="cus-qty-btn" data-cus-step="1" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
       </div>
     </article>
   </div>
+
+  <!-- Deep Forest Sticky Cart Summary Bar (above bottom nav) -->
+  <div id="cus-sticky-cart-wrap" class="cus-sticky-cart-wrap d-none restoos-no-print">
+    <div class="cus-sticky-cart">
+      <div class="d-flex align-items-center gap-3">
+        <div id="cus-sticky-cart-icon" class="cus-cart-icon-wrap">
+          <svg class="restoos-icon text-white" width="20" height="20" aria-hidden="true">
+            <use th:href="@{/icons/bootstrap-icons.svg#cart}"></use>
+          </svg>
+          <span id="cus-sticky-count" class="cus-cart-badge">0</span>
+        </div>
+        <div>
+          <div id="cus-sticky-label" class="small text-white-50 lh-sm">1 item in cart</div>
+          <div id="cus-sticky-subtotal" class="fw-bold fs-6 restoos-tabular">&#8377;0.00</div>
+        </div>
+      </div>
+      <a th:href="@{/customer/cart}" class="cus-place-order-cta">
+        <span>Place Order</span>
+        <svg class="restoos-icon" width="16" height="16" aria-hidden="true">
+          <use th:href="@{/icons/bootstrap-icons.svg#arrow-right}"></use>
+        </svg>
+      </a>
+    </div>
+  </div>
 </section>
+
 </html>

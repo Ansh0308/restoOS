@@ -1,0 +1,427 @@
+/* ==========================================================================
+   RestoOS Owner & Manager Portal — Modern Hospitality SaaS Theme
+   Scoped to .restoos-admin-surface to preserve KDS, Waiter & Customer portals.
+   ========================================================================== */
+
+:root {
+  --adm-bg: #F7F6F2;
+  --adm-surface: #FFFFFF;
+  --adm-surface-warm: #FCFBF7;
+  --adm-forest: #142D27;
+  --adm-forest-deep: #0F231E;
+  --adm-forest-hover: #1C3E36;
+  --adm-emerald: #16836D;
+  --adm-brass: #C28B48;
+  --adm-brass-deep: #9A6B32;
+  --adm-text: #18221F;
+  --adm-muted: #5A6B64;
+  --adm-border: #E5E2D9;
+  --adm-sage-soft: #EDF4EA;
+  --adm-mint-soft: #E8F4EC;
+  --adm-amber-soft: #FBF3E3;
+  --adm-rose-soft: #FEF2F2;
+  --adm-shadow-sm: 0 4px 14px rgba(20, 45, 39, 0.04);
+  --adm-shadow-md: 0 10px 28px rgba(20, 45, 39, 0.07);
+  --adm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.restoos-admin-surface {
+  background-color: var(--adm-bg);
+  color: var(--adm-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.restoos-admin-surface h1,
+.restoos-admin-surface h2,
+.restoos-admin-surface h3,
+.adm-kpi-value,
+.adm-hero-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+.restoos-admin-surface .restoos-icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}
+
+/* Ambient Decorative Waves */
+.adm-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.adm-wave-top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(55vw, 660px);
+  height: 190px;
+}
+
+.adm-wave-bottom {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: min(72vw, 940px);
+  height: 145px;
+}
+
+/* Shell Layout */
+.restoos-admin-shell {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Deep Forest Sidebar */
+.restoos-sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--adm-forest) 0%, var(--adm-forest-deep) 100%);
+  color: #F7F6F2;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 1.2rem 0.95rem;
+  box-shadow: 4px 0 24px rgba(20, 45, 39, 0.14);
+  z-index: 1030;
+  overflow-y: auto;
+}
+
+.restoos-sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 11px;
+  color: rgba(247, 246, 242, 0.82);
+  font-size: 0.91rem;
+  font-weight: 500;
+  min-height: 42px;
+  transition: background-color 0.18s var(--adm-ease), color 0.18s ease, transform 0.14s var(--adm-ease);
+}
+
+.restoos-sidebar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+  transform: translateX(2px);
+}
+
+.restoos-sidebar .nav-link[aria-current="page"],
+.restoos-sidebar .nav-link.active {
+  background: linear-gradient(90deg, rgba(22, 131, 109, 0.95) 0%, rgba(22, 131, 109, 0.78) 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.adm-sidebar-art {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+/* Tablet Compact Sidebar Rail (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .restoos-sidebar {
+    width: 82px;
+    padding: 1rem 0.5rem;
+    align-items: center;
+  }
+
+  .restoos-sidebar .adm-brand-text,
+  .restoos-sidebar .adm-nav-text,
+  .restoos-sidebar .adm-sidebar-art {
+    display: none;
+  }
+
+  .restoos-sidebar .nav-link {
+    justify-content: center;
+    padding: 0.68rem;
+  }
+}
+
+/* Header & Live Strip */
+.restoos-admin-surface .restoos-sticky-header {
+  background-color: rgba(252, 251, 247, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--adm-border);
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.restoos-admin-surface .restoos-connectivity-banner {
+  margin: 0.85rem 1.5rem 0;
+  border-radius: 12px;
+  padding: 0.48rem 1rem;
+  border: 1px solid rgba(22, 131, 109, 0.22);
+  background: linear-gradient(90deg, #EAF6ED 0%, #F2F9F4 100%);
+  color: var(--adm-text);
+  box-shadow: var(--adm-shadow-sm);
+}
+
+.restoos-admin-surface .restoos-connectivity-banner > .d-flex {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.restoos-admin-surface .restoos-connectivity-banner svg.restoos-icon {
+  order: 2;
+  color: #3D7A61;
+}
+
+.restoos-admin-surface .restoos-connectivity-banner [data-connectivity-message] {
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.87rem;
+  font-weight: 500;
+}
+
+.restoos-admin-surface .restoos-connectivity-banner[data-connectivity-state="LIVE"] [data-connectivity-message]::before {
+  content: "●  Live";
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.65rem;
+  border-radius: 999px;
+  background-color: #D7F0DF;
+  color: #166534;
+  font-weight: 700;
+  font-size: 0.78rem;
+  animation: admLivePulse 2.4s ease-in-out infinite;
+}
+
+@media (max-width: 767.98px) {
+  .restoos-admin-surface .restoos-connectivity-banner {
+    margin: 0.75rem 0.75rem 0;
+  }
+}
+
+/* Dashboard Segmented Subnavigation */
+.adm-subnav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.32rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--adm-border);
+  border-radius: 14px;
+  box-shadow: var(--adm-shadow-sm);
+}
+
+.adm-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.44rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--adm-muted);
+  text-decoration: none;
+  min-height: 38px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.adm-subnav-link:hover {
+  background-color: var(--adm-sage-soft);
+  color: var(--adm-forest);
+}
+
+.adm-subnav-link.is-active {
+  background-color: var(--adm-forest);
+  color: #FFFFFF;
+}
+
+/* Hero Banner */
+.adm-hero {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF8F2 100%);
+  border: 1px solid var(--adm-border);
+  border-radius: 18px;
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--adm-shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.adm-hero-title {
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--adm-text);
+  margin: 0;
+}
+
+.adm-hero-sub {
+  font-size: 0.9rem;
+  color: var(--adm-muted);
+  margin: 0.25rem 0 0;
+}
+
+/* Cards & KPI Surfaces */
+.adm-card,
+.restoos-admin-surface .restoos-card {
+  background-color: var(--adm-surface);
+  border: 1px solid var(--adm-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--adm-shadow-sm) !important;
+  transition: transform 0.2s var(--adm-ease), box-shadow 0.2s ease;
+}
+
+.adm-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--adm-shadow-md) !important;
+}
+
+.adm-kpi-card {
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--adm-border);
+  box-shadow: var(--adm-shadow-sm);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s var(--adm-ease), box-shadow 0.2s ease;
+}
+
+.adm-kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--adm-shadow-md);
+}
+
+.adm-kpi-mint {
+  background: linear-gradient(135deg, #EEF7F1 0%, #E3F2E8 100%);
+  border-color: rgba(22, 131, 109, 0.25);
+}
+
+.adm-kpi-sage {
+  background: linear-gradient(135deg, #F3F8F1 0%, #EAF2E7 100%);
+  border-color: rgba(22, 131, 109, 0.2);
+}
+
+.adm-kpi-amber {
+  background: linear-gradient(135deg, #FDF6E9 0%, #FAF0DC 100%);
+  border-color: rgba(194, 139, 72, 0.35);
+}
+
+.adm-kpi-rose {
+  background: linear-gradient(135deg, #FEF2F2 0%, #FDE8E8 100%);
+  border-color: rgba(220, 38, 38, 0.22);
+}
+
+.adm-kpi-ivory {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7F5EE 100%);
+  border-color: var(--adm-border);
+}
+
+.adm-kpi-value {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* SaaS Data Tables inside Owner Portal */
+.restoos-admin-surface .table {
+  --bs-table-bg: transparent;
+  margin-bottom: 0;
+}
+
+.restoos-admin-surface .table thead th {
+  background-color: var(--adm-surface-warm);
+  color: var(--adm-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--adm-border);
+  padding: 0.75rem 1rem;
+}
+
+.restoos-admin-surface .table tbody td {
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid rgba(229, 226, 217, 0.65);
+  vertical-align: middle;
+}
+
+.restoos-admin-surface .table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.adm-btn-forest {
+  background: linear-gradient(135deg, #1E443B 0%, var(--adm-forest) 100%);
+  border: 1px solid var(--adm-forest);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.adm-btn-forest:hover {
+  background: linear-gradient(135deg, #255348 0%, var(--adm-forest-hover) 100%);
+  color: #FFFFFF;
+}
+
+.adm-empty-state {
+  background-color: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: 18px;
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--adm-shadow-sm);
+}
+
+.adm-svg-float {
+  animation: admFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes admLivePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(22, 101, 52, 0.25); }
+  50% { box-shadow: 0 0 0 5px rgba(22, 101, 52, 0); }
+}
+
+@keyframes admFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-svg-float,
+  .restoos-admin-surface .restoos-connectivity-banner[data-connectivity-state="LIVE"] [data-connectivity-message]::before {
+    animation: none !important;
+  }
+
+  .adm-card,
+  .adm-kpi-card,
+  .restoos-sidebar .nav-link {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .adm-ambient-bg,
+  .restoos-sidebar,
+  .restoos-sticky-header,
+  .restoos-connectivity-banner,
+  .adm-subnav {
+    display: none !important;
+  }
+
+  body.restoos-admin-surface {
+    background: #FFFFFF !important;
+  }
+}
+

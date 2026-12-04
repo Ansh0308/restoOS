@@ -1,46 +1,53 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-customer :: layout('Call Waiter — RestoOS', 'The Urban Fork', ${tableLabel}, 'orders', ~{::section})}">
-<section class="py-2">
-  <h1 class="h4 fw-bold mb-2">Call Waiter</h1>
-  <p class="text-muted small mb-3">Need water, cutlery, bill assistance, or help? Send a quick request to our floor team.</p>
-
-  <div th:if="${successBanner}" class="alert alert-success" role="status" th:text="${successBanner}">Notified</div>
-  <div th:if="${errorBanner}" class="alert alert-danger" role="alert" th:text="${errorBanner}">Error</div>
-
-  <div class="card border-0 shadow-sm mb-3">
-    <div class="card-body">
-      <form th:action="@{/customer/call-waiter}" method="post">
-        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-        <div class="mb-3">
-          <label for="requestType" class="form-label fw-semibold">Request Type</label>
-          <select id="requestType" name="requestType" class="form-select" style="min-height: 44px;">
-            <option th:each="rt : ${requestTypes}" th:value="${rt.name()}" th:text="${rt.name()}">CALL_WAITER</option>
-          </select>
-        </div>
-        <div class="mb-3">
-          <label for="note" class="form-label fw-semibold">Optional Note</label>
-          <input id="note" name="note" type="text" maxlength="200" class="form-control"
-                 placeholder="e.g., Extra spoons or cold water">
-        </div>
-        <button type="submit" class="btn btn-primary w-100" style="min-height: 48px;">
-          Send Request to Waiter
-        </button>
-      </form>
+<section class="py-1">
+  <div class="cus-card p-3 mb-3 d-flex align-items-center justify-content-between gap-3 cus-stagger"
+       style="background: linear-gradient(135deg, #FCFBF7 0%, #FBF3E3 100%);">
+    <div>
+      <h1 class="h4 fw-bold mb-1">Call Waiter</h1>
+      <p class="text-muted small mb-0">Need water, cutlery, bill assistance, or help? Send a quick request to our floor team.</p>
     </div>
+    <svg class="cus-svg-float flex-shrink-0" viewBox="0 0 64 56" width="54" height="48" fill="none" aria-hidden="true">
+      <path d="M32 14V10M27 10H37" stroke="#C28B48" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M12 42C12 29.85 20.95 20 32 20C43.05 20 52 29.85 52 42H12Z" fill="#FFFFFF" stroke="#9A6B32" stroke-width="2"/>
+      <rect x="8" y="42" width="48" height="6" rx="3" fill="#142D27"/>
+    </svg>
   </div>
 
-  <h2 class="h6 fw-bold mb-2">Recent Requests</h2>
+  <div th:if="${successBanner}" class="alert alert-success rounded-3" role="status" th:text="${successBanner}">Notified</div>
+  <div th:if="${errorBanner}" class="alert alert-danger rounded-3" role="alert" th:text="${errorBanner}">Error</div>
+
+  <div class="cus-card p-3 mb-3 cus-stagger">
+    <form th:action="@{/customer/call-waiter}" method="post">
+      <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+      <div class="mb-3">
+        <label for="requestType" class="form-label fw-semibold">Request Type</label>
+        <select id="requestType" name="requestType" class="form-select" style="min-height: 44px;">
+          <option th:each="rt : ${requestTypes}" th:value="${rt.name()}" th:text="${rt.name()}">CALL_WAITER</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="note" class="form-label fw-semibold">Optional Note</label>
+        <input id="note" name="note" type="text" maxlength="200" class="form-control"
+               placeholder="e.g., Extra spoons or cold water">
+      </div>
+      <button type="submit" class="btn cus-add-btn w-100" style="min-height: 48px;">
+        Send Request to Waiter
+      </button>
+    </form>
+  </div>
+
+  <h2 class="h6 fw-bold mb-2 cus-stagger">Recent Requests</h2>
   <div th:if="${#lists.isEmpty(requests)}" class="small text-muted">No requests sent yet.</div>
-  <ul class="list-group" th:if="${!#lists.isEmpty(requests)}">
-    <li class="list-group-item d-flex justify-content-between align-items-center" th:each="req : ${requests}">
+  <div class="d-flex flex-column gap-2" th:if="${!#lists.isEmpty(requests)}">
+    <div class="cus-card p-3 d-flex justify-content-between align-items-center cus-stagger" th:each="req : ${requests}">
       <div>
         <div class="fw-semibold" th:text="${req.requestType}">CALL_WAITER</div>
         <div class="small text-muted" th:if="${req.note != null}" th:text="${req.note}">Note</div>
       </div>
-      <span class="badge text-bg-info" th:text="${req.status}">PENDING</span>
-    </li>
-  </ul>
+      <span class="restoos-badge restoos-badge-info" th:text="${req.status}">PENDING</span>
+    </div>
+  </div>
 </section>
 </html>
-

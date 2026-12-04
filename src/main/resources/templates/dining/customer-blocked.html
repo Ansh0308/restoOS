@@ -2,14 +2,17 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-customer :: layout('Table Access — RestoOS', 'The Urban Fork', ${tableLabel}, 'menu', ~{::section})}">
 <section class="py-3">
-  <div class="card border-0 shadow-sm">
-    <div class="card-body p-4 text-center">
-      <h1 class="h5 fw-bold mb-2" th:text="${blockTitle}">Table Access Restricted</h1>
-      <p class="text-muted mb-0" th:text="${blockMessage}">
-        Please ask a staff member for assistance.
-      </p>
-    </div>
+  <div class="cus-empty-state p-4 cus-stagger">
+    <svg class="cus-svg-float mb-3" viewBox="0 0 110 86" width="100" height="78" fill="none" aria-hidden="true">
+      <ellipse cx="55" cy="76" rx="36" ry="6" fill="#E3ECE0"/>
+      <rect x="33" y="34" width="44" height="36" rx="8" fill="#FBF3E3" stroke="#C28B48" stroke-width="2.2"/>
+      <path d="M43 34V26C43 19.37 48.37 14 55 14C61.63 14 67 19.37 67 26V34" stroke="#142D27" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="55" cy="52" r="4" fill="#142D27"/>
+    </svg>
+    <h1 class="h5 fw-bold mb-2" th:text="${blockTitle}">Table Access Restricted</h1>
+    <p class="text-muted mb-0" th:text="${blockMessage}">
+      Please ask a staff member for assistance.
+    </p>
   </div>
 </section>
 </html>
-

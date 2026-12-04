@@ -2,72 +2,74 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-customer :: layout('Your Table Bill', ${restaurantName}, ${tableLabel}, 'bill', ~{::section})}">
 <body>
-<section class="d-grid gap-3">
-  <div class="d-flex justify-content-between align-items-center">
+<section class="d-grid gap-3 py-1">
+  <div class="d-flex justify-content-between align-items-center cus-stagger">
     <div>
       <h1 class="h4 fw-bold mb-0">Combined Table Bill</h1>
       <small class="text-secondary" th:text="'Bill v' + ${bill.billVersion}"></small>
     </div>
-    <span class="badge text-bg-secondary" th:text="${bill.status}"></span>
+    <span th:replace="~{fragments/status-badge :: paymentStatus(${bill.status.name()})}"></span>
   </div>
 
-  <div class="card restoos-card">
-    <div class="card-header bg-transparent fw-semibold">Itemised Summary</div>
-    <div th:if="${#lists.isEmpty(bill.lines)}" class="card-body text-secondary small">
+  <div class="cus-receipt-card overflow-hidden cus-stagger">
+    <div class="px-3 py-3 border-bottom fw-bold bg-light d-flex justify-content-between align-items-center">
+      <span>Itemised Summary</span>
+      <span class="small text-muted" th:text="'Table ' + ${tableLabel}">Table T01</span>
+    </div>
+    <div th:if="${#lists.isEmpty(bill.lines)}" class="p-4 text-center text-secondary small">
       No active billable items yet. Cancelled or rejected orders are excluded.
     </div>
     <ul th:unless="${#lists.isEmpty(bill.lines)}" class="list-group list-group-flush">
-      <li class="list-group-item d-flex justify-content-between align-items-center" th:each="line : ${bill.lines}">
+      <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center" th:each="line : ${bill.lines}">
         <div>
-          <div class="fw-medium" th:text="${line.description}"></div>
+          <div class="fw-semibold" th:text="${line.description}">Paneer Tikka</div>
           <small class="text-secondary" th:text="${line.quantity} + ' × ' + ${currency} + ' ' + ${line.unitPrice}"></small>
         </div>
-        <span class="fw-semibold" th:text="${currency} + ' ' + ${line.lineTotal}"></span>
+        <span class="fw-bold restoos-tabular" th:text="${currency} + ' ' + ${line.lineTotal}"></span>
       </li>
     </ul>
   </div>
 
-  <div class="card restoos-card">
-    <div class="card-body d-grid gap-2 small">
-      <div class="d-flex justify-content-between">
-        <span class="text-secondary">Subtotal</span>
-        <span th:text="${currency} + ' ' + ${bill.subtotal}"></span>
-      </div>
-      <div class="d-flex justify-content-between" th:if="${bill.discountAmount.signum() > 0}">
-        <span class="text-secondary">Discount</span>
-        <span class="text-success" th:text="'-' + ${currency} + ' ' + ${bill.discountAmount}"></span>
-      </div>
-      <div class="d-flex justify-content-between" th:if="${bill.serviceCharge.signum() > 0}">
-        <span class="text-secondary">Service Charge</span>
-        <span th:text="${currency} + ' ' + ${bill.serviceCharge}"></span>
-      </div>
-      <div class="d-flex justify-content-between">
-        <span class="text-secondary">Taxes</span>
-        <span th:text="${currency} + ' ' + ${bill.taxAmount}"></span>
-      </div>
-      <div class="d-flex justify-content-between" th:if="${bill.roundingAdjustment.signum() != 0}">
-        <span class="text-secondary">Rounding</span>
-        <span th:text="${currency} + ' ' + ${bill.roundingAdjustment}"></span>
-      </div>
-      <hr class="my-1">
-      <div class="d-flex justify-content-between fs-6 fw-bold restoos-tabular">
-        <span>Total Payable</span>
-        <span style="color: var(--restoos-brand-primary);" th:text="${currency} + ' ' + ${bill.totalAmount}"></span>
-      </div>
+  <div class="cus-card p-3 d-grid gap-2 small cus-stagger">
+    <div class="d-flex justify-content-between">
+      <span class="text-secondary">Subtotal</span>
+      <span class="restoos-tabular" th:text="${currency} + ' ' + ${bill.subtotal}"></span>
+    </div>
+    <div class="d-flex justify-content-between" th:if="${bill.discountAmount.signum() > 0}">
+      <span class="text-secondary">Discount</span>
+      <span class="text-success restoos-tabular" th:text="'-' + ${currency} + ' ' + ${bill.discountAmount}"></span>
+    </div>
+    <div class="d-flex justify-content-between" th:if="${bill.serviceCharge.signum() > 0}">
+      <span class="text-secondary">Service Charge</span>
+      <span class="restoos-tabular" th:text="${currency} + ' ' + ${bill.serviceCharge}"></span>
+    </div>
+    <div class="d-flex justify-content-between">
+      <span class="text-secondary">Taxes</span>
+      <span class="restoos-tabular" th:text="${currency} + ' ' + ${bill.taxAmount}"></span>
+    </div>
+    <div class="d-flex justify-content-between" th:if="${bill.roundingAdjustment.signum() != 0}">
+      <span class="text-secondary">Rounding</span>
+      <span class="restoos-tabular" th:text="${currency} + ' ' + ${bill.roundingAdjustment}"></span>
+    </div>
+    <hr class="my-1">
+    <div class="d-flex justify-content-between fs-6 fw-bold restoos-tabular">
+      <span>Total Payable</span>
+      <span class="cus-price" style="color: var(--cus-forest);" th:text="${currency} + ' ' + ${bill.totalAmount}"></span>
     </div>
   </div>
 
   <form th:if="${(bill.status.name() == 'UNPAID' || bill.status.name() == 'PAYMENT_PENDING') && bill.totalAmount.signum() > 0}"
-        th:action="@{/customer/bill/pay}" method="post">
+        th:action="@{/customer/bill/pay}" method="post" class="cus-stagger">
     <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-    <button type="submit" class="btn restoos-btn-pay w-100 py-2">
+    <button type="submit" class="btn restoos-btn-pay w-100 py-2" style="min-height: 48px;">
       <span>Pay Online (Razorpay / UPI)</span>
-      <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#receipt}"></use></svg>
+      <svg class="restoos-icon" width="16" height="16" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#receipt}"></use></svg>
     </button>
   </form>
   <a th:if="${bill.status.name() == 'PAID' || bill.status.name() == 'SETTLED_ZERO'}"
-     th:href="@{/customer/receipt}" class="btn btn-outline-primary w-100 py-2">View Printable Receipt</a>
+     th:href="@{/customer/receipt}" class="btn btn-outline-success w-100 py-2 cus-stagger" style="min-height: 48px;">
+    View Printable Receipt
+  </a>
 </section>
 </body>
 </html>
-

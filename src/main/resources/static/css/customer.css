@@ -1,0 +1,481 @@
+/* ==========================================================================
+   RestoOS Customer Portal — Digital Hospitality Menu, Continuous Cart & Tracking
+   Scoped to .restoos-customer-surface to preserve Staff Portals.
+   ========================================================================== */
+
+:root {
+  --cus-bg: #F7F6F2;
+  --cus-surface: #FFFFFF;
+  --cus-surface-warm: #FCFBF7;
+  --cus-forest: #142D27;
+  --cus-forest-hover: #1C3E36;
+  --cus-emerald: #16836D;
+  --cus-brass: #C28B48;
+  --cus-brass-hover: #D49C56;
+  --cus-text: #18221F;
+  --cus-muted: #5A6B64;
+  --cus-border: #E5E2D9;
+  --cus-sage-soft: #EDF4EA;
+  --cus-mint-soft: #E8F4EC;
+  --cus-amber-soft: #FBF3E3;
+  --cus-shadow-sm: 0 4px 14px rgba(20, 45, 39, 0.05);
+  --cus-shadow-md: 0 12px 28px rgba(20, 45, 39, 0.09);
+  --cus-shadow-lg: 0 18px 36px rgba(20, 45, 39, 0.18);
+  --cus-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.restoos-customer-surface {
+  background-color: var(--cus-bg);
+  background-image: none;
+  color: var(--cus-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.restoos-customer-surface h1,
+.restoos-customer-surface h2,
+.restoos-customer-surface h3,
+.cus-hero-title,
+.cus-price {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+.restoos-customer-surface .restoos-icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}
+
+/* Ambient Decorative Waves */
+.cus-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cus-wave-top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(60vw, 620px);
+  height: 180px;
+}
+
+.restoos-customer-surface main {
+  position: relative;
+  z-index: 1;
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+body.has-sticky-cart.restoos-customer-surface main {
+  padding-bottom: calc(11rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Customer Header */
+.restoos-customer-surface .restoos-sticky-header {
+  background-color: rgba(252, 251, 247, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cus-border);
+  position: sticky;
+  top: 0;
+  z-index: 1025;
+}
+
+/* Menu Hero Banner */
+.cus-menu-hero {
+  background: linear-gradient(135deg, #FCFBF7 0%, #F4F1E8 100%);
+  border: 1px solid var(--cus-border);
+  border-radius: 22px;
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--cus-shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.cus-hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cus-emerald);
+}
+
+.cus-hero-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--cus-text);
+  line-height: 1.15;
+}
+
+/* Category & Search Strip */
+.cus-cat-strip {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+
+.cus-cat-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.cus-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--cus-border);
+  background-color: #FFFFFF;
+  color: var(--cus-text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  min-height: 40px;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s var(--cus-ease);
+}
+
+.cus-cat-chip:hover {
+  border-color: var(--cus-emerald);
+  color: var(--cus-forest);
+}
+
+.cus-cat-chip.is-active {
+  background-color: var(--cus-forest);
+  border-color: var(--cus-forest);
+  color: #FFFFFF;
+}
+
+.cus-search-wrap {
+  background-color: #FFFFFF;
+  border: 1px solid var(--cus-border);
+  border-radius: 14px;
+  padding: 0.25rem 0.75rem;
+  box-shadow: var(--cus-shadow-sm);
+}
+
+/* Food Cards */
+.cus-food-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--cus-border);
+  border-radius: 18px;
+  padding: 0.95rem 1.1rem;
+  box-shadow: var(--cus-shadow-sm);
+  transition: transform 0.2s var(--cus-ease), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cus-food-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--cus-shadow-md);
+}
+
+.cus-food-card.is-in-cart {
+  border-color: rgba(22, 131, 109, 0.42);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7FBF8 100%);
+}
+
+.cus-food-thumb {
+  width: 88px;
+  height: 74px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #F6F4EC 0%, #EDF4EA 100%);
+  border: 1px solid var(--cus-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: transform 0.28s var(--cus-ease);
+}
+
+.cus-food-card:hover .cus-food-thumb {
+  transform: scale(1.03);
+}
+
+@media (max-width: 575.98px) {
+  .cus-food-thumb {
+    width: 72px;
+    height: 64px;
+  }
+}
+
+.cus-price {
+  font-size: 1.08rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--cus-text);
+}
+
+/* Add Button & Quantity Stepper */
+.cus-add-btn {
+  background-color: var(--cus-forest);
+  border: 1px solid var(--cus-forest);
+  color: #FFFFFF;
+  border-radius: 12px;
+  min-height: 44px;
+  min-width: 96px;
+  padding: 0.45rem 1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: transform 0.12s var(--cus-ease), background-color 0.16s ease;
+}
+
+.cus-add-btn:hover {
+  background-color: var(--cus-forest-hover);
+  color: #FFFFFF;
+}
+
+.cus-add-btn:active {
+  transform: scale(0.96);
+}
+
+.cus-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--cus-sage-soft);
+  border: 1px solid rgba(22, 131, 109, 0.35);
+  border-radius: 12px;
+  min-height: 44px;
+  min-width: 112px;
+  padding: 0.2rem;
+}
+
+.cus-qty-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: none;
+  background-color: #FFFFFF;
+  color: var(--cus-forest);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(20, 45, 39, 0.08);
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.cus-qty-btn:hover {
+  background-color: var(--cus-forest);
+  color: #FFFFFF;
+}
+
+.cus-qty-btn:active {
+  transform: scale(0.92);
+}
+
+.cus-qty-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 0.98rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--cus-forest);
+  padding: 0 0.45rem;
+}
+
+/* Sticky Cart Summary Bar (above bottom navigation) */
+.cus-sticky-cart-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+  z-index: 1035;
+  padding: 0 0.75rem;
+  pointer-events: none;
+}
+
+.cus-sticky-cart {
+  max-width: 720px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #193830 0%, var(--cus-forest) 100%);
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 0.7rem 0.9rem 0.7rem 1.1rem;
+  box-shadow: var(--cus-shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  pointer-events: auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cus-cart-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.cus-cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: var(--cus-brass);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--cus-forest);
+}
+
+.cus-place-order-cta {
+  background: linear-gradient(135deg, #D19852 0%, var(--cus-brass) 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 0.14s var(--cus-ease), filter 0.16s ease;
+}
+
+.cus-place-order-cta:hover {
+  color: #FFFFFF;
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Added-to-Cart Toast */
+.cus-added-toast {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  z-index: 1055;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(22, 131, 109, 0.3);
+  border-radius: 14px;
+  padding: 0.65rem 0.9rem;
+  box-shadow: var(--cus-shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: 320px;
+}
+
+.cus-toast-check {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background-color: var(--cus-emerald);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Flying Cart Chip */
+.cus-fly-chip {
+  position: fixed;
+  z-index: 1070;
+  pointer-events: none;
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--cus-emerald);
+  color: var(--cus-forest);
+  border-radius: 12px;
+  padding: 0.35rem 0.6rem;
+  font-weight: 800;
+  font-size: 0.82rem;
+  box-shadow: var(--cus-shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Generic Customer Cards & Receipt */
+.cus-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--cus-border);
+  border-radius: 18px;
+  box-shadow: var(--cus-shadow-sm);
+}
+
+.cus-receipt-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--cus-border);
+  border-top: 4px solid var(--cus-forest);
+  border-radius: 18px;
+  box-shadow: var(--cus-shadow-md);
+}
+
+.cus-empty-state {
+  background-color: #FFFFFF;
+  border: 1px solid var(--cus-border);
+  border-radius: 20px;
+  padding: 2.25rem 1.25rem;
+  text-align: center;
+  box-shadow: var(--cus-shadow-sm);
+}
+
+.cus-svg-float {
+  animation: cusFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes cusFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cus-svg-float {
+    animation: none !important;
+  }
+
+  .cus-food-card,
+  .cus-food-thumb,
+  .cus-add-btn,
+  .cus-qty-btn,
+  .cus-cat-chip,
+  .cus-place-order-cta {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .cus-ambient-bg,
+  .restoos-sticky-header,
+  .restoos-connectivity-banner,
+  .restoos-bottom-nav,
+  .cus-sticky-cart-wrap,
+  .cus-added-toast {
+    display: none !important;
+  }
+
+  body.restoos-customer-surface {
+    background: #FFFFFF !important;
+  }
+}
+

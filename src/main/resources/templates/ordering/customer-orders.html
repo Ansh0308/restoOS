@@ -1,41 +1,48 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-customer :: layout('Your Orders — RestoOS', 'The Urban Fork', ${tableLabel}, 'orders', ~{::section})}">
-<section class="py-2">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h4 fw-bold mb-0">Your Orders</h1>
-    <a th:href="@{/customer/orders/live}" class="btn btn-outline-primary btn-sm" style="min-height: 40px;">
+<section class="py-1">
+  <div class="d-flex justify-content-between align-items-center mb-3 cus-stagger">
+    <div>
+      <h1 class="h4 fw-bold mb-0">Your Orders</h1>
+      <p class="small text-muted mb-0">Orders placed during your active table session.</p>
+    </div>
+    <a th:href="@{/customer/orders/live}" class="btn cus-add-btn btn-sm" style="min-height: 40px;">
       Live Tracker
     </a>
   </div>
 
-  <div th:if="${#lists.isEmpty(orders)}" class="restoos-empty-state">
-    <svg class="restoos-icon fs-2 mb-2 text-secondary" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#clock}"></use></svg>
-    <h2 class="h6 fw-bold mb-1">No orders placed yet</h2>
-    <p class="small text-secondary mb-3">Add items from the menu to send your first order to the kitchen.</p>
-    <a th:href="@{/customer/menu}" class="btn btn-primary btn-sm">Browse Menu</a>
+  <div th:if="${#lists.isEmpty(orders)}" class="cus-empty-state cus-stagger">
+    <svg class="cus-svg-float mb-3" viewBox="0 0 140 110" width="128" height="100" fill="none" aria-hidden="true">
+      <ellipse cx="70" cy="94" rx="44" ry="9" fill="#E3ECE0"/>
+      <path d="M36 74C36 55.22 51.22 40 70 40C88.78 40 104 55.22 104 74H36Z" fill="#FFFFFF" stroke="#16836D" stroke-width="2"/>
+      <circle cx="70" cy="35" r="4.5" fill="#C28B48"/>
+      <rect x="30" y="74" width="80" height="7" rx="3.5" fill="#142D27"/>
+    </svg>
+    <h2 class="h5 fw-bold mb-1">No orders placed yet</h2>
+    <p class="small text-muted mb-3">Add items from the menu to send your first order to the kitchen.</p>
+    <a th:href="@{/customer/menu}" class="btn cus-add-btn px-4">Browse Menu</a>
   </div>
 
   <div class="d-flex flex-column gap-3" th:if="${!#lists.isEmpty(orders)}">
-    <article class="card border-0 shadow-sm" th:each="order : ${orders}">
-      <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <a th:href="@{/customer/orders/{id}(id=${order.orderId()})}" class="h6 fw-bold text-decoration-none mb-0">
-            Order #<span th:text="${order.orderId()}">1</span>
-          </a>
-          <span class="badge text-bg-primary" th:text="${order.status()}">PLACED</span>
-        </div>
-        <div class="small text-muted mb-2" style="font-variant-numeric: tabular-nums;">
-          Subtotal: &#8377;<span th:text="${#numbers.formatDecimal(order.subtotalAmount(), 1, 2)}">340.00</span>
-          · <span th:text="${#lists.size(order.items())}">1</span> item(s)
-        </div>
-        <a th:href="@{/customer/orders/{id}(id=${order.orderId()})}"
-           class="btn btn-outline-primary btn-sm" style="min-height: 44px; display: inline-flex; align-items: center;">
-          View Details
+    <article class="cus-card p-3 cus-stagger" th:each="order : ${orders}">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <a th:href="@{/customer/orders/{id}(id=${order.orderId()})}" class="h6 fw-bold text-decoration-none text-dark mb-0">
+          Order #<span th:text="${order.orderId()}">1</span>
         </a>
+        <span class="restoos-badge"
+              th:classappend="'restoos-badge-' + ${#strings.toLowerCase(order.status())}"
+              th:text="${order.status()}">PLACED</span>
       </div>
+      <div class="small text-muted mb-3 restoos-tabular">
+        Subtotal: <strong class="text-dark">&#8377;<span th:text="${#numbers.formatDecimal(order.subtotalAmount(), 1, 2)}">340.00</span></strong>
+        · <span th:text="${#lists.size(order.items())}">1</span> item(s)
+      </div>
+      <a th:href="@{/customer/orders/{id}(id=${order.orderId()})}"
+         class="btn btn-outline-success btn-sm w-100" style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center;">
+        View Details
+      </a>
     </article>
   </div>
 </section>
 </html>
-

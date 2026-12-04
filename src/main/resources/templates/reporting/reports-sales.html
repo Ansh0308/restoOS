@@ -1,40 +1,112 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-admin :: layout('Sales & Payments Report — RestoOS', ${staffName}, ${roleLabel}, 'dashboard', ~{::section})}">
-<section class="py-2">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<section class="py-1">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 adm-stagger">
+    <nav class="adm-subnav" aria-label="Dashboard Reports">
+      <a class="adm-subnav-link" th:href="@{/admin/dashboard}">Overview</a>
+      <a class="adm-subnav-link is-active" th:href="@{/admin/reports/sales}">Sales Report</a>
+      <a class="adm-subnav-link" th:href="@{/admin/reports/menu}">Menu Analytics</a>
+      <a class="adm-subnav-link" th:href="@{/admin/reports/operations}">Operations SLA</a>
+    </nav>
+    <span class="badge rounded-pill bg-white border text-secondary px-3 py-2 fw-medium">
+      <span th:text="${report.fromDate()}"></span> &ndash; <span th:text="${report.toDate()}"></span> (<span th:text="${report.timezone()}">Asia/Kolkata</span>)
+    </span>
+  </div>
+
+  <div class="adm-hero mb-4 adm-stagger">
     <div>
-      <h1 class="h4 fw-bold mb-1">Sales &amp; Payment Reconciliation (OWN-15)</h1>
-      <p class="text-muted small mb-0">
-        <span th:text="${report.fromDate()}"></span> to <span th:text="${report.toDate()}"></span> (<span th:text="${report.timezone()}">Asia/Kolkata</span>)
-      </p>
+      <h1 class="adm-hero-title">Sales &amp; Payment Reconciliation (OWN-15)</h1>
+      <p class="adm-hero-sub">Verified financial totals, average order value, refunds, and method-level collection.</p>
     </div>
-    <div class="restoos-pill-nav">
-      <a class="btn btn-outline-primary border-0 btn-sm" th:href="@{/admin/dashboard}">Overview</a>
-      <a class="btn btn-primary btn-sm" th:href="@{/admin/reports/sales}">Sales Report</a>
-      <a class="btn btn-outline-primary border-0 btn-sm" th:href="@{/admin/reports/menu}">Menu Analytics</a>
-      <a class="btn btn-outline-primary border-0 btn-sm" th:href="@{/admin/reports/operations}">Operations SLA</a>
+    <div class="d-none d-md-block adm-svg-float" aria-hidden="true">
+      <svg viewBox="0 0 130 90" width="120" height="82" fill="none">
+        <ellipse cx="65" cy="78" rx="46" ry="8" fill="#E3ECE0"/>
+        <rect x="28" y="20" width="44" height="54" rx="7" fill="#142D27"/>
+        <rect x="34" y="26" width="32" height="22" rx="4" fill="#E8F4EC"/>
+        <path d="M44 37L49 42L58 32" stroke="#16836D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M68 38H96V74L90 70L84 74L78 70L72 74L68 70V38Z" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+        <path d="M74 47H90M74 55H86" stroke="#C28B48" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
     </div>
   </div>
+
   <div class="row g-3 mb-4">
-    <div class="col-md-3"><div class="card border-0 shadow-sm p-3 restoos-kpi-card"><div class="small text-muted">AOV (RPT-07)</div><div class="h5 fw-bold restoos-tabular">&#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.averageOrderValue(), 1, 2)}">0.00</span></div></div></div>
-    <div class="col-md-3"><div class="card border-0 shadow-sm p-3 restoos-kpi-card"><div class="small text-muted">Valid Orders (RPT-06)</div><div class="h5 fw-bold restoos-tabular" data-count-up="true" th:text="${report.validOrderCount()}">0</div></div></div>
-    <div class="col-md-3"><div class="card border-0 shadow-sm p-3 restoos-kpi-card"><div class="small text-muted">Collected (RPT-03)</div><div class="h5 fw-bold text-success restoos-tabular">&#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.collectedPayments(), 1, 2)}">0.00</span></div></div></div>
-    <div class="col-md-3"><div class="card border-0 shadow-sm p-3 restoos-kpi-card"><div class="small text-muted">Refunds (RPT-05)</div><div class="h5 fw-bold text-danger restoos-tabular">&#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.totalRefunds(), 1, 2)}">0.00</span></div></div></div>
+    <div class="col-6 col-xl-3 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-ivory">
+        <div class="small fw-semibold text-secondary mb-2">AOV (RPT-07)</div>
+        <div class="adm-kpi-value">&#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.averageOrderValue(), 1, 2)}">0.00</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-sage">
+        <div class="small fw-semibold text-secondary mb-2">Valid Orders (RPT-06)</div>
+        <div class="adm-kpi-value" data-count-up="true" th:text="${report.validOrderCount()}">0</div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-mint">
+        <div class="small fw-semibold text-secondary mb-2">Collected (RPT-03)</div>
+        <div class="adm-kpi-value text-success">&#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.collectedPayments(), 1, 2)}">0.00</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-rose">
+        <div class="small fw-semibold text-secondary mb-2">Refunds (RPT-05)</div>
+        <div class="adm-kpi-value text-danger">&#8377;<span data-count-up="true" th:text="${#numbers.formatDecimal(report.totalRefunds(), 1, 2)}">0.00</span></div>
+      </div>
+    </div>
   </div>
-  <div class="card border-0 shadow-sm p-3">
-    <h2 class="h6 fw-bold mb-2">Payment Methods (RPT-13)</h2>
-    <table class="table table-sm mb-0">
-      <thead><tr><th>Method</th><th>Successful Count</th><th>Amount (INR)</th></tr></thead>
-      <tbody>
-        <tr th:each="pm : ${report.paymentMethods()}">
-          <td th:text="${pm.method()}">RAZORPAY</td>
-          <td th:text="${pm.count()}">0</td>
-          <td style="font-variant-numeric: tabular-nums;">&#8377;<span th:text="${#numbers.formatDecimal(pm.totalAmount(), 1, 2)}">0.00</span></td>
-        </tr>
-      </tbody>
-    </table>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-7 adm-stagger">
+      <div class="adm-card overflow-hidden h-100">
+        <div class="px-3 py-3 border-bottom fw-bold">Payment Methods (RPT-13)</div>
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead><tr><th>Method</th><th>Successful Count</th><th class="text-end">Amount (INR)</th></tr></thead>
+            <tbody>
+              <tr th:if="${#lists.isEmpty(report.paymentMethods())}">
+                <td colspan="3" class="text-muted small py-4 text-center">No verified payments recorded in this period.</td>
+              </tr>
+              <tr th:each="pm : ${report.paymentMethods()}">
+                <td class="fw-semibold" th:text="${pm.method()}">RAZORPAY</td>
+                <td class="restoos-tabular" th:text="${pm.count()}">0</td>
+                <td class="text-end fw-bold restoos-tabular">&#8377;<span th:text="${#numbers.formatDecimal(pm.totalAmount(), 1, 2)}">0.00</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-5 adm-stagger">
+      <div class="adm-card p-3 p-lg-4 h-100">
+        <h2 class="h6 fw-bold mb-3">Collection Distribution</h2>
+        <canvas id="salesMethodChart" height="170"></canvas>
+      </div>
+    </div>
   </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script th:inline="javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      const payments = /*[[${report.paymentMethods()}]]*/ [];
+      if (typeof Chart !== 'undefined' && payments.length > 0) {
+        new Chart(document.getElementById('salesMethodChart'), {
+          type: 'doughnut',
+          data: {
+            labels: payments.map(p => p.method),
+            datasets: [{
+              data: payments.map(p => p.totalAmount),
+              backgroundColor: ['#16836D', '#142D27', '#C28B48', '#52B788'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: { responsive: true, cutout: '66%', plugins: { legend: { position: 'bottom' } } }
+        });
+      }
+    });
+  </script>
 </section>
 </html>
-

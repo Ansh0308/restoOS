@@ -1,34 +1,69 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-admin :: layout('Operations & Service SLA — RestoOS', ${staffName}, ${roleLabel}, 'dashboard', ~{::section})}">
-<section class="py-2">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h1 class="h4 fw-bold mb-0">Kitchen &amp; Floor Operations SLA (OWN-17)</h1>
-    <div class="restoos-pill-nav">
-      <a class="btn btn-outline-primary border-0 btn-sm" th:href="@{/admin/dashboard}">Overview</a>
-      <a class="btn btn-outline-primary border-0 btn-sm" th:href="@{/admin/reports/sales}">Sales Report</a>
-      <a class="btn btn-outline-primary border-0 btn-sm" th:href="@{/admin/reports/menu}">Menu Analytics</a>
-      <a class="btn btn-primary btn-sm" th:href="@{/admin/reports/operations}">Operations SLA</a>
+<section class="py-1">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 adm-stagger">
+    <nav class="adm-subnav" aria-label="Dashboard Reports">
+      <a class="adm-subnav-link" th:href="@{/admin/dashboard}">Overview</a>
+      <a class="adm-subnav-link" th:href="@{/admin/reports/sales}">Sales Report</a>
+      <a class="adm-subnav-link" th:href="@{/admin/reports/menu}">Menu Analytics</a>
+      <a class="adm-subnav-link is-active" th:href="@{/admin/reports/operations}">Operations SLA</a>
+    </nav>
+  </div>
+
+  <div class="adm-hero mb-4 adm-stagger">
+    <div>
+      <h1 class="adm-hero-title">Kitchen &amp; Floor Operations SLA (OWN-17)</h1>
+      <p class="adm-hero-sub">Measured preparation, delivery, waiter-call response durations, and cancellation breakdown.</p>
+    </div>
+    <div class="d-none d-md-block adm-svg-float" aria-hidden="true">
+      <svg viewBox="0 0 130 90" width="120" height="82" fill="none">
+        <ellipse cx="65" cy="76" rx="42" ry="8" fill="#E3ECE0"/>
+        <circle cx="65" cy="46" r="24" fill="#FFFFFF" stroke="#142D27" stroke-width="2.5"/>
+        <path d="M65 32V46L74 51" stroke="#C28B48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M59 18H71" stroke="#142D27" stroke-width="3" stroke-linecap="round"/>
+      </svg>
     </div>
   </div>
+
   <div class="row g-3 mb-4">
-    <div class="col-md-4"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Avg Kitchen Prep Time (RPT-11)</div><div class="h5 fw-bold"><span th:text="${report.avgPrepMinutes()}">0.0</span> min</div></div></div>
-    <div class="col-md-4"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Avg Waiter Delivery Time (RPT-11)</div><div class="h5 fw-bold"><span th:text="${report.avgServiceMinutes()}">0.0</span> min</div></div></div>
-    <div class="col-md-4"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Avg Waiter Call Response (RPT-12)</div><div class="h5 fw-bold"><span th:text="${report.avgWaiterCallMinutes()}">0.0</span> min</div></div></div>
+    <div class="col-md-4 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-sage">
+        <div class="small fw-semibold text-secondary mb-2">Avg Kitchen Prep Time (RPT-11)</div>
+        <div class="adm-kpi-value"><span th:text="${report.avgPrepMinutes()}">0.0</span> <span class="fs-6 fw-semibold text-muted">min</span></div>
+      </div>
+    </div>
+    <div class="col-md-4 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-mint">
+        <div class="small fw-semibold text-secondary mb-2">Avg Waiter Delivery Time (RPT-11)</div>
+        <div class="adm-kpi-value text-success"><span th:text="${report.avgServiceMinutes()}">0.0</span> <span class="fs-6 fw-semibold text-muted">min</span></div>
+      </div>
+    </div>
+    <div class="col-md-4 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-amber">
+        <div class="small fw-semibold text-secondary mb-2">Avg Waiter Call Response (RPT-12)</div>
+        <div class="adm-kpi-value" style="color: var(--adm-brass-deep);"><span th:text="${report.avgWaiterCallMinutes()}">0.0</span> <span class="fs-6 fw-semibold text-muted">min</span></div>
+      </div>
+    </div>
   </div>
-  <div class="card border-0 shadow-sm p-3">
-    <h2 class="h6 fw-bold mb-2">Cancellation &amp; Rejection Reasons (RPT-14)</h2>
-    <table class="table table-sm mb-0">
-      <thead><tr><th>Reason</th><th>Outcome</th><th>Count</th></tr></thead>
-      <tbody>
-        <tr th:each="r : ${report.cancellationReasons()}">
-          <td th:text="${r.reason()}">Reason</td>
-          <td th:text="${r.status()}">CANCELLED</td>
-          <td th:text="${r.count()}">0</td>
-        </tr>
-      </tbody>
-    </table>
+
+  <div class="adm-card overflow-hidden adm-stagger">
+    <div class="px-3 py-3 border-bottom fw-bold">Cancellation &amp; Rejection Reasons (RPT-14)</div>
+    <div class="table-responsive">
+      <table class="table mb-0">
+        <thead><tr><th>Reason</th><th>Outcome</th><th class="text-end">Count</th></tr></thead>
+        <tbody>
+          <tr th:if="${#lists.isEmpty(report.cancellationReasons())}">
+            <td colspan="3" class="text-muted small py-4 text-center">No cancellations or rejections recorded for this period.</td>
+          </tr>
+          <tr th:each="r : ${report.cancellationReasons()}">
+            <td class="fw-medium" th:text="${r.reason()}">Reason</td>
+            <td><span class="badge rounded-pill text-bg-secondary" th:text="${r.status()}">CANCELLED</span></td>
+            <td class="text-end fw-bold restoos-tabular" th:text="${r.count()}">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 </html>
-

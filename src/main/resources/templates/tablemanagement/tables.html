@@ -3,10 +3,27 @@
       th:replace="~{layouts/base-admin :: layout('Tables & QR Management', ${staffName}, ${roleLabel}, 'tables', ~{::section})}">
 <body>
 <section class="d-grid gap-4">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <div class="adm-hero adm-stagger">
     <div>
-      <h1 class="h3 fw-bold mb-1">Tables &amp; Dining Areas</h1>
-      <p class="text-secondary mb-0">Manage physical dining tables and permanent table QR identities (OWN-07).</p>
+      <h1 class="adm-hero-title">Tables &amp; Dining Areas</h1>
+      <p class="adm-hero-sub">Manage physical dining tables and permanent table QR identities (OWN-07).</p>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <span class="badge rounded-pill bg-white border text-dark px-3 py-2 fw-semibold">
+          Tables: <span class="font-monospace" th:text="${#lists.size(tables)}">0</span>
+        </span>
+        <span class="badge rounded-pill text-bg-success px-3 py-2 fw-semibold">
+          Dining Areas: <span class="font-monospace" th:text="${#lists.size(areas)}">0</span>
+        </span>
+      </div>
+    </div>
+    <div class="d-none d-md-block adm-svg-float" aria-hidden="true">
+      <svg viewBox="0 0 130 90" width="120" height="82" fill="none">
+        <ellipse cx="65" cy="76" rx="46" ry="8" fill="#E3ECE0"/>
+        <rect x="35" y="34" width="60" height="8" rx="4" fill="#142D27"/>
+        <path d="M65 42V72M51 72H79" stroke="#142D27" stroke-width="3" stroke-linecap="round"/>
+        <path d="M23 44V72M19 44H29V56H19" stroke="#C28B48" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M107 44V72M111 44H101V56H111" stroke="#C28B48" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
     </div>
   </div>
 

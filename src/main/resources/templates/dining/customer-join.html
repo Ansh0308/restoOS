@@ -2,36 +2,43 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-customer :: layout('Join Table — RestoOS', 'The Urban Fork', ${tableLabel}, 'menu', ~{::section})}">
 <section class="py-2">
-  <div class="card shadow-sm border-0">
-    <div class="card-body p-4">
-      <div class="d-flex align-items-center justify-content-between mb-3">
-        <span class="badge text-bg-success">Table <span th:text="${tableLabel}">T-04</span></span>
-        <span class="text-muted small" th:text="${areaName}">Courtyard</span>
-      </div>
-      <h1 class="h4 fw-bold mb-2">Enter Table Joining Code</h1>
-      <p class="text-muted small mb-4">
-        Ask your waiter for the 6-character code to unlock ordering for your table. One guest orders for the entire table.
-      </p>
-
-      <div th:if="${errorMessage}" class="alert alert-danger" role="alert" th:text="${errorMessage}">
-        Invalid joining code
-      </div>
-
-      <form th:action="@{/t/{token}/join(token=${tableToken})}" method="post">
-        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-        <div class="mb-3">
-          <label for="joinCode" class="form-label fw-semibold">6-Character Joining Code</label>
-          <input id="joinCode" name="joinCode" type="text" maxlength="6" autocomplete="one-time-code"
-                 required class="form-control form-control-lg text-uppercase text-center fw-bold"
-                 style="letter-spacing: 0.25em; min-height: 48px;"
-                 placeholder="ABC234">
-        </div>
-        <button type="submit" class="btn restoos-btn-pay w-100" style="min-height: 48px;">
-          Unlock Table Menu
-        </button>
-      </form>
+  <div class="cus-card p-4 cus-stagger">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <span class="badge rounded-pill text-bg-success px-3 py-2">Table <span th:text="${tableLabel}">T-04</span></span>
+      <span class="text-muted small fw-medium" th:text="${areaName}">Courtyard</span>
     </div>
+
+    <div class="text-center mb-3" aria-hidden="true">
+      <svg class="cus-svg-float" viewBox="0 0 120 74" width="110" height="68" fill="none">
+        <ellipse cx="60" cy="64" rx="40" ry="7" fill="#E3ECE0"/>
+        <circle cx="60" cy="16" r="3.5" fill="#C28B48"/>
+        <path d="M28 52C28 34.33 42.33 20 60 20C77.67 20 92 34.33 92 52H28Z" fill="#EDF4EA" stroke="#16836D" stroke-width="2"/>
+        <rect x="22" y="52" width="76" height="6" rx="3" fill="#142D27"/>
+      </svg>
+    </div>
+
+    <h1 class="h4 fw-bold mb-2 text-center">Enter Table Joining Code</h1>
+    <p class="text-muted small mb-4 text-center">
+      Ask your waiter for the 6-character code to unlock ordering for your table. One guest orders for the entire table.
+    </p>
+
+    <div th:if="${errorMessage}" class="alert alert-danger rounded-3" role="alert" th:text="${errorMessage}">
+      Invalid joining code
+    </div>
+
+    <form th:action="@{/t/{token}/join(token=${tableToken})}" method="post">
+      <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+      <div class="mb-3">
+        <label for="joinCode" class="form-label fw-semibold">6-Character Joining Code</label>
+        <input id="joinCode" name="joinCode" type="text" maxlength="6" autocomplete="one-time-code"
+               required class="form-control form-control-lg text-uppercase text-center fw-bold"
+               style="letter-spacing: 0.25em; min-height: 52px;"
+               placeholder="ABC234">
+      </div>
+      <button type="submit" class="btn restoos-btn-pay w-100" style="min-height: 48px;">
+        Unlock Table Menu
+      </button>
+    </form>
   </div>
 </section>
 </html>
-

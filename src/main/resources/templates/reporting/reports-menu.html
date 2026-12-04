@@ -1,39 +1,61 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-admin :: layout('Menu & Category Analytics — RestoOS', ${staffName}, ${roleLabel}, 'dashboard', ~{::section})}">
-<section class="py-2">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h1 class="h4 fw-bold mb-0">Menu &amp; Category Performance (OWN-16)</h1>
-    <div class="restoos-pill-nav">
-      <a class="btn btn-outline-primary border-0 btn-sm" th:href="@{/admin/dashboard}">Overview</a>
-      <a class="btn btn-outline-primary border-0 btn-sm" th:href="@{/admin/reports/sales}">Sales Report</a>
-      <a class="btn btn-primary btn-sm" th:href="@{/admin/reports/menu}">Menu Analytics</a>
-      <a class="btn btn-outline-primary border-0 btn-sm" th:href="@{/admin/reports/operations}">Operations SLA</a>
+<section class="py-1">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 adm-stagger">
+    <nav class="adm-subnav" aria-label="Dashboard Reports">
+      <a class="adm-subnav-link" th:href="@{/admin/dashboard}">Overview</a>
+      <a class="adm-subnav-link" th:href="@{/admin/reports/sales}">Sales Report</a>
+      <a class="adm-subnav-link is-active" th:href="@{/admin/reports/menu}">Menu Analytics</a>
+      <a class="adm-subnav-link" th:href="@{/admin/reports/operations}">Operations SLA</a>
+    </nav>
+  </div>
+
+  <div class="adm-hero mb-4 adm-stagger">
+    <div>
+      <h1 class="adm-hero-title">Menu &amp; Category Performance (OWN-16)</h1>
+      <p class="adm-hero-sub">Item-wise quantity sold and revenue contribution from valid orders.</p>
+    </div>
+    <div class="d-none d-md-block adm-svg-float" aria-hidden="true">
+      <svg viewBox="0 0 130 90" width="120" height="82" fill="none">
+        <ellipse cx="65" cy="76" rx="46" ry="8" fill="#E3ECE0"/>
+        <path d="M28 52H102C100 66 85 74 65 74C45 74 30 66 28 52Z" fill="#457B59"/>
+        <circle cx="52" cy="46" r="7" fill="#C28B48"/>
+        <circle cx="67" cy="43" r="8" fill="#D9A05B"/>
+        <circle cx="80" cy="47" r="6" fill="#16836D"/>
+      </svg>
     </div>
   </div>
+
   <div class="row g-3">
-    <div class="col-lg-6">
-      <div class="card border-0 shadow-sm p-3">
-        <h2 class="h6 fw-bold mb-2">Category Revenue (RPT-09)</h2>
-        <canvas id="categoryRevenueChart" height="160"></canvas>
+    <div class="col-lg-6 adm-stagger">
+      <div class="adm-card p-3 p-lg-4 h-100">
+        <h2 class="h6 fw-bold mb-3">Category Revenue (RPT-09)</h2>
+        <canvas id="categoryRevenueChart" height="175"></canvas>
       </div>
     </div>
-    <div class="col-lg-6">
-      <div class="card border-0 shadow-sm p-3">
-        <h2 class="h6 fw-bold mb-2">Top Items (RPT-08)</h2>
-        <table class="table table-sm mb-0">
-          <thead><tr><th>Item</th><th>Qty</th><th>Revenue</th></tr></thead>
-          <tbody>
-            <tr th:each="it : ${report.itemPerformance()}">
-              <td th:text="${it.itemName()}">Item</td>
-              <td th:text="${it.quantitySold()}">0</td>
-              <td style="font-variant-numeric: tabular-nums;">&#8377;<span th:text="${#numbers.formatDecimal(it.revenue(), 1, 2)}">0.00</span></td>
-            </tr>
-          </tbody>
-        </table>
+    <div class="col-lg-6 adm-stagger">
+      <div class="adm-card overflow-hidden h-100">
+        <div class="px-3 py-3 border-bottom fw-bold">Top Items (RPT-08)</div>
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead><tr><th>Item</th><th>Qty</th><th class="text-end">Revenue</th></tr></thead>
+            <tbody>
+              <tr th:if="${#lists.isEmpty(report.itemPerformance())}">
+                <td colspan="3" class="text-muted small py-4 text-center">No menu sales recorded for this period.</td>
+              </tr>
+              <tr th:each="it : ${report.itemPerformance()}">
+                <td class="fw-semibold" th:text="${it.itemName()}">Item</td>
+                <td class="restoos-tabular" th:text="${it.quantitySold()}">0</td>
+                <td class="text-end fw-bold restoos-tabular">&#8377;<span th:text="${#numbers.formatDecimal(it.revenue(), 1, 2)}">0.00</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
+
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
   <script th:inline="javascript">
     window.addEventListener('DOMContentLoaded', () => {
@@ -43,7 +65,12 @@
           type: 'bar',
           data: {
             labels: cats.map(c => c.categoryName),
-            datasets: [{ label: 'Revenue (INR)', data: cats.map(c => c.revenue), backgroundColor: '#142D27' }]
+            datasets: [{ label: 'Revenue (INR)', data: cats.map(c => c.revenue), backgroundColor: '#142D27', borderRadius: 6 }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, grid: { color: 'rgba(20,45,39,0.06)' } }, x: { grid: { display: false } } }
           }
         });
       }
@@ -51,4 +78,3 @@
   </script>
 </section>
 </html>
-

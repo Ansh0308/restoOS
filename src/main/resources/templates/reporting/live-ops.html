@@ -1,86 +1,82 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layouts/base-admin :: layout('Live Operations', ${staffName}, ${roleLabel}, 'live', ~{::section})}">
+      th:replace="~{layouts/base-admin :: layout('Live Operations — RestoOS', ${staffName}, ${roleLabel}, 'live', ~{::section})}">
 <body>
 <section class="d-grid gap-4">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <div class="adm-hero adm-stagger">
     <div>
-      <h1 class="h3 fw-bold mb-1">Live Operations</h1>
-      <p class="text-secondary mb-0">Real-time table sessions, 5-state order queue, waiter calls, and open bills (OWN-02).</p>
+      <h1 class="adm-hero-title">Live Operations</h1>
+      <p class="adm-hero-sub">Real-time table sessions, 5-state order pipeline, waiter calls, and open bills (OWN-02).</p>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a th:href="@{/admin/orders}" class="btn adm-btn-forest btn-sm px-3 py-2">Manage Orders</a>
+        <a th:href="@{/admin/bills}" class="btn btn-outline-success btn-sm px-3 py-2">Combined Bills</a>
+      </div>
     </div>
-    <div class="d-flex gap-2">
-      <a th:href="@{/admin/orders}" class="btn btn-outline-primary btn-sm">Manage Orders</a>
-      <a th:href="@{/admin/bills}" class="btn btn-outline-secondary btn-sm">Combined Bills</a>
+    <div class="d-none d-md-block adm-svg-float" aria-hidden="true">
+      <svg viewBox="0 0 130 90" width="120" height="82" fill="none">
+        <ellipse cx="65" cy="76" rx="44" ry="8" fill="#E3ECE0"/>
+        <circle cx="65" cy="30" r="4" fill="#C28B48"/>
+        <path d="M33 62C33 44.33 47.33 30 65 30C82.67 30 97 44.33 97 62H33Z" fill="#FFFFFF" stroke="#16836D" stroke-width="2"/>
+        <rect x="27" y="62" width="76" height="6" rx="3" fill="#142D27"/>
+      </svg>
     </div>
   </div>
 
   <div class="row g-3">
-    <div class="col-6 col-lg-3">
-      <div class="card restoos-card h-100">
-        <div class="card-body">
-          <div class="text-secondary small">Active Table Sessions</div>
-          <div class="fs-2 fw-bold" th:text="${snapshot.activeTableSessionsCount}">0</div>
-        </div>
+    <div class="col-6 col-lg-3 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-mint">
+        <div class="text-secondary small fw-semibold mb-2">Active Table Sessions</div>
+        <div class="adm-kpi-value text-success" data-count-up="true" th:text="${snapshot.activeTableSessionsCount}">0</div>
       </div>
     </div>
-    <div class="col-6 col-lg-3">
-      <div class="card restoos-card h-100">
-        <div class="card-body">
-          <div class="text-secondary small">Pending Waiter Calls</div>
-          <div class="fs-2 fw-bold" th:text="${snapshot.pendingWaiterCallsCount}">0</div>
-        </div>
+    <div class="col-6 col-lg-3 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-amber">
+        <div class="text-secondary small fw-semibold mb-2">Pending Waiter Calls</div>
+        <div class="adm-kpi-value" style="color: var(--adm-brass-deep);" data-count-up="true" th:text="${snapshot.pendingWaiterCallsCount}">0</div>
       </div>
     </div>
-    <div class="col-6 col-lg-3">
-      <div class="card restoos-card h-100">
-        <div class="card-body">
-          <div class="text-secondary small">Open Unpaid Bills</div>
-          <div class="fs-2 fw-bold" th:text="${snapshot.openBillsCount}">0</div>
-        </div>
+    <div class="col-6 col-lg-3 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-ivory">
+        <div class="text-secondary small fw-semibold mb-2">Open Unpaid Bills</div>
+        <div class="adm-kpi-value" data-count-up="true" th:text="${snapshot.openBillsCount}">0</div>
       </div>
     </div>
-    <div class="col-6 col-lg-3">
-      <div class="card restoos-card h-100">
-        <div class="card-body">
-          <div class="text-secondary small">Orders Placed / Preparing</div>
-          <div class="fs-2 fw-bold"
-               th:text="${(snapshot.orderStateCounts['PLACED'] ?: 0) + (snapshot.orderStateCounts['ACCEPTED'] ?: 0) + (snapshot.orderStateCounts['PREPARING'] ?: 0)}">0</div>
-        </div>
+    <div class="col-6 col-lg-3 adm-stagger">
+      <div class="adm-kpi-card adm-kpi-sage">
+        <div class="text-secondary small fw-semibold mb-2">Orders Placed / Preparing</div>
+        <div class="adm-kpi-value" data-count-up="true"
+             th:text="${(snapshot.orderStateCounts['PLACED'] ?: 0) + (snapshot.orderStateCounts['ACCEPTED'] ?: 0) + (snapshot.orderStateCounts['PREPARING'] ?: 0)}">0</div>
       </div>
     </div>
   </div>
 
-  <div class="card restoos-card">
-    <div class="card-header bg-transparent fw-semibold">5-State Order Pipeline</div>
-    <div class="card-body d-flex flex-wrap gap-3">
-      <div class="border rounded px-3 py-2" th:each="entry : ${snapshot.orderStateCounts}">
-        <span class="small text-secondary" th:text="${entry.key}"></span>
-        <span class="fw-bold ms-2" th:text="${entry.value}"></span>
+  <div class="adm-card adm-stagger">
+    <div class="px-3 py-3 border-bottom fw-bold">5-State Order Pipeline</div>
+    <div class="p-3 d-flex flex-wrap gap-3">
+      <div class="border rounded-3 px-3 py-2 bg-light" th:each="entry : ${snapshot.orderStateCounts}">
+        <span class="small text-secondary fw-medium" th:text="${entry.key}"></span>
+        <span class="fw-bold ms-2 restoos-tabular" th:text="${entry.value}"></span>
       </div>
     </div>
   </div>
 
   <div class="row g-3">
-    <div class="col-lg-6">
-      <div class="card restoos-card h-100">
-        <div class="card-header bg-transparent fw-semibold">Active Table Sessions</div>
+    <div class="col-lg-6 adm-stagger">
+      <div class="adm-card overflow-hidden h-100">
+        <div class="px-3 py-3 border-bottom fw-bold">Active Table Sessions</div>
         <div class="table-responsive">
-          <table class="table align-middle mb-0">
+          <table class="table mb-0">
             <thead>
-              <tr>
-                <th>Table</th>
-                <th>Session #</th>
-                <th>Status</th>
-              </tr>
+              <tr><th>Table</th><th>Session #</th><th>Status</th></tr>
             </thead>
             <tbody>
               <tr th:if="${#lists.isEmpty(snapshot.activeSessions)}">
-                <td colspan="3" class="text-secondary small">No active sessions.</td>
+                <td colspan="3" class="text-secondary small py-4 text-center">No active sessions.</td>
               </tr>
               <tr th:each="s : ${snapshot.activeSessions}">
-                <td class="fw-medium" th:text="${s.tableCode}"></td>
-                <td th:text="'#' + ${s.id}"></td>
-                <td><span class="badge text-bg-secondary" th:text="${s.status}"></span></td>
+                <td class="fw-semibold" th:text="${s.tableCode}"></td>
+                <td class="font-monospace" th:text="'#' + ${s.id}"></td>
+                <td><span class="badge rounded-pill text-bg-success" th:text="${s.status}"></span></td>
               </tr>
             </tbody>
           </table>
@@ -88,26 +84,22 @@
       </div>
     </div>
 
-    <div class="col-lg-6">
-      <div class="card restoos-card h-100">
-        <div class="card-header bg-transparent fw-semibold">Pending Waiter Calls</div>
+    <div class="col-lg-6 adm-stagger">
+      <div class="adm-card overflow-hidden h-100">
+        <div class="px-3 py-3 border-bottom fw-bold">Pending Waiter Calls</div>
         <div class="table-responsive">
-          <table class="table align-middle mb-0">
+          <table class="table mb-0">
             <thead>
-              <tr>
-                <th>Table</th>
-                <th>Type</th>
-                <th>Status</th>
-              </tr>
+              <tr><th>Table</th><th>Type</th><th>Status</th></tr>
             </thead>
             <tbody>
               <tr th:if="${#lists.isEmpty(snapshot.pendingCalls)}">
-                <td colspan="3" class="text-secondary small">No pending waiter calls.</td>
+                <td colspan="3" class="text-secondary small py-4 text-center">No pending waiter calls.</td>
               </tr>
               <tr th:each="c : ${snapshot.pendingCalls}">
-                <td class="fw-medium" th:text="${c.tableCode}"></td>
+                <td class="fw-semibold" th:text="${c.tableCode}"></td>
                 <td th:text="${c.requestType}"></td>
-                <td><span class="badge text-bg-warning" th:text="${c.status}"></span></td>
+                <td><span class="badge rounded-pill text-bg-warning" th:text="${c.status}"></span></td>
               </tr>
             </tbody>
           </table>
@@ -128,4 +120,3 @@
 </section>
 </body>
 </html>
-

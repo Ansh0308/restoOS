@@ -1,70 +1,70 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-customer :: layout('Live Order Tracking — RestoOS', 'The Urban Fork', ${tableLabel}, 'orders', ~{::section})}">
-<section class="py-2" th:attr="data-session-id=${tableSessionId}">
-  <div class="d-flex justify-content-between align-items-center mb-3">
+<section class="py-1" th:attr="data-session-id=${tableSessionId}">
+  <div class="d-flex justify-content-between align-items-center mb-3 cus-stagger">
     <div>
       <h1 class="h4 fw-bold mb-0">Live Order Status</h1>
       <p class="text-muted small mb-0">Real-time kitchen &amp; table delivery updates</p>
     </div>
-    <a th:href="@{/customer/call-waiter}" class="btn btn-outline-primary btn-sm"
-       style="min-height: 44px; display: inline-flex; align-items: center;">
-      Call Waiter
+    <a th:href="@{/customer/call-waiter}" class="btn btn-outline-success btn-sm"
+       style="min-height: 44px; display: inline-flex; align-items: center; gap: 0.35rem;">
+      <svg class="restoos-icon" width="15" height="15" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
+      <span>Call Waiter</span>
     </a>
   </div>
 
-  <div th:if="${#lists.isEmpty(orders)}" class="alert alert-light border">
-    No orders yet. <a th:href="@{/customer/menu}" class="alert-link">Browse Menu</a>
+  <div th:if="${#lists.isEmpty(orders)}" class="cus-empty-state cus-stagger">
+    <p class="fw-semibold mb-2">No orders yet.</p>
+    <a th:href="@{/customer/menu}" class="btn cus-add-btn px-4">Browse Menu</a>
   </div>
 
   <div class="d-flex flex-column gap-3" id="live-orders-container" th:if="${!#lists.isEmpty(orders)}">
-    <article class="card border-0 shadow-sm" th:each="order : ${orders}">
-      <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center mb-1">
-          <span class="fw-bold">Order #<span th:text="${order.orderId()}">1</span></span>
-          <span class="restoos-badge"
-                th:classappend="'restoos-badge-' + ${#strings.toLowerCase(order.status())}"
-                th:text="${order.status()}">PLACED</span>
-        </div>
-
-        <p class="small fw-semibold mb-2" style="color: var(--restoos-brand-accent);" th:text="${order.deliveryCopy()}">
-          Waiting for kitchen acceptance
-        </p>
-
-        <!-- 5-State Order Lifecycle Stepper -->
-        <div class="restoos-stepper"
-             th:if="${order.status() != 'CANCELLED' && order.status() != 'REJECTED'}"
-             th:with="stepIdx=${order.status() == 'SERVED' ? 5 : (order.status() == 'READY' ? 4 : (order.status() == 'PREPARING' ? 3 : (order.status() == 'ACCEPTED' ? 2 : 1)))}">
-          <div class="restoos-step" th:classappend="${stepIdx > 1 ? 'is-done' : (stepIdx == 1 ? 'is-active' : '')}">
-            <div class="restoos-step-bar"></div><span>Placed</span>
-          </div>
-          <div class="restoos-step" th:classappend="${stepIdx > 2 ? 'is-done' : (stepIdx == 2 ? 'is-active' : '')}">
-            <div class="restoos-step-bar"></div><span>Accepted</span>
-          </div>
-          <div class="restoos-step" th:classappend="${stepIdx > 3 ? 'is-done' : (stepIdx == 3 ? 'is-active' : '')}">
-            <div class="restoos-step-bar"></div><span>Preparing</span>
-          </div>
-          <div class="restoos-step" th:classappend="${stepIdx > 4 ? 'is-done' : (stepIdx == 4 ? 'is-active' : '')}">
-            <div class="restoos-step-bar"></div><span>Ready</span>
-          </div>
-          <div class="restoos-step" th:classappend="${stepIdx >= 5 ? 'is-done' : ''}">
-            <div class="restoos-step-bar"></div><span>Served</span>
-          </div>
-        </div>
-
-        <ul class="list-group list-group-flush mt-2">
-          <li class="list-group-item px-0 d-flex justify-content-between align-items-center"
-              th:each="item : ${order.items()}">
-            <span>
-              <span th:text="${item.itemNameSnapshot()}">Paneer Tikka</span>
-              <span class="text-muted small" th:text="' × ' + ${item.quantity()}"> × 1</span>
-            </span>
-            <span class="restoos-badge"
-                  th:classappend="'restoos-badge-' + ${#strings.toLowerCase(item.itemStatus())}"
-                  th:text="${item.itemStatus()}">PLACED</span>
-          </li>
-        </ul>
+    <article class="cus-card p-3 cus-stagger" th:each="order : ${orders}">
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <span class="fw-bold fs-6">Order #<span th:text="${order.orderId()}">1</span></span>
+        <span class="restoos-badge"
+              th:classappend="'restoos-badge-' + ${#strings.toLowerCase(order.status())}"
+              th:text="${order.status()}">PLACED</span>
       </div>
+
+      <p class="small fw-semibold mb-2" style="color: var(--cus-emerald);" th:text="${order.deliveryCopy()}">
+        Waiting for kitchen acceptance
+      </p>
+
+      <!-- 5-State Order Lifecycle Stepper -->
+      <div class="restoos-stepper"
+           th:if="${order.status() != 'CANCELLED' && order.status() != 'REJECTED'}"
+           th:with="stepIdx=${order.status() == 'SERVED' ? 5 : (order.status() == 'READY' ? 4 : (order.status() == 'PREPARING' ? 3 : (order.status() == 'ACCEPTED' ? 2 : 1)))}">
+        <div class="restoos-step" th:classappend="${stepIdx > 1 ? 'is-done' : (stepIdx == 1 ? 'is-active' : '')}">
+          <div class="restoos-step-bar"></div><span>Placed</span>
+        </div>
+        <div class="restoos-step" th:classappend="${stepIdx > 2 ? 'is-done' : (stepIdx == 2 ? 'is-active' : '')}">
+          <div class="restoos-step-bar"></div><span>Accepted</span>
+        </div>
+        <div class="restoos-step" th:classappend="${stepIdx > 3 ? 'is-done' : (stepIdx == 3 ? 'is-active' : '')}">
+          <div class="restoos-step-bar"></div><span>Preparing</span>
+        </div>
+        <div class="restoos-step" th:classappend="${stepIdx > 4 ? 'is-done' : (stepIdx == 4 ? 'is-active' : '')}">
+          <div class="restoos-step-bar"></div><span>Ready</span>
+        </div>
+        <div class="restoos-step" th:classappend="${stepIdx >= 5 ? 'is-done' : ''}">
+          <div class="restoos-step-bar"></div><span>Served</span>
+        </div>
+      </div>
+
+      <ul class="list-group list-group-flush mt-2">
+        <li class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center"
+            th:each="item : ${order.items()}">
+          <span>
+            <span class="fw-medium" th:text="${item.itemNameSnapshot()}">Paneer Tikka</span>
+            <span class="text-muted small" th:text="' × ' + ${item.quantity()}"> × 1</span>
+          </span>
+          <span class="restoos-badge"
+                th:classappend="'restoos-badge-' + ${#strings.toLowerCase(item.itemStatus())}"
+                th:text="${item.itemStatus()}">PLACED</span>
+        </li>
+      </ul>
     </article>
   </div>
 </section>

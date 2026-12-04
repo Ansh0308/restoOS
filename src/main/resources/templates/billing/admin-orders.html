@@ -1,29 +1,39 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layouts/base-admin :: layout('Orders Overview', ${staffName}, ${roleLabel}, 'orders', ~{::section})}">
+      th:replace="~{layouts/base-admin :: layout('Orders — RestoOS', ${staffName}, ${roleLabel}, 'orders', ~{::section})}">
 <body>
 <section class="d-grid gap-4">
-  <div class="d-flex justify-content-between align-items-center">
+  <div class="adm-hero adm-stagger">
     <div>
-      <h1 class="h3 fw-bold mb-1">Active Session Orders</h1>
-      <p class="text-secondary mb-0">Live 5-state order overview across open dining sessions (OWN-11).</p>
+      <h1 class="adm-hero-title">Active Session Orders</h1>
+      <p class="adm-hero-sub">Live 5-state order overview across open dining sessions (OWN-11).</p>
     </div>
-    <a th:href="@{/admin/bills}" class="btn btn-outline-primary btn-sm">Combined Bills</a>
+    <div class="d-flex flex-wrap gap-2">
+      <input type="search" class="form-control form-control-sm" style="min-width: 220px;"
+             data-adm-search placeholder="Filter by table, order, or item..." aria-label="Filter orders">
+      <a th:href="@{/admin/bills}" class="btn adm-btn-forest btn-sm px-3">Combined Bills</a>
+    </div>
   </div>
 
-  <div th:if="${successMessage}" class="alert alert-success py-2 mb-0" role="status" th:text="${successMessage}"></div>
+  <div th:if="${successMessage}" class="alert alert-success py-2 mb-0 rounded-3" role="status" th:text="${successMessage}"></div>
 
-  <div th:if="${#lists.isEmpty(sessionOrders)}" class="card restoos-card">
-    <div class="card-body text-secondary">No active dining sessions right now.</div>
+  <div th:if="${#lists.isEmpty(sessionOrders)}" class="adm-empty-state adm-stagger">
+    <svg class="adm-svg-float mb-2" viewBox="0 0 120 90" width="110" height="82" fill="none" aria-hidden="true">
+      <rect x="28" y="14" width="64" height="62" rx="8" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="2"/>
+      <rect x="44" y="8" width="32" height="10" rx="4" fill="#142D27"/>
+      <path d="M42 36H78M42 48H72M42 60H62" stroke="#8FAE98" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <h2 class="h5 fw-bold mb-1">No active dining sessions right now</h2>
+    <p class="text-muted small mb-0">Orders placed in open table sessions will appear here in real time.</p>
   </div>
 
-  <div class="card restoos-card" th:each="entry : ${sessionOrders}">
-    <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
-      <span class="fw-semibold" th:text="'Table ' + ${entry.tableCode} + ' (Session #' + ${entry.tableSessionId} + ')'"></span>
-      <span class="badge text-bg-secondary" th:text="${entry.sessionStatus}"></span>
+  <div class="adm-card overflow-hidden adm-stagger" th:each="entry : ${sessionOrders}">
+    <div class="px-3 py-3 border-bottom d-flex justify-content-between align-items-center bg-light">
+      <span class="fw-bold" th:text="'Table ' + ${entry.tableCode} + ' (Session #' + ${entry.tableSessionId} + ')'"></span>
+      <span class="badge rounded-pill text-bg-success" th:text="${entry.sessionStatus}"></span>
     </div>
     <div class="table-responsive">
-      <table class="table align-middle mb-0">
+      <table class="table mb-0">
         <thead>
           <tr>
             <th>Order ID</th>
@@ -35,22 +45,23 @@
         </thead>
         <tbody>
           <tr th:if="${#lists.isEmpty(entry.orders)}">
-            <td colspan="5" class="text-secondary small">No orders placed in this session yet.</td>
+            <td colspan="5" class="text-secondary small py-3">No orders placed in this session yet.</td>
           </tr>
-          <tr th:each="ord : ${entry.orders}">
-            <td class="fw-medium" th:text="'#' + ${ord.orderId}"></td>
-            <td><span class="badge text-bg-info" th:text="${ord.status}"></span></td>
+          <tr th:each="ord : ${entry.orders}" data-adm-filter-row
+              th:attr="data-filter-text=${entry.tableCode + ' ' + ord.orderId + ' ' + ord.status}">
+            <td class="fw-semibold font-monospace" th:text="'#' + ${ord.orderId}"></td>
+            <td><span th:replace="~{fragments/status-badge :: orderStatus(${ord.status})}"></span></td>
             <td>
               <ul class="list-unstyled mb-0 small">
                 <li th:each="it : ${ord.items}" th:text="${it.quantity} + '× ' + ${it.itemNameSnapshot} + ' (' + ${it.itemStatus} + ')'"></li>
               </ul>
             </td>
-            <td class="text-end fw-semibold" th:text="'₹ ' + ${ord.subtotalAmount}"></td>
+            <td class="text-end fw-bold restoos-tabular" th:text="'₹ ' + ${ord.subtotalAmount}"></td>
             <td>
               <form th:if="${ord.status == 'PLACED' || ord.status == 'ACCEPTED' || ord.status == 'PREPARING' || ord.status == 'READY'}"
                     th:action="@{/admin/orders/{id}/cancel(id=${ord.orderId})}" method="post"
-                    class="d-flex gap-1 align-items-center">
-                <input type="text" name="reason" class="form-control form-control-sm" style="max-width: 150px;"
+                    class="d-flex gap-2 align-items-center">
+                <input type="text" name="reason" class="form-control form-control-sm" style="max-width: 160px;"
                        placeholder="Cancel reason" required>
                 <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
               </form>
@@ -63,4 +74,3 @@
 </section>
 </body>
 </html>
-
