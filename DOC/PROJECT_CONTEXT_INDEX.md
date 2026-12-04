@@ -2,9 +2,9 @@
 
 **Product:** RestoOS — *The Operating System for Modern Restaurants*  
 **Academic Title:** RestoOS — Integrated Restaurant ERP and QR-Based Ordering System  
-**Last Updated:** 2026-12-02  
-**Current Stage:** Phase 05 — Team-Based Implementation Roadmap & Execution Prompt Pack (`DRAFT` — `REVIEW REQUIRED` — `NOT COMMITTED`)  
-**Implementation Status:** `NOT STARTED` (no Java/Spring Boot code, DB schemas, or Docker configs created)
+**Last Updated:** 2026-12-04  
+**Current Stage:** Phase 06 (`EXEC-06` / `GATE-06-ERP-RELEASE`) Complete (`V1`–`V12` Merged & Verified on `main`)  
+**Implementation Status:** `COMPLETE (MVP + Phase 3 ERP)` (`75/75` automated tests passing via `.\mvnw.cmd -o clean test` against Testcontainers PostgreSQL 16)
 
 ---
 
@@ -44,8 +44,8 @@
 
 ## Current & Next Tasks
 
-- **Current Task:** Phase 05 Team-Based Implementation Roadmap & Execution Prompt Pack (`DOC/05-TEAM-IMPLEMENTATION-PLAN/`) prepared for owner review.
-- **Next Recommended Task:** Resolve `P5-BLK-01` (start Docker Desktop daemon + verify JDK 21 precedes JDK 1.8 on `PATH`), review/approve Phase 04 & Phase 05, and execute `EXEC-01` (`T-01.1` Trith, `T-01.2` Ansh, `T-01.3` Bhavin) using the copy-paste prompts in `DOC/05-TEAM-IMPLEMENTATION-PLAN/PHASES/EXEC-01-FOUNDATION/`.
-- **Synthetic Demo Dataset:** `The Urban Fork — Modern Indian & Continental Kitchen` (`RESTOOS-DEMO-DATA/`, generated separately—adapt during `IMP-1.x`+, preserve invalid QA fixtures).
-- **Preserved Pending Dependencies:** JDK 21 PATH verification (`IMP-1.1`), deferred PlantUML/Mermaid CLI rendering & missing `UML_DFD_Diagrams.pdf`, Razorpay QR Codes API check (`IMP-2.5`), pre-commercial legal/GST/retention policies (`Q-PRE-01`).
+- **Current Task:** `EXEC-06` (`T-06.1` Inventory/Recipes `V10`, `T-06.2` Purchasing/Wastage `V11`, and `T-06.3` Expenses/Cash/Shifts/Hardening `V12`) merged and verified at `GATE-06-ERP-RELEASE` (`75/75` PASS).
+- **Next Recommended Task:** Pre-commercial legal/GST/retention confirmation (`Q-PRE-01`) and pilot staging deployment (`compose.yaml` + `scripts/db/{backup,restore}-postgres.ps1`).
+- **Synthetic Demo Dataset:** `The Urban Fork — Modern Indian & Continental Kitchen` (`RESTOOS-DEMO-DATA/`, seeded via `@Profile("dev")` `DevDemoDataSeeder`).
+- **Preserved Pending Dependencies:** Pre-commercial legal/GST/retention policies (`Q-PRE-01`), live Razorpay production credentials & webhook TLS endpoint configuration (`prod`).
 
