@@ -2,6 +2,9 @@ package com.restoos.erp.purchasing;
 
 import com.restoos.audit.AuditQueryService;
 import com.restoos.dining.service.TableSessionService;
+import com.restoos.erp.inventory.domain.InventoryItem;
+import com.restoos.erp.inventory.service.InventoryContractAdapter;
+import com.restoos.erp.inventory.service.InventoryService;
 import com.restoos.erp.purchasing.domain.AdjustmentType;
 import com.restoos.erp.purchasing.domain.GoodsReceipt;
 import com.restoos.erp.purchasing.domain.PurchaseOrder;
@@ -66,6 +69,9 @@ class ErpPurchasingAndWastagePgIntegrationTest {
     private InventoryContract inventoryContract;
 
     @Autowired
+    private InventoryService inventoryService;
+
+    @Autowired
     private TableManagementService tableManagementService;
 
     @Autowired
@@ -93,13 +99,24 @@ class ErpPurchasingAndWastagePgIntegrationTest {
                 Integer.class
         );
         assertThat(v11Count).isEqualTo(1);
+        assertThat(inventoryContract).isInstanceOf(InventoryContractAdapter.class);
 
-        // Baseline stock of Paneer (id=1) = 18.000 kg
-        BigDecimal initialQty = inventoryContract.findItem(1L).orElseThrow().currentQty();
+        String suffix = String.valueOf(System.nanoTime());
+        InventoryItem paneerItem = inventoryService.createItem(
+                "PUR-PNR-" + suffix, "Fresh Paneer Block", "KG",
+                new BigDecimal("18.000"), new BigDecimal("5.000"), new BigDecimal("320.00"), 1L);
+        InventoryItem riceItem = inventoryService.createItem(
+                "PUR-RICE-" + suffix, "Aged Basmati Rice", "KG",
+                new BigDecimal("40.000"), new BigDecimal("10.000"), new BigDecimal("115.00"), 1L);
+        Long paneerId = paneerItem.getId();
+        Long riceId = riceItem.getId();
+
+        // Baseline stock of Paneer = 18.000 kg
+        BigDecimal initialQty = inventoryContract.findItem(paneerId).orElseThrow().currentQty();
 
         // 1. TST-INV-003: Vendor creation + duplicate vendor name guard (409)
         Vendor dairy = purchasingService.createVendor(
-                "Anand Fresh Dairy-" + System.nanoTime(),
+                "Anand Fresh Dairy-" + suffix,
                 "Suresh Patel", "9825012345", "orders@ananddairy.example", "24ABCDE1234F1Z2",
                 "GIDC Phase 2", "Net 15", 1L
         );
@@ -114,8 +131,8 @@ class ErpPurchasingAndWastagePgIntegrationTest {
                 LocalDate.now().plusDays(1),
                 "Morning paneer & rice replenishment",
                 List.of(
-                        new PurchasingService.CreatePoLineCommand(1L, new BigDecimal("10.000"), new BigDecimal("330.00")),
-                        new PurchasingService.CreatePoLineCommand(2L, new BigDecimal("20.000"), new BigDecimal("120.00"))
+                        new PurchasingService.CreatePoLineCommand(paneerId, new BigDecimal("10.000"), new BigDecimal("330.00")),
+                        new PurchasingService.CreatePoLineCommand(riceId, new BigDecimal("20.000"), new BigDecimal("120.00"))
                 ),
                 false,
                 1L
@@ -127,9 +144,9 @@ class ErpPurchasingAndWastagePgIntegrationTest {
         assertThat(ordered.getStatus()).isEqualTo(PurchaseOrderStatus.ORDERED);
 
         Long paneerLineId = ordered.getLines().stream()
-                .filter(l -> l.getInventoryItemId().equals(1L)).findFirst().orElseThrow().getId();
+                .filter(l -> l.getInventoryItemId().equals(paneerId)).findFirst().orElseThrow().getId();
         Long riceLineId = ordered.getLines().stream()
-                .filter(l -> l.getInventoryItemId().equals(2L)).findFirst().orElseThrow().getId();
+                .filter(l -> l.getInventoryItemId().equals(riceId)).findFirst().orElseThrow().getId();
 
         // Partial receipt: 6 kg paneer @ 330.00 = 1980.00
         GoodsReceipt grn1 = purchasingService.receiveGoods(
@@ -143,7 +160,7 @@ class ErpPurchasingAndWastagePgIntegrationTest {
         assertThat(grn1.getTotalReceivedCost()).isEqualByComparingTo("1980.00");
         assertThat(purchasingService.getPurchaseOrder(ordered.getId()).getStatus())
                 .isEqualTo(PurchaseOrderStatus.PARTIALLY_RECEIVED);
-        assertThat(inventoryContract.findItem(1L).orElseThrow().currentQty())
+        assertThat(inventoryContract.findItem(paneerId).orElseThrow().currentQty())
                 .isEqualByComparingTo(initialQty.add(new BigDecimal("6.000")));
 
         // Over-receipt attempt (5 kg when 4 kg remain) -> 409 Conflict
@@ -169,22 +186,22 @@ class ErpPurchasingAndWastagePgIntegrationTest {
         assertThat(grn2.getTotalReceivedCost()).isEqualByComparingTo("3720.00");
         assertThat(purchasingService.getPurchaseOrder(ordered.getId()).getStatus())
                 .isEqualTo(PurchaseOrderStatus.RECEIVED);
-        assertThat(inventoryContract.findItem(1L).orElseThrow().currentQty())
+        assertThat(inventoryContract.findItem(paneerId).orElseThrow().currentQty())
                 .isEqualByComparingTo(initialQty.add(new BigDecimal("10.000")));
 
         // 3. TST-INV-004: Record Wastage & Stock Adjustment + Estimated Food Cost RPT-15 reconciliation
         WastageLog wastage = purchasingService.recordWastage(
-                1L, new BigDecimal("1.000"), WastageReason.SPOILAGE, "Chiller door left ajar", 1L);
+                paneerId, new BigDecimal("1.000"), WastageReason.SPOILAGE, "Chiller door left ajar", 1L);
         assertThat(wastage.getEstimatedCostLoss()).isEqualByComparingTo("330.00");
 
         // Wastage exceeding current stock -> 409 INSUFFICIENT_STOCK
         assertThatThrownBy(() -> purchasingService.recordWastage(
-                1L, new BigDecimal("999.000"), WastageReason.SPOILAGE, "Too much", 1L))
+                paneerId, new BigDecimal("999.000"), WastageReason.SPOILAGE, "Too much", 1L))
                 .isInstanceOf(DomainException.class)
                 .satisfies(ex -> assertThat(((DomainException) ex).getErrorCode()).isEqualTo("INSUFFICIENT_STOCK"));
 
         StockAdjustment shrinkage = purchasingService.recordStockAdjustment(
-                2L, AdjustmentType.AUDIT_SHRINKAGE, new BigDecimal("-1.000"), "Evening physical count variance", 1L);
+                riceId, AdjustmentType.AUDIT_SHRINKAGE, new BigDecimal("-1.000"), "Evening physical count variance", 1L);
         assertThat(shrinkage.getEstimatedCostImpact()).isEqualByComparingTo("-120.00");
 
         // Place a valid customer order (INR 10000.00) so Estimated Food Cost % is calculated deterministically
