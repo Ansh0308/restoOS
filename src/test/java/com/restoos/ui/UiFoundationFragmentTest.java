@@ -42,7 +42,7 @@ class UiFoundationFragmentTest {
 
         mockMvc.perform(get("/test-ui/kds"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("data-bs-theme=\"dark\"")))
+                .andExpect(content().string(containsString("data-bs-theme=\"light\"")))
                 .andExpect(content().string(containsString("restoos-kds-surface")))
                 .andExpect(content().string(containsString("/css/kds.css")))
                 .andExpect(content().string(containsString("Kitchen Display System")));

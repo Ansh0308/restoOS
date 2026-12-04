@@ -1,42 +1,81 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-waiter :: layout('Ready to Collect — RestoOS', ${staffName}, 'ready', ~{::section})}">
-<section class="py-2" data-waiter-ready>
+<section class="py-1" data-waiter-ready>
   <input type="hidden" name="_csrf" th:if="${_csrf != null}" th:value="${_csrf.token}" th:attr="data-csrf-header=${_csrf.headerName}"/>
-  <div id="waiter-alert-region" class="alert alert-danger d-none mb-3" role="alert" aria-live="assertive"></div>
+  <div id="waiter-alert-region" class="alert alert-danger d-none mb-3 rounded-3" role="alert" aria-live="assertive"></div>
 
-  <!-- WTR-03: Ready-to-Collect Queue -->
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <div>
-      <h1 class="h4 fw-bold mb-0">Ready-to-Collect Queue</h1>
-      <p class="text-muted small mb-0">Claim ready items before serving. Partial readiness supported.</p>
+  <!-- Hero Header -->
+  <div class="wtr-page-hero mb-3 wtr-stagger">
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-none d-sm-flex align-items-center justify-content-center rounded-4 p-2"
+           style="background: var(--wtr-mint-soft); border: 1px solid rgba(22,131,109,0.2);">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
+          <circle cx="24" cy="14" r="3" fill="#C28B48"/>
+          <path d="M10 31C10 23.27 16.27 17 24 17C31.73 17 38 23.27 38 31H10Z" fill="#FFFFFF" stroke="#16836D" stroke-width="2"/>
+          <path d="M7 34H41" stroke="#142D27" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="wtr-hero-title">Ready to Collect</h1>
+        <p class="wtr-hero-sub">Claim ready items before serving. Supports whole-order or partial item collection.</p>
+      </div>
     </div>
-    <a th:href="@{/waiter/claims}" class="btn btn-outline-primary" style="min-height: 44px;">
+    <a th:href="@{/waiter/claims}" class="btn btn-outline-success wtr-btn-touch">
+      <svg class="restoos-icon" width="16" height="16" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check2-all}"></use></svg>
       <span>My Active Claims (<span th:text="${dashboard.summary.myActiveClaims}">0</span>)</span>
     </a>
   </div>
 
-  <div th:if="${#lists.isEmpty(dashboard.readyOrders)}" class="alert alert-light border">
-    No items currently waiting at the pass.
+  <!-- Search Filter Bar -->
+  <div th:if="${!#lists.isEmpty(dashboard.readyOrders)}" class="wtr-filter-bar mb-3 wtr-stagger">
+    <div class="input-group">
+      <span class="input-group-text bg-transparent border-0">
+        <svg class="restoos-icon text-muted" width="16" height="16" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#search}"></use></svg>
+      </span>
+      <input type="search" class="form-control border-0 bg-transparent" data-wtr-search
+             placeholder="Filter by table code, order number, or dish name..." aria-label="Search ready orders">
+    </div>
   </div>
 
-  <div class="row g-3">
-    <div class="col-12 col-lg-6" th:each="ord : ${dashboard.readyOrders}">
-      <div class="card border-0 shadow-sm h-100">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center mb-2">
+  <div th:if="${#lists.isEmpty(dashboard.readyOrders)}" class="wtr-empty-state wtr-stagger">
+    <svg class="wtr-empty-svg" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+      <ellipse cx="90" cy="112" rx="54" ry="12" fill="#E3ECE0"/>
+      <g class="wtr-svg-float">
+        <circle cx="90" cy="51" r="6" fill="#C28B48" stroke="#A67234" stroke-width="1.5"/>
+        <path d="M52 94C52 72.46 69.01 55 90 55C110.99 55 128 72.46 128 94H52Z" fill="#FFFFFF" stroke="#C6D4C5" stroke-width="2"/>
+        <rect x="44" y="94" width="92" height="8" rx="4" fill="#3B6D52"/>
+      </g>
+      <g class="wtr-svg-ray" stroke="#C28B48" stroke-width="2.5" stroke-linecap="round">
+        <path d="M124 38L128 27"/><path d="M135 45L144 37"/><path d="M139 56L150 54"/>
+      </g>
+    </svg>
+    <h2 class="h5 fw-bold mb-1">No orders ready to collect</h2>
+    <p class="text-muted small mb-0">Newly prepared dishes from the kitchen pass will appear here automatically.</p>
+  </div>
+
+  <div id="wtr-filter-empty" class="wtr-empty-state d-none mb-3">
+    <p class="fw-semibold mb-0">No ready orders match your search filter.</p>
+  </div>
+
+  <div class="row g-3" th:if="${!#lists.isEmpty(dashboard.readyOrders)}">
+    <div class="col-12 col-lg-6 wtr-stagger" th:each="ord : ${dashboard.readyOrders}"
+         data-wtr-filter-item th:attr="data-filter-text=${ord.tableCode + ' ' + ord.orderNumber}">
+      <div class="wtr-card p-3 h-100 d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
             <div>
-              <h2 class="h5 fw-bold mb-0" th:text="'Table ' + ${ord.tableCode}">Table T-05</h2>
+              <h2 class="wtr-table-title mb-0" th:text="'Table ' + ${ord.tableCode}">Table T-05</h2>
               <span class="small text-muted font-monospace" th:text="${ord.orderNumber}">ORD-1002</span>
             </div>
             <span th:replace="~{fragments/status-badge :: orderStatus(${ord.orderStatus})}"></span>
           </div>
 
           <ul class="list-group list-group-flush mb-3">
-            <li class="list-group-item px-0 d-flex justify-content-between align-items-center gap-2"
+            <li class="list-group-item bg-transparent px-0 py-2 d-flex justify-content-between align-items-center gap-2"
                 th:each="item : ${ord.items}">
-              <div class="d-flex align-items-center gap-2">
-                <input th:if="${item.claimable}" class="form-check-input" type="checkbox"
+              <div class="d-flex align-items-center gap-3">
+                <input th:if="${item.claimable}" class="form-check-input wtr-item-check mt-0" type="checkbox"
                        th:value="${item.orderItemId}"
                        th:attr="data-collect-order=${ord.orderId}"
                        th:id="'collect-item-' + ${item.orderItemId}"/>
@@ -47,26 +86,26 @@
                 </label>
               </div>
 
-              <span th:if="${!item.claimable}" class="badge text-bg-info"
+              <span th:if="${!item.claimable}" class="badge rounded-pill text-bg-info"
                     th:text="'Being collected by ' + ${item.claimedByWaiterName}">Being collected by Arjun</span>
-              <span th:if="${item.claimable}" class="badge text-bg-success">READY</span>
+              <span th:if="${item.claimable}" class="badge rounded-pill text-bg-success">READY</span>
             </li>
           </ul>
+        </div>
 
-          <div class="d-flex flex-wrap gap-2" th:if="${ord.unclaimedReadyCount > 0}">
-            <button type="button" class="btn btn-success flex-grow-1" style="min-height: 44px;"
-                    data-waiter-action="collect-order" th:attr="data-order-id=${ord.orderId}">
-              <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check-circle}"></use></svg>
-              <span>Collect Order</span>
-            </button>
-            <button type="button" class="btn btn-outline-primary" style="min-height: 44px;"
-                    data-waiter-action="collect-selected" th:attr="data-order-id=${ord.orderId}">
-              <span>Collect Selected</span>
-            </button>
-          </div>
-          <div th:if="${ord.unclaimedReadyCount == 0}" class="small text-muted">
-            All currently ready items on this order are claimed.
-          </div>
+        <div class="d-flex flex-wrap gap-2 pt-2 border-top" th:if="${ord.unclaimedReadyCount > 0}">
+          <button type="button" class="btn btn-success wtr-btn-touch flex-grow-1"
+                  data-waiter-action="collect-order" th:attr="data-order-id=${ord.orderId}">
+            <svg class="restoos-icon" width="16" height="16" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check-circle}"></use></svg>
+            <span>Collect Order</span>
+          </button>
+          <button type="button" class="btn btn-outline-success wtr-btn-touch"
+                  data-waiter-action="collect-selected" th:attr="data-order-id=${ord.orderId}">
+            <span>Collect Selected</span>
+          </button>
+        </div>
+        <div th:if="${ord.unclaimedReadyCount == 0}" class="small text-muted pt-2 border-top">
+          All currently ready items on this order are claimed.
         </div>
       </div>
     </div>

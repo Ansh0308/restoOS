@@ -17,17 +17,56 @@
       <div class="small text-secondary" th:text="'Order Ref: ' + ${attempt.gatewayOrderId}"></div>
 
       <div th:if="${attempt.status.name() == 'PENDING' || attempt.status.name() == 'INITIATED'}"
-           class="alert alert-info py-3 small mb-0 d-flex align-items-center justify-content-between gap-3">
-        <div>
-          <div class="fw-semibold">Checking payment — do not pay again.</div>
-          <div>Waiting for server-side verification.</div>
+           class="d-grid gap-3">
+        <div class="alert alert-info py-3 small mb-0 d-flex align-items-center justify-content-between gap-3">
+          <div>
+            <div class="fw-semibold">Checking payment — do not pay again.</div>
+            <div>Waiting for server-side verification.</div>
+          </div>
+          <div class="restoos-pulse-loader flex-shrink-0" aria-hidden="true">
+            <svg height="36" width="52" viewBox="0 0 64 48">
+              <polyline class="pulse-back" points="0.157 23.954, 14 23.954, 21.843 48, 43 0, 50 24, 64 24"></polyline>
+              <polyline class="pulse-front" points="0.157 23.954, 14 23.954, 21.843 48, 43 0, 50 24, 64 24"></polyline>
+            </svg>
+          </div>
         </div>
-        <div class="restoos-pulse-loader flex-shrink-0" aria-hidden="true">
-          <svg height="36" width="52" viewBox="0 0 64 48">
-            <polyline class="pulse-back" points="0.157 23.954, 14 23.954, 21.843 48, 43 0, 50 24, 64 24"></polyline>
-            <polyline class="pulse-front" points="0.157 23.954, 14 23.954, 21.843 48, 43 0, 50 24, 64 24"></polyline>
-          </svg>
+
+        <!-- Real Razorpay Checkout (when RAZORPAY_ENABLED=true) -->
+        <div th:if="${razorpayEnabled}">
+          <button type="button" id="rzp-open-btn" class="btn restoos-btn-pay w-100 py-2">
+            Open Razorpay Checkout
+          </button>
+          <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+          <script th:inline="javascript">
+            (function () {
+              const options = {
+                key: /*[[${razorpayKeyId}]]*/ '',
+                amount: /*[[${attempt.amount.multiply(new java.math.BigDecimal('100')).longValue()}]]*/ 0,
+                currency: /*[[${currency}]]*/ 'INR',
+                name: /*[[${restaurantName}]]*/ 'RestoOS',
+                description: 'Combined Table Bill',
+                order_id: /*[[${attempt.gatewayOrderId}]]*/ '',
+                handler: function () { window.location.reload(); },
+                theme: { color: '#142D27' }
+              };
+              const btn = document.getElementById('rzp-open-btn');
+              if (btn && typeof Razorpay !== 'undefined') {
+                const rzp = new Razorpay(options);
+                btn.addEventListener('click', () => rzp.open());
+                rzp.open();
+              }
+            })();
+          </script>
         </div>
+
+        <!-- Simulated Mock Checkout (only when RAZORPAY_ENABLED=false) -->
+        <form th:if="${!razorpayEnabled}"
+              th:action="@{/customer/payment/{id}/simulate-mock(id=${attempt.id})}" method="post">
+          <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+          <button type="submit" class="btn restoos-btn-pay w-100 py-2">
+            Complete Simulated Test Payment (Mock Mode)
+          </button>
+        </form>
       </div>
       <div th:if="${attempt.status.name() == 'SUCCESSFUL' && bill.status.name() == 'PAID'}" class="alert alert-success py-2 small mb-0">
         Verified PAID. <a th:href="@{/customer/receipt}" class="alert-link">View Printable Receipt</a>

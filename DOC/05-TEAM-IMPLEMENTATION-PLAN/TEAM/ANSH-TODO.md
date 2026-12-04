@@ -34,7 +34,7 @@
 - [x] **Branch:** `feat/ansh/t-05-2-owner-analytics`
 - [x] Implement `reporting/` (`OWN-01` `/admin/dashboard`, `OWN-15`–`17` `/admin/reports/*`, `RPT-01`–`14` PostgreSQL queries, `Asia/Kolkata` timezone, Chart.js 4.x) + customer Razorpay/Mock checkout-to-analytics E2E tests (`TST-REP-001`, `.\mvnw.cmd test "-DargLine=-Xmx1536m"` PASS `56/56`).
 
-## `EXEC-06` — Phase 3 Inventory & Recipes (`T-06.1`, 5 pts, Reviewer: Trith, `NOT STARTED`)
-- [ ] **Branch:** `feat/ansh/t-06-1-erp-inventory` (`V10__erp_inventory_and_recipes.sql`)
-- [ ] Implement `erp.inventory/` & `erp.recipes/` (`FR-032`, `FR-033`, `SUP-INV-001`) + `TST-INV-001`, `002`.
+## `EXEC-06` — Phase 3 Inventory & Recipes (`T-06.1`, 5 pts, Reviewer: Trith, `READY FOR REVIEW`)
+- [x] **Branch:** `feat/ansh/t-06-1-erp-inventory` (`V10__erp_inventory_and_recipes.sql`)
+- [x] Implement `erp.inventory/` & `erp.recipes/` (`FR-032`, `FR-033`, `SUP-INV-001`) + `TST-INV-001`, `002`.
 

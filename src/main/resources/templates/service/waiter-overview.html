@@ -1,99 +1,126 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layouts/base-waiter :: layout('Waiter Overview — RestoOS', ${staffName}, 'overview', ~{::section})}">
-<section class="py-2" data-waiter-overview>
+<section class="py-1" data-waiter-overview>
   <input type="hidden" name="_csrf" th:if="${_csrf != null}" th:value="${_csrf.token}" th:attr="data-csrf-header=${_csrf.headerName}"/>
-  <div id="waiter-alert-region" class="alert alert-danger d-none mb-3" role="alert" aria-live="assertive"></div>
+  <div id="waiter-alert-region" class="alert alert-danger d-none mb-3 rounded-3" role="alert" aria-live="assertive"></div>
 
-  <!-- WTR-01: Action-First Summary Counters -->
+  <!-- Hero Header -->
+  <div class="wtr-page-hero mb-4 wtr-stagger">
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-none d-sm-flex align-items-center justify-content-center rounded-4 p-2"
+           style="background: var(--wtr-mint-soft); border: 1px solid rgba(22,131,109,0.2);">
+        <svg viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true">
+          <circle cx="24" cy="14" r="3" fill="#C28B48"/>
+          <path d="M10 31C10 23.27 16.27 17 24 17C31.73 17 38 23.27 38 31H10Z" fill="#EDF4EA" stroke="#16836D" stroke-width="2"/>
+          <path d="M6 35H42" stroke="#142D27" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="wtr-hero-title">Floor Overview</h1>
+        <p class="wtr-hero-sub">Generalised Waiter Dashboard · Shared floor visibility across all tables, ready dishes, active claims, and guest calls.</p>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <a th:href="@{/waiter/tables}" class="btn btn-outline-success wtr-btn-touch">
+        <svg class="restoos-icon" width="16" height="16" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#qr-code}"></use></svg>
+        <span>Manage Tables</span>
+      </a>
+      <a th:href="@{/waiter/ready}" class="btn wtr-btn-forest wtr-btn-touch">
+        <svg class="restoos-icon" width="16" height="16" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
+        <span>Collect Ready Items</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- WTR-01: KPI Summary Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3 wtr-stagger">
+      <a th:href="@{/waiter/ready}" class="wtr-kpi-card wtr-kpi-mint">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-secondary">Ready to Collect</span>
+          <svg class="restoos-icon text-success" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
+        </div>
+        <div class="wtr-kpi-value text-success" data-count-up th:text="${dashboard.summary.readyToCollectItems}">0</div>
+      </a>
+    </div>
+    <div class="col-6 col-xl-3 wtr-stagger">
+      <a th:href="@{/waiter/claims}" class="wtr-kpi-card wtr-kpi-sage">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-secondary">My Active Claims</span>
+          <svg class="restoos-icon text-primary" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#check2-all}"></use></svg>
+        </div>
+        <div class="wtr-kpi-value" style="color: var(--wtr-forest);" data-count-up th:text="${dashboard.summary.myActiveClaims}">0</div>
+      </a>
+    </div>
+    <div class="col-6 col-xl-3 wtr-stagger">
+      <a th:href="@{/waiter/calls}" class="wtr-kpi-card wtr-kpi-amber">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-secondary">Pending Calls</span>
+          <svg class="restoos-icon" style="color: var(--wtr-brass-deep);" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#exclamation-circle}"></use></svg>
+        </div>
+        <div class="wtr-kpi-value" style="color: var(--wtr-brass-deep);" data-count-up th:text="${dashboard.summary.pendingCalls}">0</div>
+      </a>
+    </div>
+    <div class="col-6 col-xl-3 wtr-stagger">
+      <a th:href="@{/waiter/tables}" class="wtr-kpi-card wtr-kpi-ivory">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-secondary">Active Tables</span>
+          <svg class="restoos-icon text-secondary" width="18" height="18" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#grid}"></use></svg>
+        </div>
+        <div class="wtr-kpi-value" data-count-up th:text="${dashboard.summary.activeTables}">0</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- WTR-02: Active Floor Tables -->
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div>
-      <h1 class="h4 fw-bold mb-0">Generalised Waiter Dashboard</h1>
-      <p class="text-muted small mb-0">All floor tables, ready items, active delivery claims, and guest calls.</p>
-    </div>
-    <a th:href="@{/waiter/ready}" class="btn btn-primary" style="min-height: 44px;">
-      <svg class="restoos-icon" aria-hidden="true"><use th:href="@{/icons/bootstrap-icons.svg#bell}"></use></svg>
-      <span>Collect Ready Items</span>
-    </a>
-  </div>
-
-  <div class="row g-3 mb-4">
-    <div class="col-6 col-md-3">
-      <a th:href="@{/waiter/ready}" class="card border-0 shadow-sm text-decoration-none h-100">
-        <div class="card-body">
-          <div class="small text-muted">Ready to Collect</div>
-          <div class="h2 fw-bold text-success mb-0 font-monospace"
-               th:text="${dashboard.summary.readyToCollectItems}">0</div>
-        </div>
-      </a>
-    </div>
-    <div class="col-6 col-md-3">
-      <a th:href="@{/waiter/claims}" class="card border-0 shadow-sm text-decoration-none h-100">
-        <div class="card-body">
-          <div class="small text-muted">My Active Claims</div>
-          <div class="h2 fw-bold text-primary mb-0 font-monospace"
-               th:text="${dashboard.summary.myActiveClaims}">0</div>
-        </div>
-      </a>
-    </div>
-    <div class="col-6 col-md-3">
-      <a th:href="@{/waiter/calls}" class="card border-0 shadow-sm text-decoration-none h-100">
-        <div class="card-body">
-          <div class="small text-muted">Pending Calls</div>
-          <div class="h2 fw-bold text-warning mb-0 font-monospace"
-               th:text="${dashboard.summary.pendingCalls}">0</div>
-        </div>
-      </a>
-    </div>
-    <div class="col-6 col-md-3">
-      <a th:href="@{/waiter/tables}" class="card border-0 shadow-sm text-decoration-none h-100">
-        <div class="card-body">
-          <div class="small text-muted">Active Tables</div>
-          <div class="h2 fw-bold mb-0 font-monospace"
-               th:text="${dashboard.summary.activeTables}">0</div>
-        </div>
-      </a>
+      <h2 class="h5 fw-bold mb-0">Active Floor Tables</h2>
+      <span class="small text-muted">Generalised visibility · Any waiter can collect and serve</span>
     </div>
   </div>
 
-  <!-- WTR-02: Table Overview (All Active Tables, Basic Bill Status Only) -->
-  <div class="d-flex justify-content-between align-items-center mb-2">
-    <h2 class="h5 fw-bold mb-0">Active Floor Tables</h2>
-    <span class="small text-muted">Shared floor visibility · No table lock</span>
+  <div th:if="${#lists.isEmpty(dashboard.activeTables)}" class="wtr-empty-state wtr-stagger">
+    <svg class="wtr-empty-svg" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+      <ellipse cx="90" cy="112" rx="54" ry="12" fill="#E3ECE0"/>
+      <g class="wtr-svg-float">
+        <rect x="52" y="54" width="76" height="10" rx="5" fill="#457B59"/>
+        <path d="M90 64V104M74 104H106" stroke="#142D27" stroke-width="4" stroke-linecap="round"/>
+        <path d="M40 72V104M36 72H46V88H36" stroke="#C28B48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M140 72V104M144 72H134V88H144" stroke="#C28B48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <h3 class="h5 fw-bold mb-1">No active dining tables right now</h3>
+    <p class="text-muted small mb-3">Open a table session when guests arrive to start live ordering and service.</p>
+    <a th:href="@{/waiter/tables}" class="btn wtr-btn-forest wtr-btn-touch">Open Tables &amp; Sessions</a>
   </div>
 
-  <div th:if="${#lists.isEmpty(dashboard.activeTables)}" class="alert alert-light border">
-    No active dining tables at this moment.
-  </div>
-
-  <div class="row g-3">
-    <div class="col-12 col-md-6 col-lg-4" th:each="tbl : ${dashboard.activeTables}">
-      <div class="card border-0 shadow-sm h-100">
-        <div class="card-body d-flex flex-column justify-content-between gap-2">
-          <div>
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <h3 class="h5 fw-bold mb-0" th:text="'Table ' + ${tbl.tableCode}">Table T-05</h3>
-              <span class="badge text-bg-success" th:text="${tbl.sessionStatus}">OPEN</span>
-            </div>
-            <div class="d-flex flex-wrap gap-2 small">
-              <span class="badge text-bg-light border text-dark"
-                    th:text="'Orders: ' + ${tbl.activeOrders}">Orders: 1</span>
-              <span class="badge"
-                    th:classappend="${tbl.readyItems > 0 ? 'text-bg-success' : 'text-bg-light border text-dark'}"
-                    th:text="'Ready: ' + ${tbl.readyItems}">Ready: 0</span>
-              <span class="badge"
-                    th:classappend="${tbl.openCalls > 0 ? 'text-bg-warning' : 'text-bg-light border text-dark'}"
-                    th:text="'Calls: ' + ${tbl.openCalls}">Calls: 0</span>
-              <span class="badge text-bg-secondary"
-                    th:text="'Bill: ' + ${tbl.billStatus}">Bill: UNPAID</span>
-            </div>
+  <div class="row g-3" th:if="${!#lists.isEmpty(dashboard.activeTables)}">
+    <div class="col-12 col-md-6 col-xl-4 wtr-stagger" th:each="tbl : ${dashboard.activeTables}">
+      <div class="wtr-card wtr-table-card-open p-3 h-100 d-flex flex-column justify-content-between gap-3">
+        <div>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3 class="wtr-table-title mb-0" th:text="'Table ' + ${tbl.tableCode}">Table T-05</h3>
+            <span class="badge rounded-pill text-bg-success" th:text="${tbl.sessionStatus}">OPEN</span>
           </div>
-          <div class="d-flex gap-2 mt-2">
-            <a th:if="${tbl.readyItems > 0}" th:href="@{/waiter/ready}"
-               class="btn btn-sm btn-success flex-grow-1" style="min-height: 44px;">Collect Ready</a>
-            <a th:if="${tbl.openCalls > 0}" th:href="@{/waiter/calls}"
-               class="btn btn-sm btn-warning flex-grow-1" style="min-height: 44px;">Handle Call</a>
+          <div class="d-flex flex-wrap gap-2 small">
+            <span class="badge bg-white border text-dark" th:text="'Orders: ' + ${tbl.activeOrders}">Orders: 1</span>
+            <span class="badge"
+                  th:classappend="${tbl.readyItems > 0 ? 'text-bg-success' : 'bg-white border text-dark'}"
+                  th:text="'Ready: ' + ${tbl.readyItems}">Ready: 0</span>
+            <span class="badge"
+                  th:classappend="${tbl.openCalls > 0 ? 'text-bg-warning' : 'bg-white border text-dark'}"
+                  th:text="'Calls: ' + ${tbl.openCalls}">Calls: 0</span>
+            <span class="badge text-bg-secondary" th:text="'Bill: ' + ${tbl.billStatus}">Bill: UNPAID</span>
           </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2" th:if="${tbl.readyItems > 0 or tbl.openCalls > 0}">
+          <a th:if="${tbl.readyItems > 0}" th:href="@{/waiter/ready}"
+             class="btn btn-success wtr-btn-touch flex-grow-1">Collect Ready</a>
+          <a th:if="${tbl.openCalls > 0}" th:href="@{/waiter/calls}"
+             class="btn btn-warning wtr-btn-touch flex-grow-1">Handle Call</a>
         </div>
       </div>
     </div>
