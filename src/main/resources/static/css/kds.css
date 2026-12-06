@@ -96,7 +96,7 @@ body.restoos-kds-surface {
 .kds-ambient-bg {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   overflow: hidden;
 }
@@ -122,8 +122,7 @@ html[data-kds-theme="dark"] .kds-ambient-bg {
 }
 
 .restoos-kds-header,
-.kds-live-strip-wrap,
-#main-content {
+.kds-live-strip-wrap {
   z-index: 1;
 }
 

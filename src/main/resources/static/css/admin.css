@@ -52,7 +52,7 @@ body.restoos-admin-surface {
 .adm-ambient-bg {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   overflow: hidden;
 }
@@ -73,12 +73,11 @@ body.restoos-admin-surface {
   height: 145px;
 }
 
-/* Shell Layout */
+/* Shell Layout (no z-index so Bootstrap modals sit above backdrop) */
 .restoos-admin-shell {
   display: flex;
   min-height: 100vh;
   position: relative;
-  z-index: 1;
 }
 
 /* Deep Forest Sidebar */

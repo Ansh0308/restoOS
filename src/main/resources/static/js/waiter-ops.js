@@ -157,6 +157,32 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initMotion();
+
+    // Build dynamic dining area pills before initFilters()
+    const areaContainer = document.getElementById('wtr-area-pills');
+    if (areaContainer) {
+      const areas = new Set();
+      document.querySelectorAll('[data-filter-area]').forEach(function (el) {
+        if (el.dataset.filterArea) areas.add(el.dataset.filterArea);
+      });
+      if (areas.size > 1) {
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'wtr-filter-pill is-active';
+        allBtn.dataset.wtrAreaFilter = 'ALL';
+        allBtn.textContent = 'All Areas';
+        areaContainer.appendChild(allBtn);
+        areas.forEach(function (area) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wtr-filter-pill';
+          btn.dataset.wtrAreaFilter = area;
+          btn.textContent = area;
+          areaContainer.appendChild(btn);
+        });
+      }
+    }
+
     initFilters();
 
     document.querySelectorAll('[data-waiter-action]').forEach(function (btn) {
@@ -222,6 +248,40 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) { if (data && data.summary) updateNavBadges(data.summary); })
         .catch(function () {});
+    }
+
+    const bannerText = document.getElementById('wtr-joincode-text');
+    const actionsBox = document.getElementById('wtr-joincode-actions');
+    const codeValueEl = document.getElementById('wtr-joincode-value');
+    if (bannerText && actionsBox && codeValueEl) {
+      const match = (bannerText.textContent || '').match(/:\s*([A-Z0-9]{6})\s*$/);
+      if (match) {
+        codeValueEl.textContent = match[1];
+        if (copyBtn) copyBtn.dataset.wtrCopyCode = match[1];
+        actionsBox.classList.remove('d-none');
+      }
+    }
+
+    const recoverModal = document.getElementById('wtrRecoverModal');
+    if (recoverModal) {
+      document.body.appendChild(recoverModal);
+      recoverModal.addEventListener('show.bs.modal', function (e) {
+        const trigger = e.relatedTarget;
+        if (!trigger) return;
+        document.getElementById('wtr-recover-form').action = trigger.dataset.actionUrl;
+        document.getElementById('wtr-recover-table').textContent = trigger.dataset.tableCode;
+      });
+    }
+
+    const closeModal = document.getElementById('wtrCloseSessionModal');
+    if (closeModal) {
+      document.body.appendChild(closeModal);
+      closeModal.addEventListener('show.bs.modal', function (e) {
+        const trigger = e.relatedTarget;
+        if (!trigger) return;
+        document.getElementById('wtr-close-form').action = trigger.dataset.actionUrl;
+        document.getElementById('wtr-close-table').textContent = trigger.dataset.tableCode;
+      });
     }
 
     if (window.RestoOsStompClient) {

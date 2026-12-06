@@ -52,7 +52,7 @@ body.restoos-waiter-surface {
 .wtr-ambient-bg {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   overflow: hidden;
 }
@@ -73,12 +73,11 @@ body.restoos-waiter-surface {
   height: 140px;
 }
 
-/* Shell Layout: Sidebar + Main Column */
+/* Shell Layout: Sidebar + Main Column (no z-index so Bootstrap modals sit above backdrop) */
 .wtr-shell {
   display: flex;
   min-height: 100vh;
   position: relative;
-  z-index: 1;
 }
 
 /* Desktop & Tablet Sidebar */
@@ -625,6 +624,8 @@ body.restoos-waiter-surface {
 
   /* Bottom-sheet modal presentation on mobile */
   .wtr-modal-sheet .modal-dialog {
+    width: 100%;
+    max-width: 100%;
     margin: 0;
     min-height: 100%;
     display: flex;
